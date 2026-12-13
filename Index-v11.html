@@ -7056,16 +7056,16 @@ const CHANGELOG = [
         L('รายการผ่าตัดมีคำอธิบายสีแผนกที่กดเพื่อกรองได้ และเคสยาชาเฉพาะที่มีสัญลักษณ์ล็อก', 'The case list has a department colour key that filters when pressed, and local-anesthesia cases carry a lock symbol')] },
       { t: L('ทีมผ่าตัด Premium ปวดเรื้อรัง และการจัดทีม', 'Surgical team, Premium, chronic pain and team allocation'), items: [
         L('เมื่อทีมวิสัญญีบันทึกการวินิจฉัยหลังผ่าตัดหรือการผ่าตัดที่ทำไม่เหมือนก่อนผ่าตัด จะขึ้นป้าย "รอศัลยแพทย์ยืนยัน" และศัลยแพทย์กดยืนยันได้ในหน้าของทีมผ่าตัด', 'When the anesthesia team records a post-operative diagnosis or operation that differs from before surgery, it is marked "waiting for the surgeon to confirm", and the surgeon confirms it on the surgical team\'s page'),
+        L('เอาหน้า "ค่าตอบแทนนอกเวลา" ของ v9 ออกจากระบบห้องผ่าตัดตามที่ผู้ใช้สั่ง เหลือ Premium เป็นระบบค่าตอบแทนระบบเดียว', 'The v9 "after-hours fee" page is removed from the operating room system at the user\'s request. Premium is now the only fee system'),
         L('Premium แสดงว่าเริ่มระงับความรู้สึกในหรือนอกเวลาราชการ เป็นข้อมูลเท่านั้น ไม่มีผลต่อหน่วย', 'Premium shows whether anesthesia started in or outside office hours, for information only; it does not change the units'),
         L('แบบสอบถามปวดเรื้อรังของผู้ป่วยมีคำถามปลายเปิดเพิ่ม 3 ข้อ (เล่าความปวดด้วยคำของตนเอง อะไรทำให้ดีขึ้น อะไรทำให้แย่ลง) และคำของผู้ป่วยแสดงแยกจากบันทึกของแพทย์ในแบบประเมิน', 'The patient\'s chronic pain questionnaire has three more open questions (the pain in your own words, what makes it better, what makes it worse), and the patient\'s words are shown apart from the clinician\'s entries in the assessment'),
         L('ตารางจัดทีม: เสนอห้องให้แพทย์ประจำบ้านตามหัวข้อที่ยังขาดในสมุดประสบการณ์ มีปุ่มจัดตามข้อเสนอ และห้องที่ทีมผ่าตัดระบุความต้องการพิเศษนับเป็นความซับซ้อนปานกลางขึ้นไป', 'Team allocation: a theatre is suggested for each resident from what their logbook still lacks, with a button to place them so, and a theatre with a special requirement recorded by the surgical team counts as medium demand or above'),
         L('แก้ข้อผิดพลาดของ v10: เปิดระเบียนปวดเรื้อรังของผู้ป่วยที่เพิ่มเองแล้วหน้าไม่ขึ้น', 'Fixed an error in v10: the chronic pain record of a patient you added did not open'),
-        L('ชุดทดสอบอัตโนมัติ 45 ชุด (เพิ่มชุด v11 จำนวน 54 ข้อ)', '45 automated suites (new suite v11 with 54 checks)')] }
+        L('ชุดทดสอบอัตโนมัติ 45 ชุด (เพิ่มชุด v11 จำนวน 56 ข้อ)', '45 automated suites (new suite v11 with 56 checks)')] }
     ],
     limits: [
       L('รายการตรวจเฉพาะสถานที่เป็นบทสรุปสำหรับระบบต้นแบบจากเอกสารของ ASA ต้องให้ทีมวิสัญญีตรวจก่อนใช้จริง และยังไม่บังคับให้ตรวจครบก่อนเริ่มบันทึก', 'The checklist for the place is a summary for the prototype from ASA documents; the anesthesia team has to review it before real use, and the record does not yet insist on every item'),
       L('การจัดตามสมุดประสบการณ์เป็นข้อเสนอ คิดจากเคสที่นัดไว้วันนี้ บุคลากรตัวอย่างที่ไม่มีสมุดประสบการณ์ในระบบจะไม่มีข้อเสนอ', 'Placing by logbook is a suggestion worked out from the cases booked today; sample staff without a logbook in the system get none'),
-      L('หน้า "ค่าตอบแทนนอกเวลา" ของ v9 ในระบบห้องผ่าตัดยังอยู่ (ยังมีหน่วยฉุกเฉิน) แยกจาก Premium รอผู้ใช้ตัดสินว่าจะเก็บหรือเอาออก', 'The v9 "after-hours fee" page in the operating-room system is still there (it keeps the emergency unit), apart from Premium; whether to keep or remove it is for the user to decide'),
       L('แบบสอบถามปวดเรื้อรังยังมีเฉพาะไทยและอังกฤษ ข้อที่รายงานตรวจอิสระของ v9 (8 ธ.ค.) พบว่ายังไม่ครบ ยังไม่ได้แก้ในรุ่นนี้', 'The chronic pain questionnaire is still Thai and English only. The gaps found by the independent review of v9 (8 Dec) are not fixed in this release')
     ]
   },
@@ -17482,6 +17482,10 @@ function v11TeamByLogbook(db) {
 })();
 
 /* what the tests may reach */
+/* ---------- F. the v9 "after-hours fee" page is taken out (user, 13 Dec 2026): Premium is the one fee system.
+   feeCalc and feeWhen stay, because Premium and the tests of the rules still read them. ---------- */
+SYSTEMS.or.nav = SYSTEMS.or.nav.filter(n => n.v !== 'fee'); delete V.fee;
+
 const V11_API = { US11_PLAN, US11_STATUS, US11_SYS, us11Id, us11Name, us11Draft, us11Remove, usApply11: (db, s) => usApply(db, s), V11_SITE_COMMON, V11_SITE_MORE, V11_SITE_SRC, v11SiteOpts, v11SiteState, v11SurgWait, v11SurgConfirmed, v11CaseKeys, v11Special, v11Gaps, v11Suggest, v11TeamByLogbook };
 
 /* ---- app.js ---- */
