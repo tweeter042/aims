@@ -1603,6 +1603,19 @@ tr.sel td{background:#eef4ff}
 .k-scen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px} .k-scen li{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;font-size:14px} .k-scen li span:first-of-type{flex:1;min-width:0} .k-scen svg{width:18px;height:18px;flex:none}
 @media (max-width:700px){.k-load-r{grid-template-columns:1fr 1fr} .k-eqt td:last-child{white-space:normal} .k-ptsel{min-width:0;width:100%}}
 
+/* v11 */
+.us11-add{margin:12px 0 0} .us11-name{font-size:16px;margin-right:8px} .us11-list td{vertical-align:middle}
+.v11-key{margin:12px 0 0;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--r2)} .v11-key summary{cursor:pointer;font-weight:500;font-size:14px}
+.v11-key-l{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px} .v11-key-b{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font:inherit;font-size:13px}
+.v11-key-b:hover{background:var(--line2)} .v11-key-b.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)} .v11-key p{margin:0}
+.v11-lock{display:inline-flex;align-items:center;gap:4px} .v11-lock svg{width:13px;height:13px;flex:none}
+.v11-premot{margin:6px 0 0;color:var(--ink2)}
+.v11-wait{margin:4px 0;line-height:1.7;overflow-wrap:anywhere} .v11-cmp td,.v11-cmp th{vertical-align:top;overflow-wrap:anywhere}
+.v11-waitcard{margin-bottom:16px;border-left:4px solid var(--warn)} .v11-waitl{list-style:none;margin:0;padding:0;display:grid;gap:6px} .v11-waitl li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v11-lbt td{vertical-align:top}
+.cp-said{margin:8px 0;padding:8px 12px;border-left:4px solid var(--info);background:var(--info-w);border-radius:0 8px 8px 0} .cp-said-h{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--info)} .cp-said blockquote{margin:4px 0;overflow-wrap:anywhere}
+@media (max-width:700px){.v11-key-b{min-height:40px}}
+
 </style>
 </head>
 <body>
@@ -7024,6 +7037,38 @@ function resSeed(db) {
    Add a new entry at the TOP for each release. `model` / `ver` / `modelId` = the AI model configured for the Claude session that made the change.
    `gas` = version number of the Apps Script deployment (the web app URL never changes). */
 const CHANGELOG = [
+  {
+    v: 'v11', date: '2026-12-13', model: 'Claude Fable', ver: '5.2', modelId: 'claude-fable-5-2', gas: 15,
+    req: L('"ทำเธรดทั้ง 2 รวมกันเป็น v11 ได้เลย" (รอบ v10.1 โครงสร้างและสิทธิ์ กับรอบ v11 ระบบใหม่ 6 ระบบ ตามแผนรอบถัดไป) เมื่อตรวจแล้วพบว่างานทั้งสองรอบอยู่ใน v10 แล้ว ผู้ใช้จึงเลือก "ตรวจ v10 เทียบแผน แล้วแก้ส่วนที่ขาด"',
+      '"Combine the two threads into v11" (the v10.1 round on structure and permissions, and the v11 round of six new systems, from the plan of the next round). Both rounds turned out to be in v10 already, so the user chose "check v10 against the plan, then fix what is missing"'),
+    sum: L('รุ่นเก็บงาน: ตรวจ 11 เรื่องของ v10 เทียบกับแผนทีละข้อ แล้วแก้ข้อที่ทำไม่ครบ ได้แก่ การเพิ่มผู้ป่วยตัวอย่างเอง รายการตรวจเฉพาะสถานที่นอกห้องผ่าตัด การยืนยันของศัลยแพทย์หลังผ่าตัด คำของผู้ป่วยในแบบสอบถามปวดเรื้อรัง และการจัดแพทย์ประจำบ้านตามสมุดประสบการณ์ ไม่มีระบบใหม่ และไม่ได้แก้ Code.gs',
+      'A completion release: the 11 items of v10 were checked against the plan one by one, and what was incomplete was fixed: adding your own sample patients, a checklist for places outside the operating room, the surgeon\'s confirmation after surgery, the patient\'s own words in the chronic pain questionnaire, and placing residents by their logbook. No new system, and Code.gs is unchanged'),
+    groups: [
+      { t: L('ผู้ป่วยตัวอย่างที่เพิ่มเอง', 'Sample patients you add'), items: [
+        L('เพิ่มได้ครบทุกระบบ: เพิ่มปรึกษาก่อนผ่าตัด IPD และรับปรึกษาจากหอผู้ป่วย จากเดิมที่มี 5 ระบบ', 'Every system now: pre-op consultation IPD and ward consultation join the five there were'),
+        L('ระบบสุ่มชื่อสมมติและ HN ให้ พิมพ์ชื่อเองไม่ได้ เพื่อไม่ให้มีชื่อผู้ป่วยจริงเข้ามา', 'The app gives a made-up name and HN. A name cannot be typed, so that no real name gets in'),
+        L('เลือกแผนก สถานที่ วิธีระงับความรู้สึก (7 วิธี) และสถานะของเคส (7 สถานะ) ได้ ระบบสร้างระเบียนให้ครบตามสถานะที่เลือก', 'Department, place, technique (7) and case status (7) can be chosen; the app builds the records that status needs'),
+        L('มีปุ่ม "เพิ่มผู้ป่วยตัวอย่าง" ที่ท้ายรายการของแต่ละระบบ และปุ่ม "ล้างผู้ป่วยที่เพิ่มเองทั้งหมด"', 'An "add a sample patient" button at the foot of each system\'s list, and a "clear all added patients" button'),
+        L('ผู้ป่วยที่เพิ่มใหม่ใช้ QR แบบสอบถามได้เหมือนผู้ป่วยตัวอย่างของระบบ ผู้ป่วยที่เพิ่มไว้ใน v10 ยังอยู่ครบ', 'Newly added patients can use the QR questionnaires like the built-in ones. Patients added in v10 are kept')] },
+      { t: L('ห้องผ่าตัด สถานที่ และแผนก', 'Operating room, places and departments'), items: [
+        L('เคสนอกห้องผ่าตัดมีหัวข้อ "รายการตรวจเฉพาะสถานที่" ในบันทึกระหว่างผ่าตัด: ข้อร่วม 10 ข้อ และข้อเฉพาะของ MRI, CT, รังสีร่วมรักษา, ห้องสวนหัวใจ, ห้องส่องกล้อง และ ICU', 'A case outside the operating room has a "checklist for the place" in the anesthesia record: 10 common items plus items for MRI, CT, interventional radiology, cath lab, endoscopy and ICU'),
+        L('ตัวอย่างหัตถการข้างเตียงใน ICU เพิ่มเป็น 3 ราย (tracheostomy, bronchoscopy, ใส่สาย central และสายฟอกเลือด)', 'Three bedside ICU samples now (tracheostomy, bronchoscopy, central and dialysis lines)'),
+        L('รายการผ่าตัดมีคำอธิบายสีแผนกที่กดเพื่อกรองได้ และเคสยาชาเฉพาะที่มีสัญลักษณ์ล็อก', 'The case list has a department colour key that filters when pressed, and local-anesthesia cases carry a lock symbol')] },
+      { t: L('ทีมผ่าตัด Premium ปวดเรื้อรัง และการจัดทีม', 'Surgical team, Premium, chronic pain and team allocation'), items: [
+        L('เมื่อทีมวิสัญญีบันทึกการวินิจฉัยหลังผ่าตัดหรือการผ่าตัดที่ทำไม่เหมือนก่อนผ่าตัด จะขึ้นป้าย "รอศัลยแพทย์ยืนยัน" และศัลยแพทย์กดยืนยันได้ในหน้าของทีมผ่าตัด', 'When the anesthesia team records a post-operative diagnosis or operation that differs from before surgery, it is marked "waiting for the surgeon to confirm", and the surgeon confirms it on the surgical team\'s page'),
+        L('Premium แสดงว่าเริ่มระงับความรู้สึกในหรือนอกเวลาราชการ เป็นข้อมูลเท่านั้น ไม่มีผลต่อหน่วย', 'Premium shows whether anesthesia started in or outside office hours, for information only; it does not change the units'),
+        L('แบบสอบถามปวดเรื้อรังของผู้ป่วยมีคำถามปลายเปิดเพิ่ม 3 ข้อ (เล่าความปวดด้วยคำของตนเอง อะไรทำให้ดีขึ้น อะไรทำให้แย่ลง) และคำของผู้ป่วยแสดงแยกจากบันทึกของแพทย์ในแบบประเมิน', 'The patient\'s chronic pain questionnaire has three more open questions (the pain in your own words, what makes it better, what makes it worse), and the patient\'s words are shown apart from the clinician\'s entries in the assessment'),
+        L('ตารางจัดทีม: เสนอห้องให้แพทย์ประจำบ้านตามหัวข้อที่ยังขาดในสมุดประสบการณ์ มีปุ่มจัดตามข้อเสนอ และห้องที่ทีมผ่าตัดระบุความต้องการพิเศษนับเป็นความซับซ้อนปานกลางขึ้นไป', 'Team allocation: a theatre is suggested for each resident from what their logbook still lacks, with a button to place them so, and a theatre with a special requirement recorded by the surgical team counts as medium demand or above'),
+        L('แก้ข้อผิดพลาดของ v10: เปิดระเบียนปวดเรื้อรังของผู้ป่วยที่เพิ่มเองแล้วหน้าไม่ขึ้น', 'Fixed an error in v10: the chronic pain record of a patient you added did not open'),
+        L('ชุดทดสอบอัตโนมัติ 45 ชุด (เพิ่มชุด v11 จำนวน 54 ข้อ)', '45 automated suites (new suite v11 with 54 checks)')] }
+    ],
+    limits: [
+      L('รายการตรวจเฉพาะสถานที่เป็นบทสรุปสำหรับระบบต้นแบบจากเอกสารของ ASA ต้องให้ทีมวิสัญญีตรวจก่อนใช้จริง และยังไม่บังคับให้ตรวจครบก่อนเริ่มบันทึก', 'The checklist for the place is a summary for the prototype from ASA documents; the anesthesia team has to review it before real use, and the record does not yet insist on every item'),
+      L('การจัดตามสมุดประสบการณ์เป็นข้อเสนอ คิดจากเคสที่นัดไว้วันนี้ บุคลากรตัวอย่างที่ไม่มีสมุดประสบการณ์ในระบบจะไม่มีข้อเสนอ', 'Placing by logbook is a suggestion worked out from the cases booked today; sample staff without a logbook in the system get none'),
+      L('หน้า "ค่าตอบแทนนอกเวลา" ของ v9 ในระบบห้องผ่าตัดยังอยู่ (ยังมีหน่วยฉุกเฉิน) แยกจาก Premium รอผู้ใช้ตัดสินว่าจะเก็บหรือเอาออก', 'The v9 "after-hours fee" page in the operating-room system is still there (it keeps the emergency unit), apart from Premium; whether to keep or remove it is for the user to decide'),
+      L('แบบสอบถามปวดเรื้อรังยังมีเฉพาะไทยและอังกฤษ ข้อที่รายงานตรวจอิสระของ v9 (8 ธ.ค.) พบว่ายังไม่ครบ ยังไม่ได้แก้ในรุ่นนี้', 'The chronic pain questionnaire is still Thai and English only. The gaps found by the independent review of v9 (8 Dec) are not fixed in this release')
+    ]
+  },
   {
     v: 'v10', date: '2026-12-08', model: 'Claude Fable', ver: '5.2', modelId: 'claude-fable-5-2', gas: 14,
     req: L('คำขอ 28 ข้อของรอบถัดไป (26 ข้อ เพิ่มตัวอย่าง CIED กับ LVAD/RVAD และ Brugada) และคำตอบ: "ทำไปพร้อมกันได้เลย" สำหรับ 6 ระบบในหน้าข้อเสนอ, Premium "ทำระบบแยกอีกหน้าหนึ่ง", ห้องผ่าตัดระบบเดียวที่กรองตามสถานที่ "และให้มี interventional radiology ด้วย", ยาปฏิชีวนะตามไฟล์ PDF 3 ฉบับที่แนบมา',
@@ -15659,14 +15704,15 @@ V.cases = p => {
   const cur = { when, st, loc, dept }, f = (k, v, l) => { const q = Object.assign({}, cur, { [k]: v }); return `<button class="seg-b ${cur[k] === v ? 'on' : ''}" data-go="cases" data-when="${q.when}" data-st="${q.st}" data-loc="${q.loc}" data-dept="${esc(q.dept)}">${l}</button>`; };
   const depts = [...new Set(inDate.map(v10Dept))].sort((a, b) => v10DeptName(a).localeCompare(v10DeptName(b), 'th'));
   const n = k => inDate.filter(c => v10Loc(c) === k).length;
-  const plan = c => (v10IsLocal(c) ? `<span class="pill">Local</span>` : (c.preop.plan || '—') + (v10AnesAsked(c) ? ` <span class="pill warn">${T('ศัลยแพทย์ขอวิสัญญี', 'Anesthesia requested')}</span>` : ''));
+  const plan = c => (v10IsLocal(c) ? `<span class="pill v11-lock" title="${T('ทีมวิสัญญีอ่านได้อย่างเดียว จนกว่าทีมผ่าตัดจะขอวิสัญญี', 'Read-only for the anesthesia team until the surgical team asks for anesthesia')}">${ico('lock')}Local</span>` : (c.preop.plan || '—') + (v10AnesAsked(c) ? ` <span class="pill warn">${T('ศัลยแพทย์ขอวิสัญญี', 'Anesthesia requested')}</span>` : ''));
   return `${pageHead(T('รายการผ่าตัด', 'Case list'), T('งานบริการระงับความรู้สึก — เลือกผู้ป่วยเพื่อเปิดบันทึก ก่อน/ระหว่าง/หลังผ่าตัด', 'Anesthesia service — open a case to record pre-op, intra-op, recovery and post-op.'))}
     <div class="filters"><div class="seg">${f('when', 'today', T('วันนี้', 'Today'))}${f('when', 'yest', T('ย้อนหลัง', 'Earlier'))}${f('when', 'all', T('ทั้งหมด', 'All'))}</div>
       <div class="seg">${f('st', '', T('ทุกสถานะ', 'Any status'))}${Object.keys(STATUS).map(k => f('st', k, tx(STATUS[k]))).join('')}</div>
       <div class="seg" data-v10="loc" role="group" aria-label="${T('สถานที่', 'Location')}">${f('loc', '', T('ทุกสถานที่', 'Any location'))}${V10_LOC.map(o => f('loc', o.v, `${esc(tx(o))} <span class="muted">${n(o.v)}</span>`)).join('')}</div>
       <label class="v10-deptsel"><span>${T('แผนก', 'Department')}</span><select class="in" data-v10dept data-when="${when}" data-st="${st}" data-loc="${loc}"><option value="">${T('ทุกแผนก', 'All departments')}</option>${depts.map(d => `<option value="${esc(d)}"${d === dept ? ' selected' : ''}>${esc(v10DeptName(d))}</option>`).join('')}</select></label></div>
     <div class="tblwrap"><table class="tbl list v10-cases"><thead><tr><th>${T('ห้อง/ลำดับ', 'OR')}</th><th>${T('เวลา', 'Time')}</th><th>${T('ผู้ป่วย', 'Patient')}</th><th>${T('การผ่าตัด', 'Operation')}</th><th>${T('แผนก', 'Department')}</th><th>ASA</th><th>${T('วิธี', 'Plan')}</th><th>${T('สถานะ', 'Status')}</th></tr></thead>
-    <tbody>${list.length ? list.map(c => { const d = v10Dept(c); return `<tr class="click${v10IsLocal(c) ? ' v10-local' : ''}" data-go="case" data-id="${c.id}" style="--dc:${V10_DEPT[d][1]}"><td class="v10-dc"><b>${esc(c.or)}</b>${c.date !== TODAY ? `<br><span class="muted small">${fmtDate(c.date)}</span>` : ''}${v10Loc(c) !== 'or' ? `<br><span class="muted small">${esc(v10LocName(v10Loc(c)))}</span>` : ''}</td><td>${c.start || ''}</td><td>${pName(c.pid)}${pt(c.pid).flags && pt(c.pid).flags.da ? ' <span class="dot-da">DA</span>' : ''}</td><td>${esc(c.preop.op || c.surgeonOp)}<br><span class="muted small">${esc(c.surgeon)}</span></td><td>${v10DeptChip(d)}</td><td>${c.preop.asa ? c.preop.asa + ((c.preop.asaE || []).includes('E') ? 'E' : '') : '—'}</td><td>${plan(c)}</td><td>${chip(c.status)}</td></tr>`; }).join('') : `<tr class="empty"><td colspan="8">${T('ไม่มีผู้ป่วยตามตัวกรองนี้', 'No cases match this filter')}</td></tr>`}</tbody></table></div>`;
+    <tbody>${list.length ? list.map(c => { const d = v10Dept(c); return `<tr class="click${v10IsLocal(c) ? ' v10-local' : ''}" data-go="case" data-id="${c.id}" style="--dc:${V10_DEPT[d][1]}"><td class="v10-dc"><b>${esc(c.or)}</b>${c.date !== TODAY ? `<br><span class="muted small">${fmtDate(c.date)}</span>` : ''}${v10Loc(c) !== 'or' ? `<br><span class="muted small">${esc(v10LocName(v10Loc(c)))}</span>` : ''}</td><td>${c.start || ''}</td><td>${pName(c.pid)}${pt(c.pid).flags && pt(c.pid).flags.da ? ' <span class="dot-da">DA</span>' : ''}</td><td>${esc(c.preop.op || c.surgeonOp)}<br><span class="muted small">${esc(c.surgeon)}</span></td><td>${v10DeptChip(d)}</td><td>${c.preop.asa ? c.preop.asa + ((c.preop.asaE || []).includes('E') ? 'E' : '') : '—'}</td><td>${plan(c)}</td><td>${chip(c.status)}</td></tr>`; }).join('') : `<tr class="empty"><td colspan="8">${T('ไม่มีผู้ป่วยตามตัวกรองนี้', 'No cases match this filter')}</td></tr>`}</tbody></table></div>
+    <details class="v11-key"${dept ? '' : ' open'}><summary>${T('คำอธิบายสีแผนก', 'Department colour key')} <span class="muted small">(${depts.length})</span></summary><div class="v11-key-l">${depts.map(d => `<button type="button" class="v11-key-b${d === dept ? ' on' : ''}" aria-pressed="${d === dept}" data-go="cases" data-when="${when}" data-st="${st}" data-loc="${loc}" data-dept="${d === dept ? '' : esc(d)}">${v10DeptChip(d)} <span class="muted small">${inDate.filter(c => v10Dept(c) === d).length}</span></button>`).join('')}</div><p class="muted small">${T('สีใช้คู่กับชื่อแผนกเสมอ กดที่แผนกเพื่อกรองรายการ กดซ้ำเพื่อยกเลิก', 'Colour always comes with the department name. Press a department to filter the list; press again to clear.')}</p></details>`;
 };
 document.addEventListener('change', e => { const el = e.target; if (!el.matches || !el.matches('[data-v10dept]')) return; go_('cases', { when: el.dataset.when, st: el.dataset.st, loc: el.dataset.loc, dept: el.value }); });
 
@@ -15760,6 +15806,7 @@ V.premium = q => {
   if (sel) { const m = v10PremCalc(sel), pr = sel.premium, ro = !anes || m.blocked;
     det = `<h2 class="formtitle">${pName(sel.pid)} · ${esc((sel.preop || {}).op || sel.surgeonOp)}</h2><section class="sec v10-prem" data-prem="${sel.id}"><header class="sec-h"><h3>${T('บันทึกหน่วยค่าตอบแทน Premium', 'Premium fee units')}</h3>${state(sel, m)}</header>
       ${m.why.map(w => `<p class="pill ${m.blocked ? 'bad' : 'warn'}">${ico('info')} ${esc(w)}</p>`).join('')}
+      ${m.mins == null || typeof feeWhen !== 'function' ? '' : `<p class="small v11-premot" data-premot="${feeWhen(sel).ot ? 'ot' : 'in'}">${ico('clock')} ${T('ช่วงเวลาที่เริ่มระงับความรู้สึก', 'When anesthesia started')}: <b>${feeWhen(sel).ot ? T('นอกเวลาราชการ', 'outside office hours') : T('ในเวลาราชการ', 'in office hours')}</b> <span class="muted">(${T('แสดงเป็นข้อมูลเท่านั้น ไม่มีผลต่อหน่วย Premium', 'shown for information only; it does not change the Premium units')})</span></p>`}
       <p class="small muted">${T('ระบบเสนอหน่วยจากบันทึกการระงับความรู้สึก วิสัญญีแพทย์ตรวจ แก้ตัวเลขได้ทุกบรรทัด แล้วกดยืนยัน เคส Premium เป็น elective ทั้งหมด จึงไม่มีหน่วยฉุกเฉิน', 'Units are proposed from the anesthesia record. The anesthesiologist checks them, may change any line, then confirms. Premium cases are all elective, so there is no emergency unit.')}</p>
       <div class="tblwrap"><table class="tbl compact v10-premtbl"><thead><tr><th>${T('รายการ', 'Item')}</th><th class="num">${T('ระบบเสนอ', 'Proposed')}</th><th class="num">${T('หน่วยที่บันทึก', 'Units recorded')}</th></tr></thead><tbody>
       ${m.rows.map(r => `<tr><td><label for="premu-${r.k}">${esc(r.l)}</label></td><td class="num">${r.sug}</td><td class="num">${ro ? `<b>${r.val}</b>` : `<input class="in v10-premu${r.edited ? ' ed' : ''}" id="premu-${r.k}" type="number" min="0" step="1" inputmode="numeric" data-premu="${r.k}" data-id="${sel.id}" value="${r.val}">`}${r.edited ? ` <span class="pill warn">${T('แก้แล้ว', 'Edited')}</span>` : ''}</td></tr>`).join('')}
@@ -16234,7 +16281,7 @@ function usApply(db, s) {
   if (sys.includes('or') || sys.includes('premium')) { const c = { id: 'UC' + s.n, pid: id, an: `U${String(s.n).padStart(4, '0')}/${y}`, anNo: `U${String(s.n).padStart(4, '0')}/${y}`, date: TODAY, or: 'U/' + s.n, ward: s.ward || 'หอผู้ป่วยตัวอย่าง', status: 'booked', start: s.start || '15:00', surgeon: s.surgeon || 'นพ.อนันต์ ศัลยกิจ', surgeonDx: dx, surgeonOp: op, preop: {}, intra: {}, pacu: {}, postop: {}, sign: {}, userSample: true }; if (sys.includes('premium')) c.premium = { on: true, u: {} }; db.cases.push(c); }
   if (sys.includes('preOpd')) db.pac.push({ id: 'UA' + s.n, pid: id, time: s.start || '15:00', status: 'waiting', op, ods: 'no', rec: {}, userSample: true });
   if (sys.includes('aps')) { const a = { id: 'US' + s.n, pid: id, modality: s.modality || 'IV-PCA', start: TODAY, status: 'active', op, settings: {}, rounds: [], userSample: true }; db.aps.push(a); if (typeof v10ApsInit === 'function') v10ApsInit(a); }
-  if (sys.includes('chronic')) db.chronic.push({ id: 'UK' + s.n, pid: id, dx, setting: 'opd', next: ymd(addDay(NOW, 14)), type: 'nociceptive', visits: [{ date: TODAY, nrs: num(s.nrs) || 5, note: 'New case' }], userSample: true });
+  if (sys.includes('chronic')) db.chronic.push({ id: 'UK' + s.n, pid: id, dx, setting: 'opd', assess: {}, meds: [], plan: { inter: [], nonph: [] }, next: ymd(addDay(NOW, 14)), type: 'nociceptive', visits: [{ date: TODAY, nrs: num(s.nrs) || 5, note: 'New case' }], userSample: true });
 }
 function usApplyAll(db) { usLoad().forEach(s => { try { usApply(db, s); } catch (e) {} }); }
 function usRemove(db, n) {
@@ -16301,6 +16348,7 @@ const CP_Q = [
     { k: 'cpWhere', t: 'multi', l: L('ท่านปวดบริเวณใดบ้าง แตะบนภาพหรือเลือกจากรายการ เลือกได้หลายแห่ง (ขวาและซ้ายในภาพคือของตัวท่านเอง)', 'Where do you have pain? Touch the picture or choose from the list. You may choose more than one. (Right and left in the picture are your own.)'), o: LISTS.painRegions.map(r => cpO(r, CP_REGION_TH[r] || r, CP_REGION_EN[r] || r)), fig: () => `<div class="pq-fig cp-body">${cpBodyFig()}</div>` },
     { k: 'cpDur', t: 'pick', l: L('ท่านปวดมานานเท่าใดแล้ว', 'How long have you had this pain?'), o: [cpO('lt3', 'น้อยกว่า 3 เดือน', 'Less than 3 months'), cpO('m3_12', '3 เดือน ถึง 1 ปี', '3 months to 1 year'), cpO('y1_5', '1 ถึง 5 ปี', '1 to 5 years'), cpO('gt5', 'มากกว่า 5 ปี', 'More than 5 years')] },
     { k: 'cpOnset', t: 'pick', l: L('ความปวดเริ่มขึ้นอย่างไร', 'How did the pain start?'), o: [cpO('injury', 'หลังอุบัติเหตุหรือบาดเจ็บ', 'After an accident or injury'), cpO('surgery', 'หลังการผ่าตัด', 'After an operation'), cpO('illness', 'หลังการเจ็บป่วย เช่น งูสวัด มะเร็ง', 'After an illness, such as shingles or cancer'), cpO('none', 'ค่อย ๆ เป็นเอง ไม่ทราบสาเหตุ', 'It came on slowly, with no clear cause')] },
+    { k: 'cpWords', t: 'text', area: 1, opt: 1, l: L('เล่าความปวดของท่านด้วยคำของท่านเอง ปวดอย่างไร เป็นตอนไหน (ไม่ตอบก็ได้)', 'Tell us about your pain in your own words: what it is like and when it comes (optional)') },
     { k: 'cpPattern', t: 'pick', l: L('ความปวดเป็นแบบใด', 'What is the pain like over time?'), o: [cpO('const', 'ปวดตลอดเวลา', 'There all the time'), cpO('inter', 'เป็น ๆ หาย ๆ', 'It comes and goes'), cpO('both', 'ปวดตลอดเวลา และมีช่วงที่ปวดมากขึ้น', 'There all the time, with spells when it is worse')] }] },
   { id: 'cb', t: L('ปวดมากแค่ไหน', 'How strong the pain is'), q: [
     { k: 'cpNow', t: 'pick', nrs: 1, l: L('ตอนนี้ท่านปวดมากแค่ไหน (0 = ไม่ปวดเลย, 10 = ปวดมากที่สุดเท่าที่นึกได้)', 'How strong is your pain right now? (0 = no pain, 10 = the worst pain you can imagine)'), o: CP_010 },
@@ -16310,6 +16358,8 @@ const CP_Q = [
   { id: 'cc', t: L('ลักษณะของความปวด', 'What the pain feels like'), q: CP_DN4.map(([k, , l], i) => ({ k, t: 'yn', l: L(`${i < 3 ? 'ความปวดของท่านมีลักษณะนี้หรือไม่' : 'บริเวณที่ปวดมีอาการนี้ร่วมด้วยหรือไม่'}: ${l.th}`, `${i < 3 ? 'Does your pain feel like this' : 'Do you have this in the painful area'}: ${l.en}?`) })) },
   { id: 'cd', t: L('ความปวดรบกวนชีวิตประจำวันแค่ไหน', 'How much the pain gets in the way'), q: CP_INT.map(([k, , l]) => ({ k, t: 'pick', nrs: 1, l: L(`ใน 24 ชั่วโมงที่ผ่านมา ความปวดรบกวน "${l.th}" มากแค่ไหน (0 = ไม่รบกวน, 10 = รบกวนมากที่สุด)`, `In the last 24 hours, how much has pain interfered with: ${l.en}? (0 = not at all, 10 = completely)`), o: CP_010, w: k === 'cpIWork' ? (a, c) => c.cps !== 'i' : undefined })) },
   { id: 'ce', t: L('การรักษาและความรู้สึก', 'Treatment and how you feel'), q: [
+    { k: 'cpBetter', t: 'text', area: 1, opt: 1, l: L('อะไรทำให้ความปวดดีขึ้น (ไม่ตอบก็ได้)', 'What makes the pain better? (optional)') },
+    { k: 'cpWorse', t: 'text', area: 1, opt: 1, l: L('อะไรทำให้ความปวดแย่ลง (ไม่ตอบก็ได้)', 'What makes the pain worse? (optional)') },
     { k: 'cpMeds', t: 'text', area: 1, opt: 1, l: L('ยาแก้ปวดที่ท่านใช้อยู่ (เท่าที่จำได้ ไม่ตอบก็ได้)', 'Pain medicines you are taking (as far as you remember; optional)') },
     { k: 'cpRelief', t: 'pick', l: L('การรักษาหรือยาที่ได้รับอยู่ ช่วยให้ปวดลดลงมากแค่ไหน', 'How much do your treatments or medicines relieve the pain?'), o: [cpO('r0', 'ไม่ช่วยเลย', 'Not at all'), cpO('r25', 'ช่วยเล็กน้อย', 'A little'), cpO('r50', 'ช่วยได้ประมาณครึ่งหนึ่ง', 'About half'), cpO('r75', 'ช่วยได้มาก', 'A lot'), cpO('r100', 'หายปวด', 'Completely'), cpO('na', 'ยังไม่ได้รับการรักษา', 'No treatment yet')] },
     { k: 'cpSE', t: 'multi', l: L('ท่านมีอาการข้างเคียงจากยาแก้ปวดหรือไม่ (เลือกได้หลายข้อ)', 'Do you have side effects from pain medicines? (choose all that apply)'), o: [cpO('Constipation', 'ท้องผูก', 'Constipation'), cpO('Nausea', 'คลื่นไส้ อาเจียน', 'Feeling sick or vomiting'), cpO('Drowsiness', 'ง่วงซึม', 'Drowsiness'), cpO('Dizziness', 'เวียนศีรษะ', 'Dizziness'), cpO('Dry mouth', 'ปากแห้ง', 'Dry mouth'), cpO('None', 'ไม่มี', 'None')] },
@@ -16319,6 +16369,9 @@ const CP_Q = [
     { k: 'cpGoal', t: 'text', area: 1, opt: 1, l: L('สิ่งที่ท่านอยากทำได้มากขึ้นเมื่อปวดลดลง (ไม่ตอบก็ได้)', 'What would you like to be able to do more of when the pain is better? (optional)') },
     { k: 'cpNote', t: 'text', area: 1, opt: 1, l: L('มีเรื่องอื่นที่อยากบอกทีมระงับปวดหรือไม่ (ไม่ตอบก็ได้)', 'Anything else you want to tell the pain team? (optional)') }] }
 ];
+/* v11: the free-text answers, shown to staff as the patient's own words */
+const CP_SAID = [['cpWords', L('ความปวดในคำของผู้ป่วย', 'The pain in the patient\'s words')], ['cpBetter', L('สิ่งที่ทำให้ดีขึ้น', 'What makes it better')], ['cpWorse', L('สิ่งที่ทำให้แย่ลง', 'What makes it worse')], ['cpGoal', L('สิ่งที่ผู้ป่วยอยากทำได้มากขึ้น', 'What the patient wants to do more of')], ['cpNote', L('เรื่องอื่นที่ผู้ป่วยอยากบอก', 'Anything else the patient wants to say')]];
+function cpSaidHTML(a, lang) { const rows = CP_SAID.filter(([q]) => typeof a[q] === 'string' && a[q].trim()); return rows.length ? `<div class="cp-said"><p class="cp-said-h">${ico('user')} ${T('คำของผู้ป่วยเอง (ไม่ใช่บันทึกของแพทย์)', 'The patient\'s own words (not the clinician\'s note)')}</p>${rows.map(([q, l]) => `<blockquote><span class="muted small">${esc(tx(l))}</span><p lang="${lang === 'en' ? 'en' : 'th'}">${esc(a[q].trim())}</p></blockquote>`).join('')}</div>` : ''; }
 const CP_ALL = CP_Q.flatMap(s => s.q.map(q => ({ ...q, sec: s })));
 const cpVisible = (q, a, ctx) => !q.w || q.w(a, ctx);
 const cpMissing = (a, ctx) => CP_ALL.filter(q => !q.opt && cpVisible(q, a, ctx) && !pqAnswered(q, a));
@@ -16383,7 +16436,7 @@ function cpCardHTML(k) {
       <div><dt>${T('DN4 เฉพาะข้อคำถาม', 'DN4 interview items')}</dt><dd><b>${s.dn4}</b>/7 ${pill(s.neuro ? 'warn' : 'ok', s.neuro ? T('น่าจะมีปวดเหตุพยาธิสภาพประสาท (≥ 3)', 'neuropathic pain likely (≥ 3)') : T('ไม่เข้าเกณฑ์', 'below the cut-off'))}</dd></div>
       <div><dt>${T('2Q ซึมเศร้า', '2Q depression screen')}</dt><dd>${pill(s.mood ? 'warn' : 'ok', s.mood ? T('มีความเสี่ยง ประเมินต่อด้วย 9Q', 'positive: continue with the 9Q') : T('ปกติ', 'negative'))}</dd></div>
       <div><dt>${T('ตำแหน่งที่ปวด', 'Where')}</dt><dd>${esc(reg)}</dd></div></dl>
-    ${f.ans.cpGoal ? `<p class="fu-note"><span class="muted small">${T('เป้าหมายของผู้ป่วย', 'The patient\'s goal')}:</span> <span lang="${f.lang}">${esc(f.ans.cpGoal)}</span></p>` : ''}
+    ${cpSaidHTML(f.ans, f.lang)}
     <p class="small muted">${T('ตอบเมื่อ', 'Answered')} ${fmtDT(f.at)} · ${f.set === 'i' ? T('ผู้ป่วยใน', 'inpatient') : T('ผู้ป่วยนอก', 'outpatient')} · ${f.lang === 'en' ? 'English' : 'ไทย'}${f.imp ? ` · ${T('นำเข้าแบบประเมินแล้วโดย', 'copied into the assessment by')} ${esc(f.imp.by)} ${fmtDT(f.imp.at)}` : ''}</p>
     <details><summary>${T('ดูคำตอบทั้งหมด', 'All answers')}</summary><div class="tblwrap">${cpAnswersHTML(f)}</div></details>
     <div class="btnrow">${anes && !f.imp ? `<button class="btn sm pri" data-act="cpImport" data-id="${k.id}">${ico('check')}${T('นำคำตอบเข้าแบบประเมิน', 'Copy the answers into the assessment')}</button>` : ''}${qr}</div>
@@ -16399,6 +16452,9 @@ function cpImport(k, f, by) {
   r.q2 = Object.assign({}, r.q2, a.cpQ1 ? { q1: a.cpQ1 === 'yes' ? 1 : 0 } : {}, a.cpQ2 ? { q2: a.cpQ2 === 'yes' ? 1 : 0 } : {});
   const note = S.lang === 'en' ? `Patient questionnaire: interference ${s.int}/10, DN4 interview ${s.dn4}/7${s.mood ? ', 2Q positive' : ''}${s.red ? ', WARNING SYMPTOM' : ''}` : `แบบสอบถามผู้ป่วย: รบกวนชีวิตประจำวัน ${s.int}/10, DN4 ข้อคำถาม ${s.dn4}/7${s.mood ? ', 2Q บวก' : ''}${s.red ? ', มีอาการเตือน' : ''}`;
   const today = k.visits.find(v => v.date === TODAY); if (today) { today.nrs = s.avg; today.note = today.note ? `${today.note} · ${note}` : note; } else k.visits.push({ date: TODAY, nrs: s.avg, note });
+  /* v11: free text stays the patient's own words, kept apart from what the clinician writes */
+  const said = {}; CP_SAID.forEach(([q]) => { if (typeof a[q] === 'string' && a[q].trim()) said[q] = a[q].trim(); });
+  if (Object.keys(said).length) r.ptSaid = Object.assign(said, { at: f.at, lang: f.lang, set: f.set });
   f.imp = { by, at: `${TODAY} ${nowHM()}` };
 }
 Object.assign(ACTS, {
@@ -16433,7 +16489,7 @@ function cpSeed(db) {
   if (ki) db.cpq[ki.pid] = { pid: ki.pid, code: 'CPDEMO9', iso: new Date(NOW.getTime() - 3 * 3600e3).toISOString(), at: `${TODAY} ${hm(addMin(NOW, -180))}`, lang: 'th', via: 'phone', set: 'i',
     ans: ans({ cpWhere: ['Pelvis / perineum', 'Low back', 'Leg (L)'], cpDur: 'm3_12', cpNow: '7', cpWorst: '9', cpLeast: '4', cpAvg: '7', cpCold: 'no', cpItch: 'no', cpNumb: 'yes', cpIGa: '8', cpIMood: '7', cpIWalk: '8', cpIRel: '5', cpISleep: '9', cpIJoy: '8', cpRelief: 'r25', cpSE: ['Constipation', 'Nausea'], cpQ1: 'yes', cpQ2: 'yes', cpMeds: 'Morphine น้ำ, MST', cpNote: 'ปวดมากตอนกลางคืน' }) };
 }
-const CP_API = { CP_Q, CP_ALL, CP_DN4, CP_INT, cpScore, cpMissing, cpLink, cpMerge, cpImport, cpSetOf };
+const CP_API = { CP_SAID, cpSaidHTML, CP_Q, CP_ALL, CP_DN4, CP_INT, cpScore, cpMissing, cpLink, cpMerge, cpImport, cpSetOf };
 
 /* ---- info10.js ---- */
 /* ===== v10 package J: an explanation under every scale and questionnaire, and source lists that link to the originals =====
@@ -16488,7 +16544,7 @@ const SI = (n, what, how, src, note) => ({ n, what, how, src, note });
 const SCALE_INFO = {
   asa: SI('ASA physical status', L('สรุปสุขภาพโดยรวมของผู้ป่วยก่อนการระงับความรู้สึก', 'A summary of the patient\'s overall health before anesthesia.'),
     L('ASA I แข็งแรงดี, II โรคประจำตัวเล็กน้อย, III โรครุนแรง, IV โรครุนแรงที่คุกคามชีวิตตลอดเวลา, V ใกล้เสียชีวิตถ้าไม่ผ่าตัด, VI สมองตายเพื่อบริจาคอวัยวะ เติม E เมื่อเป็นการผ่าตัดฉุกเฉิน ไม่ได้ทำนายความเสี่ยงของการผ่าตัดโดยลำพัง', 'ASA I healthy, II mild systemic disease, III severe systemic disease, IV severe disease that is a constant threat to life, V moribund without the operation, VI brain-dead organ donor. Add E for an emergency. It does not predict surgical risk on its own.'),
-    [['ASA Physical Status Classification System (แก้ไขล่าสุด 13 ธ.ค. 2020)', 'https://www.asahq.org/standards-and-practice-parameters']]),
+    [['ASA Physical Status Classification System (2020)', 'https://www.asahq.org/standards-and-practice-parameters']]),
   mallampati: SI('Modified Mallampati', L('สิ่งที่มองเห็นในช่องปากเมื่อผู้ป่วยนั่ง อ้าปากเต็มที่ แลบลิ้น โดยไม่เปล่งเสียง', 'What can be seen in the mouth with the patient sitting, mouth fully open, tongue out, without phonation.'),
     L('I เห็นเพดานอ่อน ลิ้นไก่ และ pillar, II เห็นเพดานอ่อนและลิ้นไก่, III เห็นเพดานอ่อนและโคนลิ้นไก่, IV เห็นเฉพาะเพดานแข็ง ระดับ III–IV สัมพันธ์กับการใส่ท่อช่วยหายใจยาก แต่ใช้อย่างเดียวทำนายได้ไม่ดี ให้ดูร่วมกับการตรวจอื่น', 'I soft palate, uvula and pillars; II soft palate and uvula; III soft palate and base of uvula; IV hard palate only. Classes III–IV go with difficult laryngoscopy, but the test is weak alone: read it with the other airway tests.'),
     [['Samsoon GL, Young JR. Anaesthesia 1987;42:487–90 (PMID 3592174)', pmURL(3592174)]]),
@@ -17147,6 +17203,287 @@ ACTS.kOpen = b => { const sys = b.dataset.sys; if (!sysFor(S.role).includes(sys)
 const K_SRC = [...NORA_SRC, ...LAB_SRC.slice(0, 2), AN_SRC[0], ...DR_SRC];
 const K10_API = { noraStatus, noraPreWarn, noraObsSum, labStatus, labReqWarn, labHrWarn, teamRooms, teamCheck, teamAuto, TEAM_RULES0, anClass, anList, anState, AN_TARGET, eqDue, eqProblems, eqAddM, drSec, K_SRC, K_BUILT };
 
+/* ---- v11.js ---- */
+/* ===== v11: gaps found when v10 was checked against the plan of the round (plan-next-round.md, part 3 items 8-12 and item 15) =====
+   Nothing stored is renamed. Sample patients added in v10 keep working; new ones use the v11 shape (v: 11).
+   Clinical lists are for a prototype with mock data; each names its source and the anesthesiologist reviews before real use. */
+
+/* ---------- A. sample patients the user adds: every system, a status and a technique, a made-up name from the app ---------- */
+const US11_PLAN = [
+  { v: 'GA', th: 'GA', en: 'General anesthesia', plan: 'GA', tech: ['Oro-endotracheal tube'] },
+  { v: 'Spinal', th: 'Spinal', en: 'Spinal', plan: 'RA', tech: ['Spinal block'] },
+  { v: 'CSE', th: 'CSE (combined spinal-epidural)', en: 'CSE (combined spinal-epidural)', plan: 'RA', tech: ['Combined spinal-epidural'] },
+  { v: 'Epidural', th: 'Epidural อย่างเดียว', en: 'Epidural alone', plan: 'RA', tech: ['Epidural analgesia'] },
+  { v: 'MAC', th: 'MAC', en: 'MAC', plan: 'MAC', tech: ['High-flow nasal oxygen'] },
+  { v: 'GA + epidural', th: 'GA ร่วมกับ epidural', en: 'GA with epidural', plan: 'GA combined RA', tech: ['Oro-endotracheal tube', 'Epidural analgesia'] },
+  { v: 'Nerve block', th: 'Nerve block อย่างเดียว', en: 'Nerve block alone', plan: 'RA', tech: ['Brachial plexus block (supraclavicular)', 'Ultrasound'] }];
+const US11_STATUS = ['booked', 'preop', 'ready', 'intraop', 'pacu', 'ward', 'done'];
+const US11_SYS = [SC_o('or', 'ห้องผ่าตัดและนอกห้องผ่าตัด', 'Operating room and outside it'), SC_o('preOpd', 'คลินิกก่อนผ่าตัด OPD (นัดวันนี้)', 'Pre-op clinic OPD (appointment today)'), SC_o('preIpd', 'ปรึกษาก่อนผ่าตัด IPD', 'Pre-op consultation IPD'),
+  SC_o('aps', 'ระงับปวดเฉียบพลัน (APS)', 'Acute pain service'), SC_o('chronic', 'ระงับปวดเรื้อรัง', 'Chronic pain'), SC_o('ward', 'รับปรึกษาจากหอผู้ป่วย', 'Ward consultation'), SC_o('premium', 'Premium (เคส elective)', 'Premium (elective case)')];
+const us11Id = n => 'P' + (9000 + n);                       /* P9001 … so that the QR questionnaires accept the patient like any other */
+const us11Pid = s => (s.v === 11 ? us11Id(s.n) : 'U' + s.n);
+/* a made-up name from the app's own lists: nobody types a name, so no real name gets in */
+function us11Name(sex, age, a, b) {
+  a = ((+a || 0) % 32 + 32) % 32; b = ((+b || 0) % 32 + 32) % 32; const kid = age < 15, m = sex !== 'F';
+  return { prefix: kid ? (m ? 'ด.ช.' : 'ด.ญ.') : m ? 'นาย' : age < 30 ? 'น.ส.' : 'นาง', fname: (m ? H10_M : H10_F)[a], lname: H10_L[b],
+    en: `${kid ? (m ? 'Master' : 'Miss') : m ? 'Mr.' : age < 30 ? 'Ms.' : 'Mrs.'} ${(m ? H10_EN_M : H10_EN_F)[a]} ${H10_EN_L[b]}` };
+}
+const us11Roll = d => { d.na = Math.floor(Math.random() * 32); d.nb = Math.floor(Math.random() * 32); return d; };
+const us11Draft = () => us11Roll({ v: 11, sex: 'M', age: 45, bw: 65, ht: 165, asa: '2', dept: 'General surgery', loc: 'or', plan: 'GA', status: 'booked', sys: ['or'] });
+const usApplyV10 = usApply;
+usApply = function (db, s) {
+  if (s.v !== 11) return usApplyV10(db, s);
+  const id = us11Id(s.n); if (db.P[id]) return;
+  const y = beYear(), hn = `U${String(s.n).padStart(4, '0')}/${y}`, sex = s.sex === 'F' ? 'F' : 'M', age = Math.min(100, Math.max(0, Math.round(num(s.age) || 0))), nm = us11Name(sex, age, s.na, s.nb);
+  const dob = new Date(NOW.getFullYear() - age, NOW.getMonth(), 1); if (age === 0) dob.setMonth(dob.getMonth() - 6);
+  const bw = num(s.bw) || (age < 15 ? Math.max(4, age * 2 + 8) : 60), ht = num(s.ht) || (age < 15 ? Math.max(55, age * 6 + 77) : 160);
+  const p = v10Pat(db, id, hn, nm.prefix, nm.fname, nm.lname, nm.en, sex, ymd(dob), bw, ht, { userSample: true, admission: s.note || '' });
+  if (s.allergy) p.allergies = [{ agent: s.allergy, reaction: s.reaction || '' }];
+  if (db.res && !db.res[id]) db.res[id] = [];
+  const sys = s.sys || [], op = s.op || 'Sample operation', dx = s.dx || 'Sample diagnosis', dept = V10_DEPT[s.dept] ? s.dept : 'General surgery', loc = V10_LOC.some(o => o.v === s.loc) ? s.loc : 'or';
+  const surgeon = 'นพ.อนันต์ ศัลยกิจ', ward = loc === 'icu' ? 'ICU อายุรกรรม' : 'หอผู้ป่วยตัวอย่าง', day = k => ymd(addDay(NOW, k)), T0 = new Date(NOW); T0.setSeconds(0, 0);
+  if (sys.includes('or') || sys.includes('premium')) {
+    const pl = US11_PLAN.find(x => x.v === s.plan) || US11_PLAN[0], st = US11_STATUS.includes(s.status) ? s.status : 'booked', dur = 60, room = (loc === 'or' ? 'U' : v10LocName(loc).replace(/\s+/g, ' ')) + '/' + s.n;
+    const o = { id: 'UC' + s.n, pid: id, an: hn, anNo: hn, ward, surgeon, dx, op, svc: dept, asa: ['1', '2', '3', '4'].includes(String(s.asa)) ? +s.asa : 2, status: st, plan: pl.plan, tech: pl.tech.slice(), pain: ['Oral analgesics'], dur, seed: 5 + s.n, or: room };
+    const g = guessProc(op); if (g) o.proc = g;
+    if (['booked', 'preop', 'ready'].includes(st)) Object.assign(o, { date: TODAY, start: '15:00' });
+    else if (st === 'intraop') o.startDate = addMin(T0, -45);
+    else if (st === 'pacu') o.startDate = addMin(T0, -(dur + 25));
+    else { const d = day(st === 'ward' ? -2 : -3); Object.assign(o, { date: d, startDate: new Date(`${d}T10:15:00`) }); }
+    const c = mkCase(db, o); c.dept = dept; c.loc = loc; c.userSample = true; c.v10Tech = pl.v;
+    if (c.intra && c.intra.anesStart) { const i = c.intra, at = m => hm(addMin(new Date(`${c.date}T${i.anesStart}:00`), m));
+      if (pl.v === 'CSE') i.druglog = [{ t: at(5), drug: 'Bupivacaine 0.5% heavy', dose: '2.4', unit: 'mL', route: 'IT' }, { t: at(18), drug: 'Cefazolin', dose: '2', unit: 'g', route: 'IV' }, { t: at(50), drug: 'Bupivacaine 0.25%', dose: '6', unit: 'mL', route: 'Epidural' }];
+      if (pl.v === 'Epidural') i.druglog = [{ t: at(4), drug: 'Lidocaine 2% with adrenaline 1:200,000', dose: '3', unit: 'mL', route: 'Epidural' }, { t: at(8), drug: 'Lidocaine 2% with adrenaline 1:200,000', dose: '12', unit: 'mL', route: 'Epidural' }, { t: at(18), drug: 'Cefazolin', dose: '2', unit: 'g', route: 'IV' }];
+      if (pl.v === 'MAC') { i.druglog = [{ t: at(3), drug: 'Midazolam', dose: '1', unit: 'mg', route: 'IV' }, { t: at(4), drug: 'Fentanyl', dose: '25', unit: 'mcg', route: 'IV' }]; i.events = (i.events || []).filter(e => e.c !== 'induction'); i.monitors = ['ECG', 'NIBP', 'SpO₂', 'EtCO₂']; }
+      if (pl.v === 'Nerve block') { i.druglog = [{ t: at(2), drug: 'Midazolam', dose: '1', unit: 'mg', route: 'IV' }, { t: at(5), drug: 'Ropivacaine 0.5%', dose: '25', unit: 'mL', route: 'Perineural' }, { t: at(22), drug: 'Cefazolin', dose: '2', unit: 'g', route: 'IV' }]; i.events = (i.events || []).filter(e => e.c !== 'induction'); }
+      if (typeof v10FluidCarry === 'function') v10FluidCarry(i);
+    }
+    if (sys.includes('premium')) c.premium = { on: true, u: {} };
+  }
+  if (sys.includes('preOpd')) db.pac.push({ id: 'UA' + s.n, pid: id, time: '15:00', status: 'waiting', op, ods: 'no', rec: {}, userSample: true });
+  if (sys.includes('preIpd')) db.consults.push({ id: 'UPC' + s.n, pid: id, created: `${TODAY} 08:00`, status: 'pending', from: surgeon, service: dept, src: 'ipd', fromU: 'surg01', userSample: true, rep: {},
+    req: { surgeon, service: dept, phone: '0000', urgency: 'routine', loc: ward, dx, op, proc: guessProc(op) || undefined, side: 'na', approach: 'open', dur: 1, ebl: '<500', setting: 'inpatient', tDate: day(3), bw, ht, comorbid: [], meds: [], allergy: s.allergy ? 'yes' : 'no', prevProb: 'no', uri: 'no', smoke: 'no', invDone: [], consDone: [], reason: ['High-risk pre-anesthetic evaluation'], q: S.lang === 'en' ? 'Sample consultation added by the user' : 'คำปรึกษาตัวอย่างที่ผู้ใช้เพิ่มเอง', special: ['None'] } });
+  if (sys.includes('ward')) db.ward.push({ id: 'UW' + s.n, pid: id, created: `${TODAY} 08:00`, status: 'pending', ward, bed: String(s.n), by: 'พญ.อรวรรณ สุขใจ (Med R1)', urgency: 'routine', userSample: true, rep: {},
+    req: { type: 'iv', reason: S.lang === 'en' ? 'Sample ward consultation added by the user: difficult venous access' : 'คำปรึกษาตัวอย่างที่ผู้ใช้เพิ่มเอง: เปิดเส้นเลือดยาก', antico: 'no', consentDone: 'yes' } });
+  if (sys.includes('aps')) { const a = { id: 'US' + s.n, pid: id, modality: s.modality || 'IV-PCA', start: TODAY, status: 'active', op, settings: {}, rounds: [], userSample: true }; db.aps.push(a); if (typeof v10ApsInit === 'function') v10ApsInit(a); }
+  if (sys.includes('chronic')) { const set = s.cpSet === 'ipd' ? 'ipd' : 'opd'; db.chronic.push({ id: 'UK' + s.n, pid: id, dx, setting: set, assess: { setting: set }, meds: [], plan: { inter: [], nonph: [] }, next: ymd(addDay(NOW, 14)), type: 'nociceptive', visits: [{ date: TODAY, nrs: 5, note: 'New case' }], userSample: true }); }
+};
+H10_API.usApply = usApply;
+const usRemoveV10 = usRemove;
+function us11Remove(db, s) {
+  if (s.v !== 11) return usRemoveV10(db, s.n);
+  const id = us11Id(s.n); delete db.P[id]; if (db.res) delete db.res[id]; if (db.pq) delete db.pq[id]; if (db.cpq) delete db.cpq[id];
+  ['cases', 'pac', 'aps', 'chronic', 'consults', 'ward', 'alerts'].forEach(k => { if (Array.isArray(db[k])) db[k] = db[k].filter(x => x.pid !== id); });
+}
+SCHEMA.userSample11 = { id: 'userSample11', sections: [{ id: 's', reactive: true, title: L('ข้อมูลผู้ป่วยตัวอย่าง', 'Sample patient'), f: [
+  { t: 'calc', k: 'usName', l: L('ชื่อและ HN (ระบบสุ่มชื่อสมมติให้)', 'Name and HN (a made-up name from the app)'), f: r => { const n = us11Name(r.sex, num(r.age) || 0, r.na, r.nb); return `<b class="us11-name">${esc(S.lang === 'en' ? n.en : `${n.prefix}${n.fname} ${n.lname}`)}</b> <button type="button" class="btn sm ghost" data-act="usRoll">${ico('refresh')}${T('สุ่มชื่อใหม่', 'Another name')}</button><br><span class="muted small">${T('ชื่อมาจากรายชื่อสมมติของระบบ พิมพ์ชื่อเองไม่ได้ เพื่อไม่ให้มีชื่อผู้ป่วยจริงเข้ามา', 'The name comes from the app\'s list of made-up names. It cannot be typed, so that no real name gets in.')}</span>`; } },
+  { t: 'row', f: [{ k: 'sex', t: 'radio', l: L('เพศ', 'Sex'), o: [SC_o('M', 'ชาย', 'Male'), SC_o('F', 'หญิง', 'Female')] }, { k: 'age', t: 'num', l: L('อายุ', 'Age'), unit: L('ปี', 'years') }, { k: 'bw', t: 'num', l: L('น้ำหนัก', 'Weight'), unit: 'kg' }, { k: 'ht', t: 'num', l: L('ส่วนสูง', 'Height'), unit: 'cm' }] },
+  { k: 'dx', t: 'text', l: L('การวินิจฉัย', 'Diagnosis') }, { k: 'op', t: 'text', l: L('การผ่าตัด / หัตถการ', 'Operation / procedure') },
+  { t: 'row', f: [{ k: 'dept', t: 'select', l: L('แผนก', 'Department'), o: Object.keys(V10_DEPT).map(d => ({ v: d, th: V10_DEPT[d][0], en: d })) }, { k: 'loc', t: 'select', l: L('สถานที่', 'Location'), o: V10_LOC }] },
+  { k: 'sys', t: 'checks', l: L('ให้ผู้ป่วยรายนี้ปรากฏในระบบใดบ้าง', 'Which systems should show this patient'), o: US11_SYS },
+  { t: 'row', w: r => (r.sys || []).some(x => x === 'or' || x === 'premium'), f: [{ k: 'plan', t: 'select', l: L('วิธีระงับความรู้สึก', 'Anesthetic technique'), o: US11_PLAN }, { k: 'status', t: 'select', l: L('สถานะของเคส', 'Status of the case'), o: US11_STATUS.map(k => ({ v: k, th: STATUS[k].th, en: STATUS[k].en })) }, { k: 'asa', t: 'select', l: L('ASA', 'ASA'), o: ['1', '2', '3', '4'] }] },
+  { t: 'calc', k: 'usStNote', l: L('ระเบียนที่ระบบสร้างให้', 'What the app builds'), w: r => (r.sys || []).some(x => x === 'or' || x === 'premium'), f: r => `<span class="small">${esc(us11Built(r.status))}${(r.sys || []).includes('premium') && !['pacu', 'ward', 'done'].includes(r.status) ? ` ${T('Premium จะคิดหน่วยได้เมื่อเคสมีเวลาเริ่มและสิ้นสุดการระงับความรู้สึก (สถานะห้องพักฟื้นเป็นต้นไป)', 'Premium units can be counted once the case has anesthesia start and end times (recovery room onwards).')}` : ''}</span>` },
+  { k: 'modality', t: 'select', l: L('วิธีระงับปวด (APS)', 'Analgesia method (APS)'), o: LISTS.apsModality, w: r => (r.sys || []).includes('aps') },
+  { k: 'cpSet', t: 'radio', l: L('คลินิกปวดเรื้อรัง', 'Chronic pain setting'), o: [SC_o('opd', 'ผู้ป่วยนอก (OPD)', 'Outpatient (OPD)'), SC_o('ipd', 'ผู้ป่วยใน (IPD)', 'Inpatient (IPD)')], w: r => (r.sys || []).includes('chronic') },
+  { t: 'row', f: [{ k: 'allergy', t: 'text', l: L('แพ้ยา / สาร', 'Allergy') }, { k: 'reaction', t: 'text', l: L('อาการ', 'Reaction') }] },
+  { k: 'note', t: 'area', rows: 2, l: L('ประวัติย่อ (ข้อมูลสมมติ)', 'Short history (made up)') }
+] }] };
+function us11Built(st) {
+  const m = { booked: L('เคสรอประเมิน ยังไม่มีบันทึก', 'A booked case with no records yet'), preop: L('แบบประเมินก่อนผ่าตัดที่กรอกไปบางส่วน', 'A pre-operative assessment that is partly filled'), ready: L('แบบประเมินก่อนผ่าตัดครบและลงนามแล้ว', 'A complete, signed pre-operative assessment'),
+    intraop: L('ก่อนผ่าตัดครบ และบันทึกระหว่างผ่าตัดที่กำลังดำเนินอยู่ (สัญญาณชีพ ยา เหตุการณ์)', 'Pre-op complete, and an anesthesia record in progress (vital signs, drugs, events)'), pacu: L('ก่อนและระหว่างผ่าตัดครบ และบันทึกห้องพักฟื้นที่ยังไม่จำหน่าย', 'Pre-op and intra-op complete, and a recovery record not yet discharged'),
+    ward: L('ก่อนผ่าตัด ระหว่างผ่าตัด และห้องพักฟื้นครบ รอเยี่ยมหลังผ่าตัด', 'Pre-op, intra-op and recovery complete; the post-operative visit is due'), done: L('ครบทุกบันทึกรวมการเยี่ยมหลังผ่าตัด', 'Every record, including the post-operative visit') };
+  return tx(m[st] || m.booked);
+}
+V.mySamples = q => {
+  const list = usLoad(); if (!S.usDraft || S.usDraft.v !== 11) S.usDraft = us11Draft();
+  if (q && q.sys && US11_SYS.some(o => o.v === q.sys) && S.us11From !== q.sys) { S.us11From = q.sys; S.usDraft.sys = [q.sys]; if (q.sys === 'premium') S.usDraft.status = 'done'; }
+  const form = formHTML(SCHEMA.userSample11, S.usDraft, {}, { id: 'us-new' });
+  const sysL = k => { const o = US11_SYS.find(x => x.v === k); return o ? tx(o).replace(/ \(.*/, '') : k; };
+  const who = s => { if (s.v !== 11) return `${s.prefix || ''}${s.fname || ''} ${s.lname || ''}`; const n = us11Name(s.sex, num(s.age) || 0, s.na, s.nb); return S.lang === 'en' ? n.en : `${n.prefix}${n.fname} ${n.lname}`; };
+  return `${pageHead(T('ผู้ป่วยตัวอย่างที่เพิ่มเอง', 'Sample patients you add'), T('เพิ่มผู้ป่วยสมมติเพื่อทดลองใช้ระบบต่าง ๆ ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น และลบได้ทุกเมื่อ', 'Add made-up patients to try the systems. They are kept in this browser only and can be removed at any time.'))}
+    <section class="blk"><h2>${T('รายการที่เพิ่มไว้', 'Added so far')} <span class="sec-count">${list.length}</span></h2>
+    ${list.length ? `<div class="tblwrap"><table class="tbl compact us11-list"><thead><tr><th>${T('ผู้ป่วย', 'Patient')}</th><th>${T('การผ่าตัด', 'Operation')}</th><th>${T('ระบบ', 'Systems')}</th><th></th></tr></thead><tbody>${list.map(s => `<tr><td><b>${esc(who(s))}</b><br><span class="muted small">HN U${String(s.n).padStart(4, '0')}</span></td><td>${esc(s.op || '')}<br><span class="muted small">${esc(s.dx || '')}${s.v === 11 && (s.sys || []).some(x => x === 'or' || x === 'premium') ? ` · ${esc(s.plan || '')} · ${esc(tx(STATUS[s.status] || STATUS.booked))}` : ''}</span></td><td>${(s.sys || []).map(k => `<span class="pill">${esc(sysL(k))}</span>`).join(' ')}</td><td class="acts"><button class="btn sm ghost" data-act="usDel" data-n="${s.n}">${T('ลบ', 'Remove')}</button></td></tr>`).join('')}</tbody></table></div><p><button class="btn ghost" data-act="usClear">${T('ล้างผู้ป่วยที่เพิ่มเองทั้งหมด', 'Clear all added patients')}</button></p>` : `<p class="muted">${T('ยังไม่มีผู้ป่วยที่เพิ่มเอง', 'No added patients yet')}</p>`}</section>
+    <h2 class="formtitle">${T('เพิ่มผู้ป่วยตัวอย่าง', 'Add a sample patient')}</h2>
+    <div class="ds warn"><p class="ds-h">${T('ใช้ข้อมูลสมมติเท่านั้น ห้ามกรอกข้อมูลผู้ป่วยจริง', 'Use made-up data only. Do not enter real patient data.')}</p><p class="small">${T('ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ไม่ส่งไปที่อื่น และจะหายเมื่อล้างข้อมูลเบราว์เซอร์', 'It is kept in this browser, sent nowhere, and is lost when the browser data is cleared.')}</p></div>${form}
+    <div class="abar"><span class="savestate"></span><div class="abar-r"><button class="btn pri" data-act="usAdd">${T('เพิ่มผู้ป่วย', 'Add patient')}</button></div></div>`;
+};
+ACTS.usRoll = () => { if (S.usDraft) us11Roll(S.usDraft); S.keepScroll = true; render(); };
+ACTS.usAdd = () => {
+  const d = S.usDraft || {}; if (!(d.sys || []).length) { toast(T('เลือกอย่างน้อยหนึ่งระบบ', 'Choose at least one system'), 'warn'); return; }
+  const age = num(d.age); if (age == null || age < 0 || age > 100) { toast(T('ใส่อายุ 0 ถึง 100 ปี', 'Enter an age from 0 to 100 years'), 'warn'); return; }
+  const list = usLoad(), n = list.reduce((m, s) => Math.max(m, s.n), 0) + 1; if (n > 900) { toast(T('เพิ่มได้ไม่เกิน 900 ราย ลบรายเก่าก่อน', 'No more than 900; remove older ones first'), 'warn'); return; }
+  const s = Object.assign({}, d, { v: 11, n, at: `${TODAY} ${nowHM()}` }); list.push(s);
+  const ok = usSave(list); usApply(S.db, s); S.usDraft = null; S.us11From = null; markDirty();
+  toast(ok ? T('เพิ่มผู้ป่วยตัวอย่างแล้ว', 'Sample patient added') : T('เพิ่มแล้ว แต่เบราว์เซอร์ไม่ยอมให้เก็บข้อมูล ผู้ป่วยจะหายเมื่อปิดหน้านี้', 'Added, but this browser refused to store it; the patient will be gone when the page is closed'), ok ? 'ok' : 'warn'); go_('mySamples');
+};
+ACTS.usDel = b => { const n = +b.dataset.n, list = usLoad(), s = list.find(x => x.n === n); usSave(list.filter(x => x.n !== n)); if (s) us11Remove(S.db, s); toast(T('ลบแล้ว', 'Removed'), 'ok'); go_('mySamples'); };
+ACTS.usClear = () => { usLoad().forEach(s => us11Remove(S.db, s)); usSave([]); toast(T('ล้างผู้ป่วยที่เพิ่มเองทั้งหมดแล้ว', 'All added patients cleared'), 'ok'); go_('mySamples'); };
+/* the same button at the foot of each system's own list */
+(function us11Buttons() {
+  const btn = sys => `<p class="us11-add"><button type="button" class="btn ghost" data-go="mySamples" data-sys="${sys}">${ico('user')}${T('เพิ่มผู้ป่วยตัวอย่าง', 'Add a sample patient')}</button> <span class="muted small">${T('ข้อมูลสมมติ เก็บในเบราว์เซอร์นี้เท่านั้น', 'made-up data, kept in this browser only')}</span></p>`;
+  [['cases', 'or'], ['preOpd', 'preOpd'], ['preIpd', 'preIpd'], ['aps', 'aps'], ['chronicOpd', 'chronic'], ['chronicIpd', 'chronic'], ['ward', 'ward'], ['premium', 'premium']].forEach(([v, sys]) => { const base = V[v]; if (typeof base !== 'function') return; V[v] = p => { const h = base(p); return typeof h === 'string' ? h + btn(sys) : h; }; });
+})();
+
+/* ---------- B. places outside the operating room: a checklist for the place, and more ICU bedside cases ---------- */
+const V11_SITE_SRC = ['ASA. Statement on Nonoperating Room Anesthesia Services. https://www.asahq.org/standards-and-practice-parameters/statement-on-nonoperating-room-anesthesia-services',
+  'Practice Advisory on Anesthetic Care for Magnetic Resonance Imaging: an updated report by the ASA Task Force. Anesthesiology 2015;122:495–520. PMID 25383571'];
+const V11_SITE_COMMON = [
+  SC_o('o2', 'แหล่ง oxygen เพียงพอตลอดหัตถการ และมีถังสำรอง', 'Oxygen supply enough for the whole procedure, with a backup cylinder'),
+  SC_o('suction', 'เครื่องดูดเสมหะพร้อมใช้', 'Suction ready'),
+  SC_o('bag', 'Self-inflating bag ที่ให้ oxygen ได้อย่างน้อย 90% และอุปกรณ์ทางเดินหายใจครบ', 'Self-inflating bag able to give at least 90% oxygen, and airway equipment'),
+  SC_o('mon', 'เครื่องเฝ้าระวังตามมาตรฐาน รวม EtCO₂', 'Standard monitors, including EtCO₂'),
+  SC_o('drugs', 'ยาและอุปกรณ์ที่ต้องใช้ รวมยาฉุกเฉิน', 'Drugs and supplies needed, including emergency drugs'),
+  SC_o('cart', 'ทราบตำแหน่งรถฉุกเฉินและ defibrillator', 'Location of the emergency cart and defibrillator known'),
+  SC_o('power', 'ปลั๊กไฟและแสงสว่างเพียงพอ มีไฟสำรอง', 'Enough electrical outlets and light, with backup power'),
+  SC_o('space', 'เข้าถึงผู้ป่วย เครื่องดมยา และเครื่องเฝ้าระวังได้', 'Access to the patient, anesthesia machine and monitors'),
+  SC_o('help', 'ช่องทางเรียกความช่วยเหลือ และผู้ช่วยที่ได้รับการฝึก', 'A way to call for help, and trained assistance'),
+  SC_o('recov', 'แผนดูแลหลังหัตถการ: ที่พักฟื้น ผู้ดูแล และการเคลื่อนย้าย', 'Plan after the procedure: where to recover, who looks after the patient, and transfer')];
+const V11_SITE_MORE = {
+  mri: [SC_o('mriScreen', 'คัดกรองโลหะและอุปกรณ์ฝังในตัวผู้ป่วยและเจ้าหน้าที่ทุกคนก่อนเข้าห้อง', 'Patient and every staff member screened for metal and implants before entering'),
+    SC_o('mriEquip', 'เครื่องดมยา เครื่องเฝ้าระวัง และ infusion pump เป็นชนิด MR conditional หรืออยู่นอกเขตสนามแม่เหล็ก', 'Anesthesia machine, monitors and pumps are MR conditional or kept outside the field'),
+    SC_o('mriLines', 'สายให้สารน้ำและวงจรช่วยหายใจยาวพอ มองเห็นผู้ป่วยและเครื่องเฝ้าระวังจากห้องควบคุม', 'Lines and breathing circuit long enough; patient and monitors visible from the control room'),
+    SC_o('mriArrest', 'แผนเมื่อเกิดภาวะฉุกเฉิน: ย้ายผู้ป่วยออกนอกห้องแม่เหล็กก่อนกู้ชีพ', 'Emergency plan: move the patient out of the magnet room before resuscitation'),
+    SC_o('mriEar', 'ที่อุดหูหรือที่ครอบหูสำหรับผู้ป่วย', 'Hearing protection for the patient')],
+  ct: [SC_o('rad', 'อุปกรณ์ป้องกันรังสีของเจ้าหน้าที่', 'Radiation protection for staff'), SC_o('contrast', 'ทบทวนประวัติแพ้สารทึบรังสีและการทำงานของไต', 'Contrast allergy and kidney function reviewed'), SC_o('table', 'สายยาวพอเมื่อเตียงเคลื่อน และเฝ้าระวังได้จากห้องควบคุม', 'Lines long enough when the table moves; monitoring possible from the control room')],
+  ir: [SC_o('rad', 'อุปกรณ์ป้องกันรังสีของเจ้าหน้าที่', 'Radiation protection for staff'), SC_o('contrast', 'ทบทวนประวัติแพ้สารทึบรังสีและการทำงานของไต', 'Contrast allergy and kidney function reviewed'), SC_o('antico', 'ทราบแผนยาต้านการแข็งตัวของเลือดระหว่างหัตถการ', 'Anticoagulation plan during the procedure known'), SC_o('bleed', 'แผนเมื่อเลือดออกหรือต้องเปลี่ยนเป็นผ่าตัดฉุกเฉิน', 'Plan for bleeding or conversion to emergency surgery')],
+  cath: [SC_o('rad', 'อุปกรณ์ป้องกันรังสีของเจ้าหน้าที่', 'Radiation protection for staff'), SC_o('contrast', 'ทบทวนประวัติแพ้สารทึบรังสีและการทำงานของไต', 'Contrast allergy and kidney function reviewed'), SC_o('defib', 'ติดแผ่น defibrillator หรือ pacing ไว้ก่อนเมื่อมีข้อบ่งชี้', 'Defibrillator or pacing pads applied beforehand when indicated'), SC_o('antico', 'ทราบแผนยาต้านการแข็งตัวของเลือดระหว่างหัตถการ', 'Anticoagulation plan during the procedure known')],
+  endo: [SC_o('shared', 'ตกลงแผนทางเดินหายใจที่ใช้ร่วมกับผู้ทำหัตถการ', 'Shared-airway plan agreed with the proceduralist'), SC_o('pos', 'ท่าผู้ป่วย (ตะแคงหรือคว่ำ) และการเข้าถึงทางเดินหายใจ', 'Patient position (lateral or prone) and access to the airway'), SC_o('asp', 'ประเมินความเสี่ยงสำลัก', 'Aspiration risk assessed')],
+  icu: [SC_o('vent', 'บันทึกการตั้งเครื่องช่วยหายใจเดิม และแผนช่วยหายใจระหว่างหัตถการ', 'Current ventilator settings noted, with a ventilation plan for the procedure'), SC_o('inf', 'ยาที่ให้ต่อเนื่อง (vasopressor, sedation) ให้ต่อและมีสำรอง', 'Running infusions (vasopressor, sedation) continued, with spares'), SC_o('airwayKit', 'อุปกรณ์ใส่ท่อช่วยหายใจใหม่พร้อมที่ข้างเตียง', 'Reintubation equipment ready at the bedside'), SC_o('feed', 'หยุดอาหารทางสายตามแนวทางของหน่วยงาน', 'Enteral feed stopped as the unit\'s guideline says')],
+  other: []
+};
+const v11SiteOpts = loc => V11_SITE_COMMON.concat(V11_SITE_MORE[loc] || []);
+function v11SiteState(c) { const loc = v10Loc(c); if (loc === 'or' || v10IsLocal(c)) return null; const all = v11SiteOpts(loc), done = ((c.intra || {}).siteChk || []).filter(v => all.some(o => o.v === v)).length; return { loc, total: all.length, done, ok: done === all.length }; }
+SCHEMA.intra.sections.splice(Math.max(0, SCHEMA.intra.sections.findIndex(s => s.id === 'mon')), 0, { id: 'site11', reactive: true, title: L('รายการตรวจเฉพาะสถานที่ (นอกห้องผ่าตัด)', 'Checklist for the place (outside the operating room)'), w: (r, c) => !!(c && c.c) && v10Loc(c.c) !== 'or',
+  intro: L('ที่ห่างไกลจากห้องผ่าตัดต้องมีมาตรฐานเดียวกับในห้องผ่าตัด ตรวจก่อนเริ่มระงับความรู้สึก', 'A place away from the operating room needs the same standard as inside it. Check before anesthesia starts.'), f: [
+    { t: 'calc', k: 'siteSum', l: L('สถานที่', 'Place'), f: (r, c) => { const s = v11SiteState(Object.assign({}, c.c, { intra: r })); return `<b>${esc(v10LocName(v10Loc(c.c)))}</b> ${s ? SC_pill(s.ok ? 'ok' : s.done ? 'warn' : 'bad', T(`ตรวจแล้ว ${s.done} จาก ${s.total} ข้อ`, `${s.done} of ${s.total} checked`)) : ''}`; } },
+    { k: 'siteChk', t: 'checks', l: L('ตรวจแล้ว', 'Checked'), oFn: (r, c) => v11SiteOpts(c && c.c ? v10Loc(c.c) : 'other') },
+    { k: 'siteNote', t: 'text', l: L('ข้อที่ยังไม่พร้อมและการแก้ไข', 'What is not ready and what was done about it') },
+    { t: 'calc', k: 'siteSrc', l: L('ที่มา', 'Sources'), f: () => `<span class="small muted">${V11_SITE_SRC.map(s => (typeof srcLinkHTML === 'function' ? srcLinkHTML(s) : esc(s))).join('<br>')}<br>${T('สรุปสำหรับระบบต้นแบบ ทีมวิสัญญีตรวจก่อนใช้จริง', 'A summary for the prototype; the anesthesia team reviews it before real use.')}</span>` }] });
+/* two more bedside ICU cases (before the v6 pass, like the other v10 samples) */
+const h10SeedV10 = h10Seed;
+h10Seed = function (db) {
+  h10SeedV10(db);
+  const y = beYear(), labs = { Hb: 10.8, Hct: 32.5, WBC: 13.2, Plt: 182, BUN: 28, Cr: 1.4, eGFR: 52, Na: 137, K: 4.3 }, base = { labs, labsAt: `${ymd(addDay(NOW, -1))} 06:00`, cxr: 'Bilateral lower lobe infiltration. Endotracheal tube in place.', ekg: 'Sinus tachycardia 108/min' };
+  [['P901', '83001', 'นาง', 'บุญเรือน', 'ศรีสะอาด', 'Mrs. Boonruean Srisa-ard', 'F', 66, 58, 155, 'C901', 'ICU 2', '10:30', 'Ventilator-associated pneumonia with lobar collapse', 'Bedside flexible bronchoscopy with bronchoalveolar lavage', 'Interventional pulmonology', 3, 'ready', 'นพ.วิทยา ปอดดี'],
+    ['P902', '83002', 'นาย', 'สมหมาย', 'จันทร์ดี', 'Mr. Sommai Chandee', 'M', 57, 74, 168, 'C902', 'ICU 7', '13:00', 'Septic shock with acute kidney injury, needs renal replacement therapy', 'Bedside ultrasound-guided central venous and dialysis catheter insertion', 'Critical care', 4, 'booked', 'นพ.อนุชา ศรีสวัสดิ์']
+  ].forEach(([pid, hn, prefix, fn, ln, en, sex, age, bw, ht, id, or, start, dx, op, dept, asa, status, surgeon]) => {
+    if (db.P[pid]) return;
+    v10Pat(db, pid, `${hn}/${y}`, prefix, fn, ln, en, sex, ymd(new Date(NOW.getFullYear() - age, 4, 12)), bw, ht, base);
+    v10Case(db, { id, pid, or, start, surgeon, dx, op, svc: dept, dept, loc: 'icu', asa, status, ward: 'ICU อายุรกรรม', plan: 'MAC', tech: ['High-flow nasal oxygen'], pain: ['Unnecessary'] });
+  });
+};
+H10_API.h10Seed = h10Seed;
+
+/* ---------- C. a post-operative diagnosis or operation that differs waits for the surgeon ---------- */
+const v11Txt = s => String(s || '').trim();
+/* what still waits: the anesthesia team typed something different from what the surgical team set, and the surgeon has not confirmed it */
+function v11SurgWait(c) {
+  const i = (c && c.intra) || {}, pre = (c && c.preop) || {}, ok = (c && c.surgOk) || {}, out = [];
+  const preDx = v11Txt(pre.preDx || c.surgeonDx), preOp = v11Txt(pre.op || c.surgeonOp), dx = v11Txt(i.postDx), op = v11Txt(i.opDone), same = i.sameAsPre || [];
+  if (dx && preDx && dx !== preDx && !same.includes('dx') && (ok.dx || {}).txt !== dx) out.push({ k: 'dx', pre: preDx, post: dx });
+  if (op && preOp && op !== preOp && !same.includes('op') && (ok.op || {}).txt !== op) out.push({ k: 'op', pre: preOp, post: op });
+  return out;
+}
+const v11SurgConfirmed = (c, k) => { const o = (c.surgOk || {})[k], cur = v11Txt(k === 'dx' ? (c.intra || {}).postDx : (c.intra || {}).opDone); return o && o.txt === cur ? o : null; };
+function v11WaitHTML(c, onlyDone) {
+  const w = onlyDone ? [] : v11SurgWait(c), lab = k => (k === 'dx' ? T('การวินิจฉัยหลังผ่าตัด', 'Post-operative diagnosis') : T('การผ่าตัดที่ทำ', 'Operation performed'));
+  const done = ['dx', 'op'].map(k => [k, v11SurgConfirmed(c, k)]).filter(x => x[1]);
+  if (!w.length && !done.length) return onlyDone ? '' : SC_muted(T('ตรงกับที่ทีมผ่าตัดกำหนด ไม่ต้องยืนยัน', 'Matches what the surgical team set; nothing to confirm'));
+  return w.map(x => `<p class="v11-wait">${SC_pill('warn', T('รอศัลยแพทย์ยืนยัน', 'Waiting for the surgeon to confirm'))} ${lab(x.k)}: <b>${esc(x.post)}</b></p>`).join('')
+    + done.map(([k, o]) => `<p class="v11-wait">${SC_pill('ok', T('ศัลยแพทย์ยืนยันแล้ว', 'Confirmed by the surgeon'))} ${lab(k)}: <b>${esc(o.txt)}</b> <span class="muted small">${esc(o.by)} · ${fmtDT(o.at)}</span></p>`).join('');
+}
+(function v11PatchSurg() {
+  const dx = SCHEMA.intra.sections.find(s => s.id === 'dx'), at = dx.f.findIndex(f => f.k === 'opDone');
+  dx.f.splice(at + 1, 0, { t: 'calc', k: 'surgWait', l: L('การยืนยันจากศัลยแพทย์', 'Confirmation by the surgeon'), f: (r, c) => (c && c.c ? v11WaitHTML(Object.assign({}, c.c, { intra: r })) : ''),
+    w: (r, c) => !!(c && c.c) && (v11Txt(r.postDx) || v11Txt(r.opDone)) !== '', h: L('เมื่อพิมพ์การวินิจฉัยหลังผ่าตัดหรือการผ่าตัดที่ทำไม่เหมือนก่อนผ่าตัด ระบบแจ้งศัลยแพทย์ให้ยืนยันในหน้าของทีมผ่าตัด', 'When the post-operative diagnosis or the operation performed differs from the pre-operative entry, the surgeon is asked to confirm it on the surgical team\'s page.') });
+  /* the surgical team's page: what the anesthesia team recorded after surgery, with a button to confirm */
+  SCHEMA.surgCase.sections.push({ id: 'post11', reactive: true, title: L('หลังผ่าตัด: ข้อมูลที่ทีมวิสัญญีบันทึกต่างจากก่อนผ่าตัด', 'After surgery: entries by the anesthesia team that differ from before'), w: (r, c) => !!(c && c.c) && (v11SurgWait(c.c).length > 0 || !!c.c.surgOk),
+    f: [{ t: 'calc', k: 'post11', l: L('รอการยืนยัน', 'To confirm'), f: (r, c) => { const w = v11SurgWait(c.c), can = S.role === 'surgeon' || S.role === 'admin', lab = k => (k === 'dx' ? T('การวินิจฉัย', 'Diagnosis') : T('การผ่าตัด', 'Operation'));
+      return (w.length ? `<div class="tblwrap"><table class="tbl compact v11-cmp"><thead><tr><th></th><th>${T('ก่อนผ่าตัด (ทีมผ่าตัด)', 'Before surgery (surgical team)')}</th><th>${T('หลังผ่าตัด (ทีมวิสัญญีบันทึก)', 'After surgery (recorded by anesthesia)')}</th><th></th></tr></thead><tbody>${w.map(x => `<tr><th scope="row">${lab(x.k)}</th><td>${esc(x.pre)}</td><td><b>${esc(x.post)}</b></td><td class="acts">${can ? `<button type="button" class="btn sm pri" data-act="v11SurgOk" data-id="${c.c.id}" data-k="${x.k}">${ico('check')}${T('ยืนยัน', 'Confirm')}</button>` : SC_pill('warn', T('รอศัลยแพทย์ยืนยัน', 'Waiting for the surgeon'))}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${T('ถ้าไม่ถูกต้อง แจ้งทีมวิสัญญีให้แก้ในบันทึกระหว่างผ่าตัด', 'If it is not right, ask the anesthesia team to correct the anesthesia record.')}</p>` : '') + (c.c.surgOk ? v11WaitHTML(c.c, true) : ''); } }] });
+  ACTS.v11SurgOk = b => { const c = caseById(b.dataset.id), k = b.dataset.k; if (!c || !(S.role === 'surgeon' || S.role === 'admin')) return; const x = v11SurgWait(c).find(y => y.k === k); if (!x) return;
+    c.surgOk = Object.assign({}, c.surgOk, { [k]: { txt: x.post, by: me(), at: `${TODAY} ${nowHM()}` } }); addLog('surg', L(`ศัลยแพทย์ยืนยัน${k === 'dx' ? 'การวินิจฉัยหลังผ่าตัด' : 'การผ่าตัดที่ทำ'}: ${c.or}`, `Surgeon confirmed the ${k === 'dx' ? 'post-operative diagnosis' : 'operation performed'}: ${c.or}`)); markDirty(); toast(T('ยืนยันแล้ว', 'Confirmed'), 'ok'); S.keepScroll = true; render(); };
+  /* the surgical team's list: cases of the last days stay on it while something waits, and show a mark */
+  const baseList = V.surgCases;
+  V.surgCases = p => { const who = (p && p.who) || 'mine', wait = S.db.cases.filter(c => v11SurgWait(c).length && (who !== 'mine' || v10Mine(c)));
+    const card = wait.length ? `<section class="card v11-waitcard"><h2>${ico('alert')}${T('รอยืนยันหลังผ่าตัด', 'Waiting for your confirmation after surgery')} <span class="sec-count">${wait.length}</span></h2><ul class="v11-waitl">${wait.map(c => `<li><a href="#" data-go="surgCase" data-id="${c.id}"><b>${esc(ptName(pt(c.pid)))}</b> · ${esc(c.or)} · ${fmtDate(c.date)}</a> ${v11SurgWait(c).map(x => SC_pill('warn', x.k === 'dx' ? T('การวินิจฉัย', 'diagnosis') : T('การผ่าตัด', 'operation'))).join(' ')}</li>`).join('')}</ul></section>` : '';
+    return baseList(p).replace('<div class="tblwrap">', m => card + m); };
+  const baseTasks = tasks;
+  tasks = function () { const t = baseTasks(); if (S.role === 'surgeon') S.db.cases.filter(c => v10Mine(c) && v11SurgWait(c).length).forEach(c => t.unshift({ tone: 'warn', sys: 'surg', txt: T(`รอยืนยันการวินิจฉัยหรือการผ่าตัดหลังผ่าตัด: ${ptName(pt(c.pid))} (${c.or})`, `Post-operative diagnosis or operation to confirm: ${ptName(pt(c.pid))} (${c.or})`), go: { go: 'surgCase', id: c.id } })); return t; };
+})();
+/* sample: one finished case where the operation changed, still waiting; one already confirmed */
+function v11SeedPost(db) {
+  const done = db.cases.filter(c => c.v10Tech && c.status === 'done' && c.intra && c.intra.opDone);
+  const a = done.find(c => c.v10Tech === 'GA'), b = done.find(c => c.v10Tech === 'Spinal');
+  if (a && !a.surgOk) { a.intra.sameAsPre = []; a.intra.opDone = 'Laparoscopic converted to open cholecystectomy'; a.intra.postDx = 'Acute on chronic cholecystitis with dense adhesions'; }
+  if (b && !b.surgOk) { b.intra.sameAsPre = ['dx']; b.intra.opDone = 'Right open inguinal hernia repair (Lichtenstein) with orchidopexy'; b.surgOk = { op: { txt: b.intra.opDone, by: b.surgeon, at: `${b.date} 16:20` } }; }
+}
+const v10SeedV10 = v10Seed;
+v10Seed = function (db) { v10SeedV10(db); v11SeedPost(db); };
+
+/* ---------- D. the patient's own words in the chronic pain assessment ---------- */
+(function v11PatchCp() {
+  const hx = SCHEMA.chronic.sections.find(s => s.id === 'hx'); if (!hx || typeof cpSaidHTML !== 'function') return;
+  hx.f.unshift({ t: 'calc', k: 'ptSaidRO', l: L('จากแบบสอบถามที่ผู้ป่วยตอบเอง', 'From the questionnaire the patient answered'), w: r => !!r.ptSaid, f: r => cpSaidHTML(r.ptSaid || {}, (r.ptSaid || {}).lang) + `<p class="small muted">${T('ตอบเมื่อ', 'Answered')} ${fmtDT((r.ptSaid || {}).at)} · ${T('ข้อความนี้แก้ไขไม่ได้ บันทึกของแพทย์อยู่ในช่องด้านล่าง', 'This text cannot be edited. The clinician\'s entries are in the boxes below.')}</p>` });
+})();
+
+/* ---------- E. team allocation: special requirements count, and residents placed by what their logbook still lacks ---------- */
+/* what a case booked for today would add to a logbook (same keys as the logbook items) */
+function v11CaseKeys(c, db) {
+  db = db || S.db; const p = db.P[c.pid], pre = c.preop || {}, age = p ? ageYMD(p.dob).y : 40, dept = v10Dept(c), tech = (pre.tech || []).join(' | '), plan = pre.plan || '', k = ['total'];
+  if (/GA/.test(plan)) k.push('ga'); if (/Spinal block|Combined spinal/i.test(tech)) k.push('spinal'); if (/Epidural|Combined spinal/i.test(tech)) k.push('epi'); if (/plexus|nerve block|canal block|plane block/i.test(tech)) k.push('pnb');
+  if (/endotracheal/i.test(tech)) k.push('ett'); if (/LMA|supraglottic/i.test(tech)) k.push('sga'); if (/double-lumen|bronchial blocker/i.test(tech)) k.push('dlt'); if (/bronchoscop|fiberoptic/i.test(tech)) k.push('fob'); if (/Arterial line/i.test(tech)) k.push('art'); if (/Central venous/i.test(tech)) k.push('cvc');
+  if (age < 15) k.push('ped'); if (age >= 65) k.push('ger'); if (dept === 'Obstetrics') k.push('ob'); if (+pre.asa >= 3) k.push('asa3'); if ((pre.asaE || []).includes('E')) k.push('emer');
+  if (dept === 'Neurosurgery') k.push('neuro'); if (dept === 'Cardiovascular thoracic surgery') k.push(/CABG|valve|heart/i.test(pre.op || c.surgeonOp || '') ? 'cardiac' : 'thoracic');
+  return k;
+}
+/* a case with a special requirement recorded by the surgical team (consultation request) */
+function v11Special(c, db) { db = db || S.db; return (db.consults || []).some(q => q.pid === c.pid && ((q.req || {}).special || []).some(x => x && x !== 'None')); }
+function v11Gaps(u, db) {
+  db = db || S.db; if (!db.lb || !db.lb[u] || typeof lbTotals !== 'function') return [];
+  let t; try { t = lbTotals(u); } catch (e) { return []; }
+  return (t.rows || []).filter(r => r.min > 0 && r.n < r.min && r.it.k !== 'total').map(r => ({ k: r.it.k, l: r.it.l, have: r.n, min: r.min, lack: (r.min - r.n) / r.min })).sort((a, b) => b.lack - a.lack);
+}
+/* for each resident on duty: the theatres of today ranked by how much they add to what is still lacking */
+function v11Suggest(db) {
+  db = db || S.db; const rooms = teamRooms(db), A = db.team.alloc, R = db.team.rules;
+  return db.team.roster.filter(x => x.lv === 'resident' && !x.off).map(x => { const gaps = v11Gaps(x.u, db), w = Object.fromEntries(gaps.map(g => [g.k, g.lack]));
+    const score = r => { const ks = new Set(r.cases.flatMap(c => v11CaseKeys(c, db))); let s = 0; const hit = []; ks.forEach(k => { if (w[k]) { s += w[k]; hit.push(k); } }); return { s, hit }; };
+    const allowed = r => !(R.r3 && x.yr === 1 && (r.asa >= R.r1Asa || r.child)) && !(R.r6 && x.yr === 1 && r.remote);
+    const ranked = rooms.map(r => Object.assign({ k: r.k, ok: allowed(r) }, score(r))).filter(r => r.s > 0).sort((a, b) => b.s - a.s);
+    const cur = rooms.find(r => (A[r.k] || {}).res === x.u);
+    return { u: x.u, name: x.name, yr: x.yr, hasLb: !!(db.lb && db.lb[x.u]), gaps, ranked, cur: cur ? cur.k : '', curScore: cur ? score(cur) : { s: 0, hit: [] } }; });
+}
+/* place the residents by those scores: seniors choose first, one resident per theatre, the first-year rules still hold */
+function v11TeamByLogbook(db) {
+  db = db || S.db; const A = db.team.alloc, sug = v11Suggest(db).sort((a, b) => b.yr - a.yr), taken = new Set();
+  Object.values(A).forEach(a => { a.res = ''; });
+  sug.forEach(x => { const r = x.ranked.find(q => q.ok && !taken.has(q.k) && A[q.k]); if (r) { A[r.k].res = x.u; taken.add(r.k); } });
+  /* anyone left takes a free theatre that the rules allow */
+  const rooms = teamRooms(db), R = db.team.rules;
+  sug.filter(x => !Object.values(A).some(a => a.res === x.u)).forEach(x => { const r = rooms.find(q => A[q.k] && !A[q.k].res && !(R.r3 && x.yr === 1 && (q.asa >= R.r1Asa || q.child)) && !(R.r6 && x.yr === 1 && q.remote)); if (r) A[r.k].res = x.u; });
+  db.team.lbAt = `${TODAY} ${nowHM()}`;
+}
+(function v11PatchTeam() {
+  const baseRooms = teamRooms;
+  teamRooms = function (db) { db = db || S.db; const out = baseRooms(db); out.forEach(r => { r.special = r.cases.some(c => v11Special(c, db)); if (r.special && r.lvl === 'low') r.lvl = 'mid'; }); return out; };
+  K10_API.teamRooms = teamRooms;
+  const baseTeam = V.team;
+  V.team = () => {
+    const sug = v11Suggest(), edit = teamCanEdit(), kl = k => { const it = (typeof LB_ITEMS !== 'undefined' ? LB_ITEMS : []).find(i => i.k === k); return it ? tx(it.l) : k; }, sp = teamRooms().filter(r => r.special);
+    const rows = sug.map(x => { const best = x.ranked.find(r => r.ok), match = best && x.cur === best.k;
+      return `<tr><td><b>${esc(tx(x.name))}</b><br><span class="muted small">${T('ปีที่', 'year')} ${x.yr}</span></td><td class="small">${x.gaps.length ? x.gaps.slice(0, 4).map(g => `${esc(tx(g.l))} <span class="muted">${g.have}/${g.min}</span>`).join('<br>') : `<span class="muted">${x.hasLb ? T('ครบตามเกณฑ์ขั้นต่ำแล้ว', 'minimums already met') : T('ยังไม่มีสมุดประสบการณ์ในระบบ', 'no logbook in the system yet')}</span>`}</td><td>${best ? `<b>${esc(best.k)}</b><br><span class="muted small">${best.hit.map(kl).map(esc).join(', ')}</span>` : `<span class="muted">${x.gaps.length ? T('วันนี้ไม่มีห้องที่ตรงกับหัวข้อที่ขาด', 'no theatre today matches what is lacking') : '—'}</span>`}</td><td>${x.cur ? `<b>${esc(x.cur)}</b> ${best ? kPill(match ? 'ok' : x.curScore.s > 0 ? 'info' : 'warn', match ? T('ตรงกับข้อเสนอ', 'as suggested') : x.curScore.s > 0 ? T('ได้บางหัวข้อ', 'covers some') : T('ไม่ตรงหัวข้อที่ขาด', 'does not cover a gap')) : ''}` : `<span class="muted">${T('ยังไม่ได้จัด', 'not placed')}</span>`}</td></tr>`; }).join('');
+    const card = `<section class="card" id="team-logbook"><h2>${ico('book')}${T('จัดแพทย์ประจำบ้านตามหัวข้อที่ยังขาดในสมุดประสบการณ์', 'Residents placed by what their logbook still lacks')}${edit ? ` <button type="button" class="btn sm" data-act="v11TeamLb">${ico('refresh')}${T('จัดแพทย์ประจำบ้านตามข้อเสนอ', 'Place residents as suggested')}</button>` : ''}</h2>
+      <div class="tblwrap"><table class="tbl compact v11-lbt"><thead><tr><th>${T('แพทย์ประจำบ้าน', 'Resident')}</th><th>${T('หัวข้อที่ยังขาดมากที่สุด (ทำแล้ว/ขั้นต่ำ)', 'Largest gaps (done/minimum)')}</th><th>${T('ห้องที่แนะนำวันนี้', 'Suggested theatre today')}</th><th>${T('ห้องที่จัดไว้', 'Placed in')}</th></tr></thead><tbody>${rows || `<tr class="empty"><td colspan="4">${T('ไม่มีแพทย์ประจำบ้านปฏิบัติงานวันนี้', 'No residents on duty today')}</td></tr>`}</tbody></table></div>
+      ${sp.length ? `<p class="small">${ico('info')} ${T('ห้องที่มีผู้ป่วยซึ่งทีมผ่าตัดระบุความต้องการพิเศษ', 'Theatres with a patient for whom the surgical team recorded a special requirement')}: <b>${sp.map(r => esc(r.k)).join(', ')}</b> ${T('(นับเป็นความซับซ้อนปานกลางขึ้นไป)', '(counted as medium demand or above)')}</p>` : ''}
+      <p class="muted small">${T('ข้อเสนอคิดจากเคสที่นัดไว้วันนี้ของแต่ละห้อง เทียบกับหัวข้อในสมุดประสบการณ์ที่ยังต่ำกว่าเกณฑ์ขั้นต่ำ รุ่นพี่ได้เลือกก่อน และยังใช้กติกาของแพทย์ประจำบ้านปีที่ 1 เป็นข้อเสนอเท่านั้น วิสัญญีแพทย์เป็นผู้ตัดสินใจ', 'The suggestion compares the cases booked in each theatre today with the logbook items still below the minimum. Seniors choose first and the first-year rules still apply. It is a suggestion only; the anesthesiologist decides.')}${S.db.team.lbAt ? ` · ${T('จัดตามข้อเสนอล่าสุด', 'Last placed as suggested')}: ${fmtDT(S.db.team.lbAt)}` : ''}</p></section>`;
+    return baseTeam().replace('<section class="card" id="team-rules">', m => card + m);
+  };
+  ACTS.v11TeamLb = () => { if (!teamCanEdit()) return; v11TeamByLogbook(); markDirty(); const v = teamCheck().length; toast(v ? T(`จัดแพทย์ประจำบ้านแล้ว มี ${v} ข้อที่ไม่ตรงกติกา ตรวจตารางด้านบน`, `Residents placed. ${v} rule conflict${v > 1 ? 's' : ''}: check the table above`) : T('จัดแพทย์ประจำบ้านตามข้อเสนอแล้ว', 'Residents placed as suggested'), v ? 'warn' : 'ok'); S.keepScroll = true; render(); };
+})();
+
+/* what the tests may reach */
+const V11_API = { US11_PLAN, US11_STATUS, US11_SYS, us11Id, us11Name, us11Draft, us11Remove, usApply11: (db, s) => usApply(db, s), V11_SITE_COMMON, V11_SITE_MORE, V11_SITE_SRC, v11SiteOpts, v11SiteState, v11SurgWait, v11SurgConfirmed, v11CaseKeys, v11Special, v11Gaps, v11Suggest, v11TeamByLogbook };
+
 /* ---- app.js ---- */
 /* ===== App shell, routing & actions ===== */
 const NAV = [
@@ -17439,6 +17776,7 @@ window.AnesEMR = { go: go_, state: S,
   v8: { ...V8_HOOKS(), PPIC, PQ_PIC, PQ_OPT_PIC, PQ_OPT_META, PQ_SEC_PIC, DASI_PIC, ppic, ppicBody, pqOptPics, pqStepperHTML, names: () => Object.keys(PPIC) },
   /* test hook: read-only access to the knowledge base and renderers (used by tests/*.test.js) */
   v10: Object.assign({}, V10_API, H10_API, CP_API, INFO_API, K10_API, { ABX_DRUGS, ABX_PROC, ABX_SRC, abxDose, abxCheck, abxAllergy, abxRecHTML }),
+  v11: V11_API,
   v91: { SYSTEMS, feeWhen, feeIsOt, icdFind, icdSuggest, ICD_SETS, v91GrowthStrip, v9PonvSuggest, WHO_TH, TH_HOLIDAY },
   kb: { LISTS, V9_BLOCK_NAMES: Object.values(V9_BLOCKS).flat(), feeCalc, v9SevOpts, v9GrowthHTML, growthOf, adv9CareKinds, SCHEMA, SCORES, scoreTotal, ASA_RULES, asaFloor, TECH_GROUPS, COMP_GROUPS, PACU_COMP_GROUPS, POSTOP_COMP_GROUPS, INS, DRUGS, DRUG, medAdvice, drugOptgroups, MED_GLYCEMIC_TARGETS,
     PROCS, PROC, guessProc, procOf, RISK_SRC, RISK_NOTE, RISK_L, GRADE_L, ERAS, ERAS_COMMON, PROSPECT, invRequired, DASI_ITEMS, cvRecHTML, ciedRecHTML, invReqHTML, erasHTML, prospectHTML, medSummaryHTML,
