@@ -122,6 +122,11 @@ build.py concatenates the files below, in this order, into one script inside dis
 - src/k10.js              v10: the six systems of the proposals page: sedation outside the OR (`nora`), labour analgesia (`labour`), team
   allocation (`team`, rules in db.team.rules, edited by the administrator), anemia before surgery (`anemia`), the equipment register
   (`equip`) and the crisis drill log (`drills`), the last two inside the quality system. kSeedPre adds people before the v6 pass.
+- src/v11.js              v11: fixes from the audit of v10 against the plan: sample patients a user adds (seven systems, case status,
+  technique, department and place; names made up by the app; localStorage key unchanged, v10 records still load), the place checklist
+  in the anesthetic record outside the OR (section `site11`), ICU sample cases C901 and C902, "waiting for the surgeon to confirm" for a
+  changed diagnosis or operation (c.surgOk), the patient's own words in chronic pain (k.assess.ptSaid) and resident placing by
+  logbook gaps (v11Suggest, v11TeamByLogbook). Code.gs is the same as v10.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
