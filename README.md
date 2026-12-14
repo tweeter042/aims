@@ -29,6 +29,8 @@ clasp (optional):
 
 build.py concatenates the files below, in this order, into one script inside dist/Index.html.
 
+Since v12.1 build.py then runs tools/gas_safe.js (uses the vendored tools/acorn.js, MIT): it removes every comment and leaves no "//" or "/*" in the script. Apps Script strips comments from the page with a scanner that can cut a line at a "//" inside a link, which made the v12 page blank. The build stops if anything like a comment is left.
+
 - src/lists.js            option lists (from the HIS-Anes-VJR spec), review-of-systems items, syringe-label colour classes
 - src/core.js             state, TH/EN helpers, schema-driven form engine (ASA floor, picture choices, grouped chips, card tables), events
 - src/kb-asa.js           ASA PS example rules (ASA-approved examples force the floor; the app's own rules are advisory)
