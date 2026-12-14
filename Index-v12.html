@@ -7202,7 +7202,7 @@ const CHANGELOG = [
         L('ทุกการอ้างอิงมี DOI, PMID หรือลิงก์ต้นฉบับ และตัวเลข PMID/DOI ในข้อความกดเปิดได้', 'Every reference has a DOI, PMID or link to the original, and PMID/DOI numbers in the text are links')] },
       { t: L('ระบบงาน', 'Workflows'), items: [
         L('Premium คือการผ่าตัดปกติที่เริ่มนอกเวลาราชการ คิดค่าตอบแทนเมื่อ ASA เวลา หัตถการ และการลงนามครบ แพทย์เลือกเฉพาะประเภทความเสี่ยง', 'Premium is normal surgery started outside office hours; the fee is worked out once ASA, times, procedures and signature are complete, and the doctor only picks the risk type'),
-        L('Package ค่าตอบแทน: กลุ่ม VATS 10,000 บาท เพิ่ม package อื่นได้ในที่เดียว', 'Fee packages: VATS group 10,000 baht; more packages can be added in one place'),
+        L('Package ค่าตอบแทน: กลุ่ม VATS 10,000 บาท วิสัญญีพยาบาลได้ 20% (2,000 บาท) เพิ่ม package อื่นได้ในที่เดียว', 'Fee packages: VATS group 10,000 baht, of which the nurse anesthetist gets 20% (2,000 baht); more packages can be added in one place'),
         L('Premium แสดงผู้ป่วยที่ศัลยแพทย์ทำ local เอง และใช้ข้อมูลจากคลินิกก่อนผ่าตัดโดยไม่ต้องกรอกซ้ำ', 'Premium lists local-anesthesia cases done by the surgeon, and uses the pre-op clinic data without entering it again'),
         L('NORA ไม่ใช้คำว่า sedation อย่างเดียว เลือก GA หรือ RA ได้ ห้องคลอดมีผู้ป่วยที่เปลี่ยนเป็นผ่าตัดคลอดใน OR', 'NORA no longer says sedation only and can be GA or RA; the labor room has a patient converted to cesarean in the OR'),
         L('แบบสอบถามผู้ป่วยดึงน้ำหนักและส่วนสูงจากที่โรงพยาบาลบันทึกไว้ ผู้ป่วยแก้ไขได้', 'The patient questionnaire starts from the weight and height the hospital recorded; the patient can change them'),
@@ -15990,7 +15990,7 @@ function v10PremCalc(c) {
   if (pkg) need.splice(need.findIndex(n => n.k === 'risk'), 1);
   const blocked = local || emerg || asa === 6 || (when.known && !when.ot), sum = pkg ? 0 : rows.reduce((n, r) => n + r.val, 0), units = blocked || !complete ? 0 : sum;
   /* a package pays one fixed doctor fee; the nurse share of a package is not set yet, so none is shown */
-  const doc = pkg ? (blocked || !complete ? 0 : pkg.baht) : units * FEE.baht, nurse = pkg ? null : Math.round(units * FEE.baht * FEE.nurse);
+  const doc = pkg ? (blocked || !complete ? 0 : pkg.baht) : units * FEE.baht, nurse = Math.round(doc * FEE.nurse); /* v12: the nurse anesthetist gets 20% of a package too (owner, 15 Dec 2026) */
   return { local, rows: pkg ? [] : rows, why, blocked, emerg, mins, units, sug: sum, need, missing: need.filter(n => !n.ok), complete: need.every(n => n.ok), risk, riskSug, when, pkg, doc, nurse, done: !!pr.by && !blocked && need.every(n => n.ok) };
 }
 V.premium = q => {
@@ -16011,7 +16011,7 @@ V.premium = q => {
       <div class="tblwrap"><table class="tbl compact v10-premtbl"><thead><tr><th>${T('รายการ', 'Item')}</th><th>${T('ดึงจาก', 'Taken from')}</th><th class="num">${T('หน่วย', 'Units')}</th></tr></thead><tbody>
       ${m.rows.map(r => `<tr data-premrow="${r.k}"><td>${esc(r.l)}</td><td class="muted small">${esc(r.src)}</td><td class="num"><b>${r.val}</b></td></tr>`).join('')}
       <tr class="v9-tot"><td>${T('รวม', 'Total')}</td><td></td><td class="num"><b>${m.blocked || !m.complete ? '—' : m.units}</b> ${T('หน่วย', 'units')}</td></tr></tbody></table></div>`}
-      <div class="v9-fee-big"><div>${ico('steth')}<span>${T('วิสัญญีแพทย์', 'Anesthesiologist')}</span><b>${m.blocked || !m.complete ? '—' : b(m.doc) + ' ฿'}</b></div><div>${ico('users')}<span>${T('วิสัญญีพยาบาล (20%)', 'Nurse anesthetist (20%)')}</span><b>${m.blocked || !m.complete || m.nurse == null ? '—' : b(m.nurse) + ' ฿'}</b>${m.pkg ? `<span class="small muted">${T('package ยังไม่กำหนดส่วนของวิสัญญีพยาบาล', 'not set for packages')}</span>` : ''}</div></div>
+      <div class="v9-fee-big"><div>${ico('steth')}<span>${T('วิสัญญีแพทย์', 'Anesthesiologist')}</span><b>${m.blocked || !m.complete ? '—' : b(m.doc) + ' ฿'}</b></div><div>${ico('users')}<span>${T('วิสัญญีพยาบาล (20%)', 'Nurse anesthetist (20%)')}</span><b>${m.blocked || !m.complete || m.nurse == null ? '—' : b(m.nurse) + ' ฿'}</b>${m.pkg ? `<span class="small muted">${T('20% ของ package', '20% of the package')}</span>` : ''}</div></div>
       <label class="fl" for="premnote">${T('หมายเหตุของวิสัญญีแพทย์', 'Anesthesiologist\'s note')}</label>${ro ? `<p>${esc(pr.note || '—')}</p>` : `<input class="in" id="premnote" data-premnote data-id="${sel.id}" value="${esc(pr.note || '')}">`}
       <p class="small muted">${T(`หน่วยละ ${FEE.baht} บาท · พื้นฐาน 6 หน่วย · ASA 2–5 เพิ่ม 2–5 หน่วย · หัตถการพิเศษรายการละ 2 หน่วย · หมวดความเสี่ยง 4/8/12 หน่วย · เวลาที่เกิน 30 นาที คิดช่วงละ 15 นาที · package: กลุ่ม VATS 10,000 บาท · ที่มา: ประกาศแพทยสภา 2563 ตารางที่ 4`, `${FEE.baht} baht per unit · basic 6 units · ASA 2–5 adds 2–5 · special procedures 2 each · risk category 4/8/12 · time over 30 min in 15-min blocks · package: VATS group 10,000 baht · Source: Medical Council of Thailand announcement 2563, table 4`)}</p>
       ${m.done ? `<p class="small ok-t">${T('ยืนยันโดย', 'Confirmed by')} <b>${esc(pr.by)}</b> ${esc(pr.at || '')}</p>` : ''}
