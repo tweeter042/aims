@@ -1,4 +1,4 @@
-# Anes EMR — anesthesia record prototype (Thai / English)
+# Anesthesia EMR — anesthesia record prototype (Thai / English)
 
 Mock-data web app for Google Apps Script. All patients are fictitious; edits live only in the browser and reset on reload.
 One exception since v4: answers to the patient questionnaire pass through a small temporary store on the Apps Script side, so that a phone can
@@ -127,6 +127,12 @@ build.py concatenates the files below, in this order, into one script inside dis
   in the anesthetic record outside the OR (section `site11`), ICU sample cases C901 and C902, "waiting for the surgeon to confirm" for a
   changed diagnosis or operation (c.surgOk), the patient's own words in chronic pain (k.assess.ptSaid) and resident placing by
   logbook gaps (v11Suggest, v11TeamByLogbook). Code.gs is the same as v10.
+- src/v12.js              v12: anesthesiahub-based calculators (`calc`: ARISCAT, eGFR/CrCl, liver, steroid cover, iron, opioid
+  conversion, infusions, fluids), A4 pagination of the advice sheet (a8Paginate), print-to-PDF on A4 for every page (v12PrintPrep,
+  top-bar button, beforeprint), risk-severity guides in the pre-op clinic forms (RISK12: MACE, PPC, VTE, bleeding, with sources),
+  ASA PS 2025 tips on the ASA buttons, weight/height prefill in the patient questionnaire (pt12His), short option lists shown as
+  buttons (ctl12), 17 more sample cases across places (v12SeedPre, C140–C156). Premium (src/v10.js) now reads every unit from the
+  notes, stops in office hours, lists local cases and pays VATS as a package (PREM_PKG). Code.gs only renames the title.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
@@ -350,7 +356,7 @@ with nohup and read the output file.
 - No claim of WCAG conformance. Checked: axe-core (A, AA, AAA, best practice) and the project's own tests, in headless Chromium.
   Not checked: real screen readers (NVDA, VoiceOver, TalkBack), screen magnifiers, a Windows high-contrast theme on a real machine,
   browsers on real phones. Some AAA criteria were not assessed (e.g. 3.1.5 reading level).
-- Page title (WCAG 2.4.2): always "Anes EMR — ต้นแบบเวชระเบียนวิสัญญี", whatever the patient's language or step. Set in
+- Page title (WCAG 2.4.2): always "Anesthesia EMR", whatever the patient's language or step. Set in
   src/index.template.html and Code.gs (setTitle); inside the Apps Script frame only Code.gs can change what the tab shows. Not done.
 - On a 320 px screen (and in English at 360 px) the listen button stands under the question, not beside it. The three answers about
   the treatment of diabetes stand one per line on a tablet. The two drawings of the mouth / neck question keep the staff form's style.
