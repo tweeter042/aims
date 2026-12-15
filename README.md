@@ -135,6 +135,10 @@ Since v12.1 build.py then runs tools/gas_safe.js (uses the vendored tools/acorn.
   ASA PS 2025 tips on the ASA buttons, weight/height prefill in the patient questionnaire (pt12His), short option lists shown as
   buttons (ctl12), 17 more sample cases across places (v12SeedPre, C140–C156). Premium (src/v10.js) now reads every unit from the
   notes, stops in office hours, lists local cases and pays VATS as a package (PREM_PKG). Code.gs only renames the title.
+- src/vis13.js            v13: visual guides (`visual`, Help menu and Training system): oxyhemoglobin curve (Severinghaus 1979
+  equations, pH and temperature), capnogram phases and eight patterns (sweeps like a monitor), train-of-four depth of block with ASA 2023
+  advice and sugammadex label doses, and a 3D lumbar spine (own small SVG projector) with the layers a midline needle crosses.
+  Motion stops for prefers-reduced-motion and in print. Test hooks window.AnesEMR.v13; tests/v13.test.js.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
@@ -211,6 +215,7 @@ The app has a Change log page (Help → Change log; also the version tag in the 
 
 | Version | Date of change | AI model | AI version | Model ID | Apps Script version |
 |---|---|---|---|---|---|
+| v13 | 15 Dec 2026 | Claude Opus | 5.5 | claude-opus-5-5 | 18 (planned) |
 | v8.1 | 6 Dec 2026 | Claude Fable | 5.2 | claude-fable-5-2 | 11 |
 | v8 | 6 Dec 2026 | Claude Opus | 5.5 | claude-opus-5-5 | 10 |
 | v7 | 29 Nov 2026 | Claude Fable | 5.2 | claude-fable-5-2 | 9 |
@@ -287,6 +292,7 @@ The harness signs in as anes01 unless told otherwise (`open({ user, noLogin, que
 stand at that time today — use it for anything that depends on the hour (the sample theatre list does).
 
 - sweep       every page, record and list tab in Thai and English, as each user level; sign-in page; every part of the patient system
+- v13         visual guides: Severinghaus values, capnogram patterns, TOF depths and advice, spine layers, drag/turn, sources, motion and print
 - layout      no sideways scroll at 390 and 768 px for every level; QR dialog; patient system; top bar on one row at 19 widths
 - changelog, meds, procs, eras, cv, asa-inv, scores   (v2–v3 content)
 - screening   questionnaire structure, internist triggers, triage rules and their switches, preliminary ASA, routes of the mock requests, QR decode

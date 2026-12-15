@@ -1757,6 +1757,63 @@ tr.sel td{background:#eef4ff}
 @media (max-width:1300px){ .v12-prbtn span{display:none} .v12-prbtn{padding-inline:8px} }
 .clog-more>summary{cursor:pointer;color:var(--pri-d,#08535B);font-weight:500;margin:6px 0} .clog-more[open]>summary{margin-bottom:10px}
 
+/* ===== v13: visual guides (vis13.js) ===== */
+.v13-card{grid-template-columns:minmax(280px,.85fr) minmax(380px,1.35fr);align-items:start}
+.v13-ctl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.v13-rg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.v13-rg label,.v13-rg>span{font-weight:600;font-size:14px}
+.v13-rg input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--c)}
+.v13-rg output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--c)}
+.v13-rg .seg{grid-column:1/-1}
+.v13-pre{display:flex;flex-wrap:wrap;gap:6px}
+.v13-pre [aria-pressed=true]{background:var(--bg);border-color:var(--c);color:var(--c)}
+.v13-read{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.v13-read div{background:var(--bg);border-radius:10px;padding:8px 10px} .v13-read dt{font-size:12px;color:var(--ink2)} .v13-read dd{margin:0;font-size:18px;font-weight:700;color:var(--ink)} .v13-read small{font-weight:400;color:var(--ink2);font-size:12px}
+.v13-pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.v13-fig{min-width:0} .v13-svg{width:100%;height:auto;display:block;font-family:inherit}
+.v13-grid{stroke:#e3e9ea;stroke-width:1} .v13-g90{stroke:#c2410c;stroke-dasharray:4 4} .v13-axis{stroke:#4e6066;stroke-width:1.2}
+.v13-ax{font-size:11px;fill:#4e6066} .v13-axl{font-size:12px;fill:#17262b;font-weight:600} .v13-lab{font-size:12px;fill:#17262b} .v13-strong{font-weight:700}
+.v13-o2-std{fill:none;stroke:#7b8a8f;stroke-width:2;stroke-dasharray:6 4} .v13-o2-cur{fill:none;stroke:#be123c;stroke-width:3}
+.v13-o2-p50s{stroke:#7b8a8f;stroke-dasharray:2 3} .v13-o2-p50{stroke:#be123c;stroke-dasharray:2 3} .v13-o2-p50d{fill:#fff;stroke:#17262b;stroke-width:1.5}
+.v13-o2-cursor{stroke:#0369a1;stroke-width:1.2;stroke-dasharray:3 3} .v13-o2-dot{fill:#17262b;stroke:#fff;stroke-width:1.5} .v13-o2-dot0{fill:#fff;stroke:#7b8a8f;stroke-width:2}
+.v13-key{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:6px 0 0}
+.v13-k{display:inline-block;width:22px;height:0;border-top:3px solid #be123c;vertical-align:middle;margin-right:4px} .v13-k-std{border-top:2px dashed #7b8a8f} .v13-k-90{border-top:2px dashed #c2410c}
+.v13-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v13-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.v13-chip[aria-checked=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+.v13-chip:focus-visible,.v13-rg input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.v13-desc{margin:0;line-height:1.5}
+.v13-cap-ghost{fill:none;stroke:#cfe3e1;stroke-width:2} .v13-cap-line{fill:none;stroke:#0f766e;stroke-width:2.6;stroke-linejoin:round} .v13-cap-cur{stroke:#0f766e;stroke-width:6;opacity:.18}
+.v13-phase{font-size:15px;font-weight:800;fill:#0f766e}
+.v13-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v13-step{border:1px solid var(--line);border-left:4px solid #b8c4c7;border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;font-size:13px;opacity:.75}
+.v13-step small{font-size:11.5px;color:var(--ink2)} .v13-step.v13-bad{border-left-color:var(--bad)} .v13-step.v13-warn{border-left-color:var(--warn)} .v13-step.v13-ok{border-left-color:var(--ok)}
+.v13-step.v13-on{opacity:1;background:var(--bg);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.v13-adv{border-radius:10px;padding:10px 12px;border:1px solid var(--line);margin:0} .v13-adv p{margin:4px 0 0;line-height:1.5}
+.v13-adv.v13-bad{background:var(--bad-w);border-color:#f3c3bd} .v13-adv.v13-warn{background:var(--warn-w);border-color:#ecd3a5} .v13-adv.v13-ok{background:var(--ok-w);border-color:#b9dcc6}
+.v13-tw-bar{fill:#4338ca} .v13-tw-none{fill:#b8c4c7} .v13-ptc{fill:#6366f1} .v13-tet{fill:#c7d2fe}
+.v13-tw{animation:v13tw 3s var(--d) infinite both}
+@keyframes v13tw{0%{opacity:.25}6%{opacity:1}55%{opacity:1}100%{opacity:.25}}
+.v13-bone{fill:hsl(38 30% calc(62% + var(--lit) * 30%));stroke:#8a7556;stroke-width:.7}
+.v13-bone2{fill:hsl(38 22% calc(56% + var(--lit) * 30%));stroke:#8a7556;stroke-width:.7}
+.v13-disc{fill:hsl(205 45% calc(66% + var(--lit) * 22%));stroke:#5d7f99;stroke-width:.6}
+.v13-cord{fill:none;stroke:#c2410c;stroke-linecap:round;opacity:.9} .v13-cauda{fill:none;stroke:#ea8a52;stroke-width:1.4}
+.v13-sac{fill:rgba(56,189,248,.12);stroke:#0284c7;stroke-width:1.4;stroke-dasharray:5 3}
+.v13-needle{fill:none;stroke:#17262b;stroke-width:2.6;stroke-linecap:round} .v13-hub{fill:#facc15;stroke:#17262b;stroke-width:1.2}
+.v13-crest{stroke:#6d28d9;stroke-width:1.5;stroke-dasharray:7 4} .v13-crestl{fill:#6d28d9}
+.v13-fig3d svg{cursor:grab;touch-action:none;background:linear-gradient(#fbfcfc,#f1f5f6);border-radius:10px}
+.v13-layers{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.v13-layers li{color:var(--ink2)} .v13-layers li.v13-past{color:var(--ink);text-decoration:line-through;text-decoration-color:#9aa7ab}
+.v13-layers li.v13-on{color:var(--ink);font-weight:700;background:var(--bg);border-radius:6px;padding:1px 6px;margin-left:-6px}
+.v13-src a{word-break:break-word}
+@media (max-width:900px){.v13-card{grid-template-columns:minmax(0,1fr)}.v13-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.v13-tw{animation:none}}
+@media print{.v13-tw{animation:none}.v13-cap-cur{display:none}.v13-card{grid-template-columns:1fr 1.3fr;break-inside:avoid}.v13-rg input[type=range]{display:none}.v13-chips .v13-chip:not([aria-checked=true]){display:none}[data-act=v13Play],[data-act=v13Spin]{display:none}}
+.v13-bone,.v13-bone2,.v13-disc{fill-opacity:.82}
+.v13-skin{fill:rgba(244,180,160,.22);stroke:#e0a090;stroke-width:1}
+.v13-lead{stroke:#7b8a8f;stroke-width:.8;stroke-dasharray:2 2}
+.v13-rg .seg button.on,.v13-rg .seg button[aria-checked=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -5572,7 +5629,7 @@ SCHEMA.intra = { id: 'intra', sections: [
       { t: 'calc', k: 'monGaps', l: L('ช่องว่างการเฝ้าระวัง', 'Monitoring gaps'), f: (r, c) => SC_monGaps(r, c) },
       { k: 'warming', t: 'checks', l: L('การให้ความอบอุ่นระหว่างผ่าตัด', 'Intra-operative warming'), o: FORM_WARMING, h: L('ราชวิทยาลัยวิสัญญีแพทย์ฯ 2567: บันทึกวิธีให้ความอบอุ่น (passive / active) และใช้ fluid warmer เมื่อให้สารน้ำ > 500 mL', 'RCAT 2024: record the warming method (passive / active) and use a fluid warmer when more than 500 mL is given.') },
       { k: 'tempSite', t: 'text', l: L('ตำแหน่งที่วัดอุณหภูมิ', 'Temperature measurement site') },
-      { t: 'sub', l: L('ยาหย่อนกล้ามเนื้อ: การเฝ้าระวังและการแก้ฤทธิ์', 'Neuromuscular block: monitoring & reversal'), w: (r, c) => SC_nmShow(r, c), h: L('แสดงเมื่อมียาหย่อนกล้ามเนื้อในบันทึกยา ASA 2023 และ ESAIC 2023 ให้ยืนยัน TOF ratio ≥ 0.9 (ESAIC และ Association of Anaesthetists: > 0.9) ด้วยเครื่องวัดเชิงปริมาณที่ adductor pollicis ก่อนถอดท่อ ทั้งสองแนวทางเลือก sugammadex สำหรับ rocuronium/vecuronium ยกเว้นเมื่อเหลือ block น้อยมาก (minimal block) และ ESAIC ให้ใช้ neostigmine เมื่อ TOF ratio > 0.2 เท่านั้น — ช่วงค่า TOF ratio ของ minimal block และขนาด sugammadex ยังไม่ได้ยืนยันจากเอกสารต้นฉบับ', 'Shown when a neuromuscular blocker is in the drug log. ASA 2023 and ESAIC 2023 require a TOF ratio ≥ 0.9 (ESAIC and Association of Anaesthetists: > 0.9) on a quantitative monitor at the adductor pollicis before extubation. Both prefer sugammadex for rocuronium/vecuronium except at minimal block, and ESAIC limits neostigmine to a TOF ratio > 0.2 — the TOF-ratio range for "minimal block" and sugammadex doses were not confirmed from the primary texts.') },
+      { t: 'sub', l: L('ยาหย่อนกล้ามเนื้อ: การเฝ้าระวังและการแก้ฤทธิ์', 'Neuromuscular block: monitoring & reversal'), w: (r, c) => SC_nmShow(r, c), h: L('แสดงเมื่อมียาหย่อนกล้ามเนื้อในบันทึกยา ASA 2023 และ ESAIC 2023 ให้ยืนยัน TOF ratio ≥ 0.9 (ESAIC และ Association of Anaesthetists: > 0.9) ด้วยเครื่องวัดเชิงปริมาณที่ adductor pollicis ก่อนถอดท่อ ทั้งสองแนวทางเลือก sugammadex สำหรับ rocuronium/vecuronium ยกเว้นเมื่อเหลือ block น้อยมาก (minimal block) และ ESAIC ให้ใช้ neostigmine เมื่อ TOF ratio > 0.2 เท่านั้น — minimal block ของ ASA 2023 คือ TOF ratio 0.4 ถึง < 0.9; ขนาด sugammadex ตามฉลากสหรัฐฯ: 2 มก./กก. เมื่อ T2 กลับมา, 4 มก./กก. เมื่อ PTC 1–2 ไม่มี TOF twitch, 16 มก./กก. เมื่อต้องแก้ฤทธิ์ทันทีหลัง rocuronium 1.2 มก./กก. (ดูหน้า ภาพและสื่อโต้ตอบ > Train-of-four)', 'Shown when a neuromuscular blocker is in the drug log. ASA 2023 and ESAIC 2023 require a TOF ratio ≥ 0.9 (ESAIC and Association of Anaesthetists: > 0.9) on a quantitative monitor at the adductor pollicis before extubation. Both prefer sugammadex for rocuronium/vecuronium except at minimal block, and ESAIC limits neostigmine to a TOF ratio > 0.2 — ASA 2023 minimal block is a TOF ratio of 0.4 to < 0.9; sugammadex doses from the US label: 2 mg/kg once T2 has reappeared, 4 mg/kg at 1–2 post-tetanic counts with no TOF twitch, 16 mg/kg for reversal soon after rocuronium 1.2 mg/kg (see Visual guides > Train-of-four).') },
       { t: 'row', w: (r, c) => SC_nmShow(r, c), f: [{ k: 'nmMonitor', t: 'radio', l: L('การเฝ้าระวังการหย่อนกล้ามเนื้อ', 'Neuromuscular monitoring'), o: [SC_o('quant', 'Quantitative (TOF ratio)', 'Quantitative (TOF ratio)'), SC_o('qual', 'Qualitative (TOF count)', 'Qualitative (TOF count)'), SC_o('none', 'ไม่ได้ใช้', 'None')], get: r => SC_nmMode(r) },
         { k: 'nmSite', t: 'text', l: L('ตำแหน่งที่วัด', 'Monitoring site'), get: r => (r.nmSite != null ? r.nmSite : ['quant', 'qual'].includes(SC_nmMode(r)) ? 'Adductor pollicis (ulnar nerve)' : '') }] },
       { t: 'row', w: (r, c) => SC_nmShow(r, c), f: [{ k: 'reversal', t: 'radio', l: L('ยาแก้ฤทธิ์', 'Reversal'), o: [SC_o('Sugammadex', 'Sugammadex'), SC_o('Neostigmine', 'Neostigmine'), SC_o('None', 'ไม่ได้ให้', 'None')], get: (r, c) => r.reversal || (SC_revOf(r, c) || {}).drug || '' },
@@ -7126,6 +7183,27 @@ function resSeed(db) {
 
 const CHANGELOG = [
   {
+    v: 'v13', date: '2026-12-15', model: 'Claude Opus', ver: '5.5', modelId: 'claude-opus-5-5', gas: 18,
+    req: L('"บางหัวข้อสามารถทำเป็น figure, animation, 3d, interactive ได้ ฉันอยากให้คุณประเมินดูว่ามีหัวข้อไหนสามารถทำได้ และทำเลย"', '"Some topics could become figures, animations, 3D or interactive pieces. Assess which topics could and build them."'),
+    sum: L('หน้าใหม่ "ภาพและสื่อโต้ตอบ": กราฟ O₂–Hb, capnography, train-of-four และกระดูกสันหลัง 3 มิติ', 'New page "Visual guides": O₂–hemoglobin curve, capnography, train-of-four and a 3D lumbar spine'),
+    groups: [
+      { t: L('ภาพและสื่อโต้ตอบ (เมนูช่วยเหลือ และระบบการฝึกอบรม)', 'Visual guides (Help menu and the Training system)'), items: [
+        L('กราฟการจับออกซิเจนของฮีโมโกลบิน: เลื่อน pH อุณหภูมิ และ PO₂ แล้วกราฟเลื่อนซ้าย/ขวา พร้อม P50 และ saturation คำนวณด้วยสมการ Severinghaus 1979', 'Oxyhemoglobin dissociation curve: move pH, temperature and PO₂ and the curve shifts, with P50 and saturation worked out with the Severinghaus 1979 equations'),
+        L('Capnography: ระยะ I, II, III, 0 ของคลื่นปกติ และ 7 รูปแบบผิดปกติ (หลอดลมตีบ หายใจซ้ำ curare cleft EtCO₂ สูงขึ้น ท่อเข้าหลอดอาหาร หลุด/หยุดหายใจ CPR และ ROSC) คลื่นเคลื่อนเหมือนจอ monitor', 'Capnography: phases I, II, III and 0 of a normal trace and seven abnormal patterns (obstruction, rebreathing, curare cleft, rising EtCO₂, esophageal intubation, disconnection/apnea, CPR and ROSC), sweeping like a monitor'),
+        L('Train-of-four: เลื่อนจาก intense block ถึงฟื้นตัว เห็น twitch, PTC, TOF ratio ระดับความลึกตาม ASA 2023 คำแนะนำ ASA 2023 และขนาด sugammadex ตามฉลาก', 'Train-of-four: slide from intense block to recovery and see the twitches, PTC, TOF ratio, the ASA 2023 depth of block, the ASA 2023 advice and the label doses of sugammadex'),
+        L('กระดูกสันหลังส่วนเอว 3 มิติ หมุนด้วยการลากหรือแถบเลื่อน แสดงปลายไขสันหลัง (L1–L2) ถุง dura (S2) เส้นยอดกระดูกเชิงกราน และเข็มที่ L2–3, L3–4 หรือ L4–5 พร้อมชั้นที่เข็มผ่านทีละชั้น', '3D lumbar spine you turn by dragging or with a slider, showing where the cord ends (L1–L2), the dural sac (S2), the iliac-crest line and a needle at L2–3, L3–4 or L4–5 with each layer it crosses'),
+        L('ทุกภาพมีแหล่งอ้างอิงพร้อม DOI หรือลิงก์ ภาพเคลื่อนไหวหยุดเมื่อเครื่องตั้งให้ลดการเคลื่อนไหว และพิมพ์ออกมาเป็นภาพนิ่ง', 'Every figure carries its sources with a DOI or link; motion stops when the device asks for reduced motion, and printing gives a still picture')] },
+      { t: L('ความรู้และการอ้างอิง', 'Knowledge and references'), items: [
+        L('คำอธิบายการเฝ้าระวังยาหย่อนกล้ามเนื้อในบันทึกระหว่างผ่าตัด: ยืนยันแล้วว่า minimal block ของ ASA 2023 คือ TOF ratio 0.4 ถึง < 0.9 และใส่ขนาด sugammadex ตามฉลาก', 'Help text on neuromuscular monitoring in the intra-op record: the ASA 2023 minimal block (TOF ratio 0.4 to < 0.9) is now confirmed and the label doses of sugammadex are given'),
+        L('หน้าคู่มือและเกณฑ์ประเมินมีหมวดแหล่งอ้างอิงของภาพและสื่อโต้ตอบ', 'The Reference & scores page lists the sources of the visual guides')] }
+    ],
+    limits: [
+      L('ภาพเป็นสื่อการสอน: twitch และรูปคลื่นวาดขึ้นเพื่ออธิบาย ไม่ใช่ข้อมูลผู้ป่วย; กราฟ O₂ ไม่รวม 2,3-DPG, CO และ HbF', 'The figures are for teaching: twitches and traces are drawn to explain, not patient data; the O₂ curve leaves out 2,3-DPG, CO and fetal Hb'),
+      L('เส้นยอดกระดูกเชิงกรานวาดที่ L4 ตามที่สอนทั่วไป ไม่ได้มาจากเอกสารอ้างอิงที่อ่าน; สัดส่วนกระดูกสันหลังไม่ใช่ของจริง', 'The iliac-crest line is drawn at L4 as commonly taught, not from a source that was read; the spine is not to scale'),
+      L('ขนาด sugammadex มาจากฉลากสหรัฐฯ ตรวจกับฉลากในประเทศไทยก่อนใช้', 'Sugammadex doses are from the US label: check the Thai label before use'),
+      L('เนื้อหาทางคลินิกยังต้องให้ผู้ใช้ตรวจก่อนใช้จริง', 'The clinical content still needs the user\'s review before real use')]
+  },
+  {
     v: 'v12.1', date: '2026-12-15', model: 'Claude Opus', ver: '5.5', modelId: 'claude-opus-5-5', gas: 17,
     req: L('"ฉันเปิด url เดิมแล้วกลับเป็นหน้าว่างเปล่า จงแก้ไข"', '"I opened the same URL and the page is blank. Fix it."'),
     sum: L('แก้หน้าว่างหลัง publish v12 บน Apps Script', 'Fixes the blank page after v12 was published on Apps Script'),
@@ -8176,6 +8254,7 @@ V.ref = () => {
     ${srcs(T('แบบสอบถามผู้ป่วย 14 ภาษา: การเข้าถึง เสียงอ่าน และชื่อยา (v5)', 'Patient questionnaire in 14 languages: accessibility, speech and drug names (v5)'), SOURCES_PT)}
     ${typeof SOURCES_V6 !== 'undefined' ? Object.values(SOURCES_V6).map(g => srcs(tx(g.l), g.s)).join('') : ''}
     ${typeof SOURCES_V7 !== 'undefined' ? srcs(T('ภาพประกอบและกราฟ (v7)', 'Pictures and graphs (v7)'), SOURCES_V7) : ''}
+    ${typeof SOURCES_V13 !== 'undefined' ? srcs(T('ภาพและสื่อโต้ตอบ (v13)', 'Visual guides (v13)'), SOURCES_V13) : ''}
     ${srcs(T('คะแนน การเฝ้าระวัง ทางเดินหายใจ และห้องพักฟื้น', 'Scores, monitoring, airway and recovery'), SOURCES_STANDARDS)}
     ${srcs(T('เพิ่มในรุ่น 10: Brugada, เครื่องพยุงหัวใจ, เด็ก, ยาปฏิชีวนะ และแบบสอบถามปวดเรื้อรัง', 'Added in v10: Brugada, mechanical circulatory support, children, antibiotics and the chronic pain questionnaire'), SOURCES_V10)}
     ${typeof K_SRC !== 'undefined' ? srcs(T('ระบบใหม่ในรุ่น 10: ระงับความรู้สึกนอกห้องผ่าตัด (NORA) ห้องคลอด ผู้ป่วยซีด และการซ้อมภาวะวิกฤต', 'New systems in v10: anesthesia outside the OR (NORA), labor, anemia and crisis drills'), K_SRC) : ''}
@@ -18106,6 +18185,331 @@ function v12SeedPre(db) {
 }
 
  
+
+
+
+const V13_SRC = {
+  o2: [['Severinghaus JW. Simple, accurate equations for human blood O2 dissociation computations. J Appl Physiol 1979;46(3):599–602. PMID 35496', 'https:/\/doi.org/10.1152/jappl.1979.46.3.599']],
+  capno: [['Kodali BS. Capnography outside the operating rooms. Anesthesiology 2013;118(1):192–201. PMID 23221867', 'https:/\/doi.org/10.1097/ALN.0b013e318278c8b6']],
+  tof: [['Thilen SR, et al. 2023 ASA Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade. Anesthesiology 2023;138(1):13–41. PMID 36520073', 'https:/\/doi.org/10.1097/ALN.0000000000004379'],
+    ['APSF Newsletter 2023: New practice guidelines for neuromuscular blockade (summary of the eight recommendations; minimal block = TOF ratio 0.4 to < 0.9)', 'https:/\/www.apsf.org/article/new-practice-guidelines-for-neuromuscular-blockade/'],
+    ['BRIDION (sugammadex) US prescribing information, section 2.2 Recommended dosing (FDA label 2022)', 'https:/\/www.accessdata.fda.gov/drugsatfda_docs/label/2022/022225Orig1s012lbl.pdf']],
+  spine: [['Broadbent CR, et al. Ability of anaesthetists to identify a marked lumbar interspace. Anaesthesia 2000;55(11):1122–6. PMID 11069342', 'https:/\/doi.org/10.1046/j.1365-2044.2000.01547-4.x'],
+    ['Anatomy, Back, Spinal Cord. StatPearls [Internet], NCBI Bookshelf NBK537004 (updated 26 Jun 2023) — cord ends at L1–L2, dura to S2', 'https:/\/www.ncbi.nlm.nih.gov/books/NBK537004/'],
+    ['Anesthesia Procedure Guide: Neuraxial Techniques. Texas Wesleyan University (open educational resource, Pressbooks) — layers crossed by the spinal needle', 'https:/\/txwes.pressbooks.pub/scope/chapter/chapter-2-neuraxial-techniques/']]
+};
+const V13_ORDER = ['o2', 'capno', 'tof', 'spine'];
+const V13_TAB = {
+  o2: { ic: 'drop', tone: 'rose', l: L('กราฟ O₂–ฮีโมโกลบิน', 'O₂–hemoglobin curve'), s: L('pH และอุณหภูมิ', 'pH and temperature') },
+  capno: { ic: 'wave', tone: 'teal', l: L('รูปคลื่น capnography', 'Capnography'), s: L('ระยะของคลื่นและรูปแบบผิดปกติ', 'Phases and patterns') },
+  tof: { ic: 'bolt', tone: 'indigo', l: L('Train-of-four', 'Train-of-four'), s: L('ความลึกของ block และการแก้ฤทธิ์', 'Depth of block and reversal') },
+  spine: { ic: 'target', tone: 'amber', l: L('กระดูกสันหลัง 3 มิติ', 'Lumbar spine in 3D'), s: L('ชั้นที่เข็มผ่าน', 'Layers the needle crosses') }
+};
+const v13St = () => (S.v13 = S.v13 || { tab: 'o2', ph: 7.4, t: 37, po2: 60, cap: 'normal', play: true, nm: 70, yaw: 62, pitch: 14, lvl: 'L3-4', dep: 0, spin: false });
+const v13Src = k => `<p class="small muted v13-src">${T('อ้างอิง', 'Sources')}: ${V13_SRC[k].map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`;
+const v13Reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const v13r = (x, n = 0) => Number(x).toFixed(n);
+
+ 
+const o2Sat = p => p <= 0 ? 0 : 1 / (23400 / (p * p * p + 150 * p) + 1);
+ 
+const o2Std = (p, ph, t) => { if (p <= 0) return 0; const cph = Math.pow(p / 26.6, 0.184) - 2.2, ct = 0.058 / (Math.pow(0.243 * p / 100, 3.88) + 1) + 0.013; return p * Math.exp(cph * (7.4 - ph) + ct * (37 - t)); };
+const o2SatAt = (p, ph, t) => o2Sat(o2Std(p, ph, t));
+const o2P50 = (ph, t) => { let lo = 1, hi = 200; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (o2SatAt(m, ph, t) < 0.5) lo = m; else hi = m; } return (lo + hi) / 2; };
+function o2SVG(st) {
+  const W = 600, H = 330, l = 50, r = 16, t = 14, b = 40, xm = 120, X = p => l + p / xm * (W - l - r), Y = s => t + (1 - s) * (H - t - b);
+  const path = f => { let d = ''; for (let p = 0; p <= xm; p += 0.5) d += (p ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); return d; };
+  const p50s = o2P50(7.4, 37), p50 = o2P50(st.ph, st.t), s0 = o2Sat(st.po2), s1 = o2SatAt(st.po2, st.ph, st.t), moved = Math.abs(p50 - p50s) > 0.3;
+  const grid = [0, 20, 40, 60, 80, 100, 120].map(p => `<line x1="${X(p)}" y1="${t}" x2="${X(p)}" y2="${H - b}" class="v13-grid"/><text x="${X(p)}" y="${H - b + 16}" text-anchor="middle" class="v13-ax">${p}</text>`).join('')
+    + [0, 0.25, 0.5, 0.75, 0.9, 1].map(s => `<line x1="${l}" y1="${Y(s)}" x2="${W - r}" y2="${Y(s)}" class="v13-grid${s === 0.9 ? ' v13-g90' : ''}"/><text x="${l - 6}" y="${Y(s) + 4}" text-anchor="end" class="v13-ax">${Math.round(s * 100)}</text>`).join('');
+  const shift = p50 > p50s + 0.3 ? T('เลื่อนไปทางขวา: ปล่อยออกซิเจนให้เนื้อเยื่อง่ายขึ้น', 'shifted right: hemoglobin gives up O₂ more easily') : p50 < p50s - 0.3 ? T('เลื่อนไปทางซ้าย: จับออกซิเจนแน่นขึ้น ปล่อยให้เนื้อเยื่อยากขึ้น', 'shifted left: hemoglobin holds O₂ more tightly') : T('ตำแหน่งมาตรฐาน', 'standard position');
+  return `<svg class="v13-svg v13-o2" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="v13-o2-t"><title id="v13-o2-t">${T(`กราฟ SaO₂ ตาม PO₂ ที่ pH ${v13r(st.ph, 2)} อุณหภูมิ ${v13r(st.t, 1)} °C: P50 ${v13r(p50, 1)} mmHg ${shift}`, `SaO₂ against PO₂ at pH ${v13r(st.ph, 2)} and ${v13r(st.t, 1)} °C: P50 ${v13r(p50, 1)} mmHg, ${shift}`)}</title>
+    ${grid}<text x="${(l + W - r) / 2}" y="${H - 6}" text-anchor="middle" class="v13-axl">PO₂ (mmHg)</text><text x="14" y="${(t + H - b) / 2}" transform="rotate(-90 14 ${(t + H - b) / 2})" text-anchor="middle" class="v13-axl">SaO₂ (%)</text>
+    <path d="${path(o2Sat)}" class="v13-o2-std"/>${moved ? `<path d="${path(p => o2SatAt(p, st.ph, st.t))}" class="v13-o2-cur"/>` : ''}
+    <line x1="${X(p50s)}" y1="${Y(0.5)}" x2="${X(p50s)}" y2="${H - b}" class="v13-o2-p50s"/>${moved ? `<line x1="${X(p50)}" y1="${Y(0.5)}" x2="${X(p50)}" y2="${H - b}" class="v13-o2-p50"/>` : ''}
+    <circle cx="${X(p50)}" cy="${Y(0.5)}" r="4" class="v13-o2-p50d"/><text x="${X(p50) + 7}" y="${Y(0.5) + 15}" class="v13-lab">P50 ${v13r(p50, 1)}</text>
+    <line x1="${X(st.po2)}" y1="${t}" x2="${X(st.po2)}" y2="${H - b}" class="v13-o2-cursor"/>
+    ${moved ? `<circle cx="${X(st.po2)}" cy="${Y(s0)}" r="4.5" class="v13-o2-dot0"/>` : ''}<circle cx="${X(st.po2)}" cy="${Y(s1)}" r="5.5" class="v13-o2-dot"/>
+    <text x="${Math.min(X(st.po2) + 8, W - 150)}" y="${Math.max(Y(s1) - 10, t + 12)}" class="v13-lab v13-strong">PO₂ ${v13r(st.po2)} → SaO₂ ${v13r(s1 * 100, 1)}%</text>
+  </svg>`;
+}
+function v13O2(st) {
+  const p50s = o2P50(7.4, 37), p50 = o2P50(st.ph, st.t), s1 = o2SatAt(st.po2, st.ph, st.t), s0 = o2Sat(st.po2);
+  const pre = [['norm', 7.4, 37, L('ปกติ', 'Normal')], ['right', 7.2, 39, L('acidosis + ไข้', 'Acidosis + fever')], ['left', 7.55, 34, L('alkalosis + ตัวเย็น', 'Alkalosis + hypothermia')]];
+  return { ctl: `${v13Range('ph', 'pH', st.ph, 6.9, 7.7, 0.01, 2)}${v13Range('t', T('อุณหภูมิ (°C)', 'Temperature (°C)'), st.t, 32, 42, 0.5, 1)}${v13Range('po2', 'PO₂ (mmHg)', st.po2, 10, 120, 1, 0)}`,
+    dyn: `<div class="v13-pre" role="group" aria-label="${T('ค่าตัวอย่าง', 'Examples')}">${pre.map(([k, ph, t, l]) => `<button type="button" class="btn sm ghost" data-act="v13O2Pre" data-ph="${ph}" data-t="${t}"${Math.abs(st.ph - ph) < 1e-6 && Math.abs(st.t - t) < 1e-6 ? ' aria-pressed="true"' : ''}>${esc(tx(l))}</button>`).join('')}</div>
+      <dl class="v13-read" aria-live="polite"><div><dt>P50</dt><dd>${v13r(p50, 1)} mmHg <small>(${T('มาตรฐาน', 'standard')} ${v13r(p50s, 1)})</small></dd></div>
+        <div><dt>SaO₂ ${T('ที่', 'at')} PO₂ ${v13r(st.po2)}</dt><dd>${v13r(s1 * 100, 1)}% <small>(${T('มาตรฐาน', 'standard')} ${v13r(s0 * 100, 1)}%)</small></dd></div></dl>
+      <ul class="v13-pts small"><li>${T('ช่วงชันของกราฟ: PO₂ ลดลงเล็กน้อยทำให้ saturation ตกมาก — ที่ PO₂ 60 mmHg saturation ราว 90% ในเลือดมาตรฐาน', 'On the steep part a small fall in PO₂ costs a lot of saturation — at PO₂ 60 mmHg standard blood is about 90% saturated.')}</li>
+        <li>${T('กรด (pH ต่ำ) และอุณหภูมิสูง ทำให้กราฟเลื่อนขวา (P50 สูงขึ้น); ด่างและอุณหภูมิต่ำทำให้เลื่อนซ้าย', 'Acid (low pH) and heat move the curve right (higher P50); alkali and cold move it left.')}</li>
+        <li class="muted">${T('คำนวณด้วยสมการ 1, 3 และ 4 ของ Severinghaus (ไม่รวม 2,3-DPG, CO หรือ HbF) — ใช้เพื่อการสอน ไม่ใช่การแปลผล blood gas', 'Worked out with Severinghaus equations 1, 3 and 4 (2,3-DPG, CO and fetal Hb are not modeled) — for teaching, not for reading a blood gas.')}</li></ul>`,
+    fig: `${o2SVG(st)}<p class="v13-key small"><span class="v13-k v13-k-std"></span>${T('มาตรฐาน pH 7.40, 37 °C', 'Standard, pH 7.40, 37 °C')} <span class="v13-k v13-k-cur"></span>${T('ค่าที่เลือก', 'Your values')} <span class="v13-k v13-k-90"></span>SaO₂ 90%</p>` };
+}
+const v13Range = (k, lab, v, min, max, step, dp) => `<div class="v13-rg"><label for="v13-${k}">${lab}</label><input type="range" id="v13-${k}" data-v13="${k}" min="${min}" max="${max}" step="${step}" value="${v}"><output for="v13-${k}" id="v13-${k}-o">${v13r(v, dp)}</output></div>`;
+ACTS.v13O2Pre = b => { const st = v13St(); st.ph = +b.dataset.ph; st.t = +b.dataset.t; v13Paint(); };
+
+ 
+const CAP13 = {
+  normal: { l: L('ปกติ', 'Normal'), d: L('ระยะ I: เส้นฐาน (ลมจาก dead space ไม่มี CO₂) · II: ขาขึ้นเร็ว (ลม dead space ผสมลมจากถุงลม) · III: ที่ราบของลมถุงลม จุดสุดท้ายคือ EtCO₂ · 0: ขาลงเมื่อหายใจเข้า', 'Phase I: baseline (dead-space gas, no CO₂) · II: fast upstroke (dead space mixing with alveolar gas) · III: alveolar plateau, its end is the EtCO₂ · 0: downstroke as inspiration starts'), per: 4 },
+  obstr: { l: L('หลอดลมตีบ (bronchospasm, COPD)', 'Airway obstruction (bronchospasm, COPD)'), d: L('ขาขึ้นช้าและที่ราบเอียงขึ้น เป็นรูป "ครีบฉลาม" — ถุงลมระบายอากาศไม่เท่ากัน', 'Slow upstroke and a sloping plateau, the "shark fin" — the lungs empty unevenly'), per: 4 },
+  rebreath: { l: L('หายใจซ้ำ (rebreathing)', 'Rebreathing'), d: L('เส้นฐานไม่กลับถึงศูนย์ — เช่น soda lime หมด, valve หายใจออกค้าง, fresh gas flow ไม่พอ', 'The baseline does not return to zero — e.g. exhausted absorbent, a sticking expiratory valve, too little fresh gas flow'), per: 4 },
+  cleft: { l: L('Curare cleft', 'Curare cleft'), d: L('รอยบุ๋มในที่ราบ: ผู้ป่วยเริ่มหายใจเองระหว่างเครื่องช่วยหายใจ — มักเป็นเมื่อยาหย่อนกล้ามเนื้อเริ่มหมดฤทธิ์', 'A notch in the plateau: the patient makes a breath of their own against the ventilator — often as the muscle relaxant wears off'), per: 4 },
+  rising: { l: L('EtCO₂ สูงขึ้นเรื่อย ๆ', 'Rising EtCO₂'), d: L('รูปร่างปกติแต่สูงขึ้นทุกครั้ง — หายใจน้อยลง ร่างกายผลิต CO₂ มากขึ้น (ไข้, malignant hyperthermia) หรือดูดซึม CO₂ จาก pneumoperitoneum', 'Normal shape, higher with each breath — less ventilation, more CO₂ made (fever, malignant hyperthermia) or CO₂ absorbed from a pneumoperitoneum'), per: 4 },
+  esoph: { l: L('ท่อเข้าหลอดอาหาร', 'Esophageal intubation'), d: L('อาจเห็น CO₂ เล็กน้อย 1–2 ครั้งแล้วหายไป — ไม่มีคลื่นต่อเนื่อง = ไม่ใช่ท่อในหลอดลม จนกว่าจะพิสูจน์ได้', 'There may be one or two small waves that fade away — no sustained waveform means the tube is not in the trachea until proved otherwise'), per: 4 },
+  discon: { l: L('หลุด / หยุดหายใจ / หัวใจหยุดเต้น', 'Disconnection, apnea or arrest'), d: L('คลื่นหายไปทันทีจนเป็นเส้นตรงที่ศูนย์ — ตรวจผู้ป่วยก่อน: ชีพจร ท่อ สายต่อ เครื่องช่วยหายใจ', 'The waves stop at once and the line falls flat at zero — check the patient first: pulse, tube, circuit, ventilator'), per: 4 },
+  cpr: { l: L('ระหว่าง CPR และเมื่อหัวใจกลับมาเต้น', 'During CPR, then return of circulation'), d: L('ระหว่างกดหน้าอก EtCO₂ ต่ำ (ต่ำมาก = ควรปรับคุณภาพการกด) · EtCO₂ สูงขึ้นทันทีและคงอยู่ อาจหมายถึงหัวใจกลับมาเต้น (ROSC)', 'During compressions EtCO₂ is low (very low = improve the compressions) · a sudden, sustained rise may mean return of spontaneous circulation (ROSC)'), per: 6 }
+};
+const CAP13_ORDER = Object.keys(CAP13);
+const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+ 
+function capAt(k, ts) {
+  const per = CAP13[k].per, i = Math.floor(ts / per), t = ts - i * per;
+  const shape = (peak, base, o = {}) => {
+    const up0 = 0.3, up1 = o.slow ? 2.75 : 0.55, dn0 = 2.75, dn1 = 2.95;
+    if (t < up0 || t >= dn1) return base;
+    if (t < dn0) { const rise = o.slow ? 1 - Math.exp(-(t - up0) / 0.55) : smooth((t - up0) / (up1 - up0)); let v = base + (peak - 2 - base) * rise + (o.slow ? 0 : 2 * (t - up1) / (dn0 - up1) * (t > up1 ? 1 : 0));
+      if (o.cleft && t > 1.5 && t < 1.85) v -= 13 * Math.sin(Math.PI * (t - 1.5) / 0.35); return v; }
+    const end = o.slow ? base + (peak - 2 - base) * (1 - Math.exp(-(dn0 - up0) / 0.55)) : peak;
+    return base + (end - base) * (1 - smooth((t - dn0) / (dn1 - dn0)));
+  };
+  switch (k) {
+    case 'obstr': return shape(42, 0, { slow: true });
+    case 'rebreath': return shape(46, 7);
+    case 'cleft': return shape(38, 0, { cleft: true });
+    case 'rising': return shape(36 + 5 * i, 0);
+    case 'esoph': return i === 0 ? shape(9, 0) : i === 1 ? shape(4, 0) : 0;
+    case 'discon': return i < 2 ? shape(38, 0) : 0;
+    case 'cpr': return i < 1 ? shape(13, 0) : i === 1 ? shape(12, 0) : shape(42, 0);
+    default: return shape(38, 0);
+  }
+}
+const CAP13_W = { w: 600, h: 260, l: 40, r: 12, t: 14, b: 34, sec: 16, ymax: 60 };
+function capSVG(k) {
+  const g = CAP13_W, X = s => g.l + s / g.sec * (g.w - g.l - g.r), Y = v => g.t + (1 - v / g.ymax) * (g.h - g.t - g.b);
+  let d = ''; for (let s = 0; s <= g.sec + 1e-9; s += 0.02) d += (s ? 'L' : 'M') + X(s).toFixed(1) + ' ' + Y(capAt(k, s)).toFixed(1);
+  const grid = [0, 20, 40, 60].map(v => `<line x1="${g.l}" y1="${Y(v)}" x2="${g.w - g.r}" y2="${Y(v)}" class="v13-grid"/><text x="${g.l - 6}" y="${Y(v) + 4}" text-anchor="end" class="v13-ax">${v}</text>`).join('')
+    + [0, 4, 8, 12, 16].map(s => `<text x="${X(s)}" y="${g.h - g.b + 15}" text-anchor="middle" class="v13-ax">${s} s</text>`).join('');
+   
+  const ph = k === 'normal' ? [['I', 0.15, 0], ['II', 0.42, 22], ['III', 1.6, 37.5], ['0', 2.85, 22]].map(([n, s, v]) => `<text x="${X(s) + (n === 'II' ? -14 : n === '0' ? 8 : 0)}" y="${Y(v) - (n === 'III' ? 8 : n === 'I' ? 6 : 0)}" text-anchor="middle" class="v13-phase">${n}</text>`).join('')
+    + `<text x="${X(2.72)}" y="${Y(38) - 8}" text-anchor="start" class="v13-lab">EtCO₂</text><circle cx="${X(2.74)}" cy="${Y(38)}" r="3.5" class="v13-o2-dot"/>` : '';
+  const note = k === 'cpr' ? `<text x="${X(12.4)}" y="${Y(48)}" class="v13-lab v13-strong">ROSC?</text>` : k === 'discon' ? `<text x="${X(9.5)}" y="${Y(8)}" class="v13-lab v13-strong">${T('เส้นตรง', 'flat line')}</text>` : '';
+  return `<svg class="v13-svg v13-cap" viewBox="0 0 ${g.w} ${g.h}" role="img" aria-labelledby="v13-cap-t"><title id="v13-cap-t">${esc(T('Capnogram 16 วินาที: ', '16-second capnogram: ') + tx(CAP13[k].l) + ' — ' + tx(CAP13[k].d))}</title>
+    <defs><clipPath id="v13-capclip"><rect id="v13-caprect" x="0" y="0" width="${g.w}" height="${g.h}"/></clipPath></defs>
+    ${grid}<text x="12" y="${(g.t + g.h - g.b) / 2}" transform="rotate(-90 12 ${(g.t + g.h - g.b) / 2})" text-anchor="middle" class="v13-axl">CO₂ (mmHg)</text>
+    <path d="${d}" class="v13-cap-ghost"/><path d="${d}" class="v13-cap-line" clip-path="url(#v13-capclip)"/>
+    <line id="v13-capcur" x1="${g.w - g.r}" y1="${g.t}" x2="${g.w - g.r}" y2="${g.h - g.b}" class="v13-cap-cur"/>${ph}${note}</svg>`;
+}
+function v13Capno(st) {
+  const k = CAP13[st.cap] ? st.cap : 'normal';
+  return { ctl: '', dyn: `<div class="v13-chips" role="radiogroup" aria-label="${T('รูปแบบ', 'Pattern')}">${CAP13_ORDER.map(x => `<button type="button" role="radio" class="v13-chip" aria-checked="${x === k}" data-act="v13Cap" data-k="${x}">${esc(tx(CAP13[x].l))}</button>`).join('')}</div>
+      <p class="v13-desc"><b>${esc(tx(CAP13[k].l))}</b> — ${esc(tx(CAP13[k].d))}</p>
+      <p><button type="button" class="btn sm ghost" data-act="v13Play" aria-pressed="${!!st.play}">${ico(st.play ? 'x' : 'pulse')} ${st.play ? T('หยุดการเคลื่อนไหว', 'Stop the motion') : T('เล่นการเคลื่อนไหว', 'Play the motion')}</button></p>
+      <p class="small muted">${T('รูปคลื่นวาดขึ้นเพื่อการสอน ตัวเลขเป็นตัวอย่าง ไม่ใช่ค่าตัดสิน', 'Traces are drawn for teaching; the numbers are examples, not cut-offs.')}</p>`, fig: capSVG(k) };
+}
+ACTS.v13Cap = b => { v13St().cap = b.dataset.k; v13Paint(); const x = document.querySelector(`.v13-chip[data-k="${b.dataset.k}"]`); x && x.focus(); };
+ACTS.v13Play = () => { const st = v13St(); st.play = !st.play; v13Paint(); const x = document.querySelector('[data-act="v13Play"]'); x && x.focus(); };
+
+
+
+function tofModel(s) {
+  s = Math.max(0, Math.min(100, +s));
+  if (s < 10) return { k: 'intense', ptc: 0, n: 0, r: null };
+  if (s < 30) return { k: 'deep', ptc: Math.max(1, Math.round((s - 10) / 20 * 14) + 1), n: 0, r: null };
+  if (s < 50) return { k: 'moderate', ptc: null, n: Math.min(3, 1 + Math.floor((s - 30) / 20 * 3)), r: null };
+  if (s < 60) return { k: 'shallow', ptc: null, n: 4, r: Math.round((0.05 + (s - 50) / 10 * 0.34) * 100) / 100 };
+  if (s < 80) return { k: 'minimal', ptc: null, n: 4, r: Math.round((0.4 + (s - 60) / 20 * 0.49) * 100) / 100 };
+  return { k: 'ok', ptc: null, n: 4, r: Math.round(Math.min(1, 0.9 + (s - 80) / 20 * 0.1) * 100) / 100 };
+}
+const TOF13 = {
+  intense: { tone: 'bad', l: L('Intense (ลึกมาก)', 'Intense'), def: 'PTC 0',
+    a: L('ยังแก้ฤทธิ์ด้วยขนาดปกติไม่ได้ รอให้ฟื้นตัวเอง · ตามฉลาก sugammadex 16 มก./กก. ใช้เฉพาะเมื่อต้องแก้ฤทธิ์ทันทีราว 3 นาทีหลัง rocuronium 1.2 มก./กก.', 'Too deep for usual reversal doses: wait for recovery · the label gives sugammadex 16 mg/kg only when block must be reversed soon, about 3 minutes after rocuronium 1.2 mg/kg') },
+  deep: { tone: 'bad', l: L('Deep (ลึก)', 'Deep'), def: 'PTC ≥ 1, TOF count 0',
+    a: L('ASA 2023: ใช้ sugammadex มากกว่า neostigmine (rocuronium/vecuronium) · ฉลาก: sugammadex 4 มก./กก. เมื่อฟื้นถึง PTC 1–2 และยังไม่มี TOF twitch', 'ASA 2023: sugammadex rather than neostigmine (rocuronium/vecuronium) · label: sugammadex 4 mg/kg once recovery reaches 1–2 post-tetanic counts with no TOF twitch') },
+  moderate: { tone: 'warn', l: L('Moderate (ปานกลาง)', 'Moderate'), def: 'TOF count 1–3',
+    a: L('ASA 2023: ใช้ sugammadex มากกว่า neostigmine · ฉลาก: sugammadex 2 มก./กก. เมื่อ T2 กลับมา (TOF count ≥ 2); มีแค่ T1 ฉลากไม่มีขนาดเฉพาะ ใช้แนวทางของหน่วยงาน', 'ASA 2023: sugammadex rather than neostigmine · label: sugammadex 2 mg/kg once T2 has reappeared (TOF count ≥ 2); with T1 only the label has no separate step — follow local guidance') },
+  shallow: { tone: 'warn', l: L('Shallow (ตื้น)', 'Shallow'), def: 'TOF count 4, ratio < 0.4',
+    a: L('ASA 2023: ใช้ sugammadex มากกว่า neostigmine · ฉลาก: sugammadex 2 มก./กก.', 'ASA 2023: sugammadex rather than neostigmine · label: sugammadex 2 mg/kg') },
+  minimal: { tone: 'warn', l: L('Minimal (เหลือน้อย)', 'Minimal'), def: 'TOF ratio 0.4 – < 0.9',
+    a: L('ASA 2023: neostigmine เป็นทางเลือกที่สมเหตุสมผล (คำแนะนำแบบมีเงื่อนไข) · ยังห้ามถอดท่อจนวัด TOF ratio ≥ 0.9 · atracurium/cisatracurium ที่ประเมินแบบ qualitative: ให้ neostigmine ที่ระดับนี้และรออย่างน้อย 10 นาทีก่อนถอดท่อ', 'ASA 2023: neostigmine is a reasonable alternative (conditional) · do not extubate until a TOF ratio ≥ 0.9 is measured · atracurium/cisatracurium with qualitative assessment: neostigmine at this depth and wait at least 10 minutes before extubation') },
+  ok: { tone: 'ok', l: L('ฟื้นตัวพอ', 'Acceptable recovery'), def: 'TOF ratio ≥ 0.9',
+    a: L('ASA 2023: ยืนยัน TOF ratio ≥ 0.9 ด้วยเครื่องวัดเชิงปริมาณที่ adductor pollicis ก่อนถอดท่อ (ไม่ใช้กล้ามเนื้อรอบตา)', 'ASA 2023: confirm a TOF ratio ≥ 0.9 on a quantitative monitor at the adductor pollicis before extubation (not the eye muscles)') }
+};
+function tofSVG(m) {
+  const W = 600, H = 250, base = 196, top = 36, hmax = base - top, T1 = m.n === 0 ? 0 : m.r == null ? 0.18 + 0.12 * m.n : 0.55 + 0.45 * Math.min(1, m.r);
+  const hs = [0, 1, 2, 3].map(i => i >= m.n ? 0 : m.r == null ? T1 * (1 - 0.22 * i) : T1 * (1 - (1 - m.r) * i / 3));
+  const bars = hs.map((h, i) => { const x = 70 + i * 70; return `<g class="v13-tw" style="--d:${i * 0.5}s"><rect x="${x - 16}" y="${base - Math.max(h, 0.004) * hmax}" width="32" height="${Math.max(h, 0.004) * hmax}" rx="4" class="v13-tw-bar${h ? '' : ' v13-tw-none'}"/><text x="${x}" y="${base + 18}" text-anchor="middle" class="v13-ax">T${i + 1}</text>${h ? '' : `<text x="${x}" y="${base - 8}" text-anchor="middle" class="v13-ax">0</text>`}</g>`; }).join('');
+  const ptc = m.ptc == null ? '' : `<g><text x="${360 + 105}" y="${top - 12}" text-anchor="middle" class="v13-lab">${T('นับหลัง tetanus (PTC)', 'Post-tetanic count (PTC)')}: ${m.ptc}</text>${Array.from({ length: 15 }, (_, i) => { const h = i < m.ptc ? (0.45 - i * 0.025) : 0; return `<rect x="${360 + i * 14}" y="${base - Math.max(h, 0.004) * hmax}" width="9" height="${Math.max(h, 0.004) * hmax}" rx="2" class="v13-tw-bar v13-ptc${h ? '' : ' v13-tw-none'}"/>`; }).join('')}<rect x="342" y="${top}" width="8" height="${hmax}" class="v13-tet"/><text x="346" y="${base + 18}" text-anchor="middle" class="v13-ax">50 Hz</text></g>`;
+  const ratio = m.r == null ? '' : `<line x1="40" y1="${base - hs[0] * hmax}" x2="320" y2="${base - hs[0] * hmax}" class="v13-grid"/><text x="360" y="${base - hs[0] * hmax + 4}" class="v13-lab v13-strong">T4/T1 = ${m.r.toFixed(2)}</text>`;
+  return `<svg class="v13-svg v13-tof" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="v13-tof-t"><title id="v13-tof-t">${esc(`${tx(TOF13[m.k].l)}: TOF count ${m.n}${m.r != null ? ', TOF ratio ' + m.r.toFixed(2) : ''}${m.ptc != null ? ', PTC ' + m.ptc : ''}`)}</title>
+    <line x1="40" y1="${base}" x2="${W - 20}" y2="${base}" class="v13-axis"/><text x="40" y="${top - 12}" class="v13-lab">${T('TOF 2 Hz (4 ครั้งใน 2 วินาที)', 'TOF at 2 Hz (4 stimuli in 2 s)')}</text>${bars}${ratio}${ptc}</svg>`;
+}
+function v13Tof(st) {
+  const m = tofModel(st.nm), d = TOF13[m.k], keys = Object.keys(TOF13);
+  return { ctl: v13Range('nm', T('ฟื้นตัวจาก block (เลื่อนไปทางขวา)', 'Recovery from block (move right)'), st.nm, 0, 100, 1, 0),
+    dyn: `<ol class="v13-steps" aria-label="${T('ระดับความลึก (ASA 2023)', 'Depth of block (ASA 2023)')}">${keys.map(x => `<li class="v13-step v13-${TOF13[x].tone}${x === m.k ? ' v13-on' : ''}"${x === m.k ? ' aria-current="step"' : ''}><b>${esc(tx(TOF13[x].l))}</b><small>${esc(TOF13[x].def)}</small></li>`).join('')}</ol>
+      <div class="v13-adv v13-${d.tone}" aria-live="polite"><b>${esc(tx(d.l))} · ${esc(d.def)}</b><p>${esc(tx(d.a))}</p></div>
+      <p class="small muted">${T('ความสูงของ twitch วาดเพื่ออธิบาย ไม่ใช่ข้อมูลจริง · ขนาด sugammadex เป็นของ rocuronium/vecuronium ตามฉลากสหรัฐฯ — ตรวจกับฉลากในประเทศและแนวทางของหน่วยงาน · การดูหรือคลำด้วยตา/มือ (qualitative) ไม่ไวพอ ASA 2023 ให้ใช้เครื่องวัดเชิงปริมาณ', 'Twitch heights are drawn to explain, not measured · sugammadex doses are for rocuronium/vecuronium from the US label — check the local label and unit guidance · looking or feeling (qualitative) is not sensitive enough; ASA 2023 recommends a quantitative monitor')}</p>`, fig: tofSVG(m) };
+}
+
+
+
+const SP13_LV = ['T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1'];
+const SP13_STEP = 2.2, SP13_Y0 = -7.2;
+const sp13Top = i => SP13_Y0 + i * SP13_STEP;
+const SP13_GAP = { 'L2-3': 2, 'L3-4': 3, 'L4-5': 4 };
+const SP13_LAYERS = [
+  { k: 'skin', z: 6.2, l: L('ผิวหนัง', 'Skin') }, { k: 'sub', z: 5.8, l: L('ชั้นใต้ผิวหนัง', 'Subcutaneous tissue') },
+  { k: 'ssl', z: 3.3, l: L('Supraspinous ligament', 'Supraspinous ligament') }, { k: 'isl', z: 2.9, l: L('Interspinous ligament', 'Interspinous ligament') },
+  { k: 'lf', z: 1.0, l: L('Ligamentum flavum', 'Ligamentum flavum') }, { k: 'epi', z: 0.62, l: L('ช่อง epidural (ไขมันระหว่างกระดูกกับ dura) — เข็ม epidural หยุดที่นี่', 'Epidural space (fat between bone and dura) — an epidural needle stops here') },
+  { k: 'dura', z: 0.42, l: L('Dura และ arachnoid', 'Dura and arachnoid') }, { k: 'csf', z: 0.3, l: L('ช่อง subarachnoid (น้ำไขสันหลัง) — เข็ม spinal อยู่ที่นี่', 'Subarachnoid space (CSF) — a spinal needle ends here') }
+];
+const SP13_SKIN = 6.2, SP13_END = 0.1;
+const sp13Tip = dep => SP13_SKIN - (SP13_SKIN - SP13_END) * Math.max(0, Math.min(100, dep)) / 100;
+const sp13Layer = dep => { const z = sp13Tip(dep); let cur = null; SP13_LAYERS.forEach(x => { if (z <= x.z + 1e-9) cur = x; }); return dep <= 0 ? null : cur; };
+function sp13Boxes(lvl) {
+  const B = [], box = (x0, x1, y0, y1, z0, z1, c, k) => B.push({ x0, x1, y0, y1, z0, z1, c, k });
+  SP13_LV.forEach((n, i) => {
+    const y = sp13Top(i);
+    if (n === 'S1') { box(-1.9, 1.9, y, y + 3.4, -3.6, -0.8, 'bone', n); box(-1.5, 1.5, y + 0.2, y + 3.2, 0.8, 1.6, 'bone', n); return; }
+    box(-1.7, 1.7, y, y + 1.6, -3.6, -0.8, 'bone', n);                        
+    box(-1.6, 1.6, y + 1.6, y + SP13_STEP, -3.5, -0.9, 'disc', n + 'd');       
+    box(-1.5, -0.75, y + 0.1, y + 1.3, -0.8, 1.0, 'bone2', n + 'p');          
+    box(0.75, 1.5, y + 0.1, y + 1.3, -0.8, 1.0, 'bone2', n + 'p');            
+    box(-1.5, 1.5, y + 0.2, y + 1.3, 0.62, 1.0, 'bone2', n + 'l');            
+    box(-0.32, 0.32, y + 0.25, y + 1.25, 1.0, 3.3, 'bone', n + 's');          
+    box(-2.9, 2.9, y + 0.45, y + 0.85, -0.5, 0.1, 'bone2', n + 't');          
+  });
+  return B;
+}
+function sp13Proj(st) {
+  const a = st.yaw * Math.PI / 180, b = st.pitch * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+  return (x, y, z) => { const x1 = x * ca - z * sa, z1 = x * sa + z * ca; return [x1, y * cb - z1 * sb, y * sb + z1 * cb]; };
+}
+function spineSVG(st) {
+  const W = 600, H = 440, s = 22, cx = W / 2 - 30, cy = H / 2 - 22, P = sp13Proj(st), scr = ([x, y]) => [cx + x * s, cy + y * s];
+  const faces = [];
+  sp13Boxes(st.lvl).forEach(bx => {
+    const v = (i, j, k) => [[bx.x0, bx.x1][i], [bx.y0, bx.y1][j], [bx.z0, bx.z1][k]];
+    const F = [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, -1]], [[0, 0, 1], [0, 1, 1], [1, 1, 1], [1, 0, 1], [0, 0, 1]], [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1], [-1, 0, 0]],
+      [[1, 0, 0], [1, 0, 1], [1, 1, 1], [1, 1, 0], [1, 0, 0]], [[0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 0, 0], [0, -1, 0]], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1], [0, 1, 0]]];
+    F.forEach(f => {
+      const n = f[4], nn = P(n[0], n[1], n[2]); if (nn[2] < -1e-6) return;    
+      const pts = f.slice(0, 4).map(q => P(...v(...q))), zc = pts.reduce((a, p) => a + p[2], 0) / 4;
+      const lit = Math.max(0, 0.45 * nn[2] - 0.35 * nn[1] + 0.2 * nn[0]);
+      faces.push({ z: zc, d: 'M' + pts.map(p => scr(p).map(q => q.toFixed(1)).join(' ')).join('L') + 'Z', c: bx.c, lit });
+    });
+  });
+   
+  const line = (pts, cls, w) => { const q = pts.map(p => scr(P(...p))); return { z: pts.reduce((a, p) => a + P(...p)[2], 0) / pts.length + 0.01, svg: `<path d="M${q.map(p => p.map(x => x.toFixed(1)).join(' ')).join('L')}" class="${cls}"${w ? ` stroke-width="${w}"` : ''}/>` }; };
+  const yTop = sp13Top(0) - 0.6, yConus = sp13Top(2) - 0.3, ySac = sp13Top(6) + 2.6;
+  const soft = [line([[0, yTop, 0], [0, yConus - 0.6, 0], [0, yConus, 0]], 'v13-cord', 8),
+    ...[-0.32, -0.16, 0, 0.16, 0.32].map(dx => line([[0, yConus, 0], [dx, ySac - 0.4, dx * 0.4]], 'v13-cauda')),
+    line([[-0.62, yTop, 0], [-0.62, ySac - 0.8, 0], [0, ySac, 0], [0.62, ySac - 0.8, 0], [0.62, yTop, 0]], 'v13-sac')];
+   
+  const g = SP13_GAP[st.lvl] || 3, yN = sp13Top(g) + 1.75, tip = sp13Tip(st.dep);
+  const needle = line([[0, yN, 9], [0, yN, tip]], 'v13-needle'), hub = scr(P(0, yN, 9));
+  const crest = [[-5.5, sp13Top(4) + 0.8, 1.5], [5.5, sp13Top(4) + 0.8, 1.5]].map(p => scr(P(...p)));
+  const sk = [[-3.2, sp13Top(0) - 0.4, SP13_SKIN], [3.2, sp13Top(0) - 0.4, SP13_SKIN], [3.2, sp13Top(6) + 3.4, SP13_SKIN], [-3.2, sp13Top(6) + 3.4, SP13_SKIN]];
+  const skin = { z: sk.reduce((a, p) => a + P(...p)[2], 0) / 4, svg: `<path d="M${sk.map(p => scr(P(...p)).map(x => x.toFixed(1)).join(' ')).join('L')}Z" class="v13-skin"/>` };
+  const items = faces.map(f => ({ z: f.z, svg: `<path d="${f.d}" class="v13-${f.c}" style="--lit:${f.lit.toFixed(2)}"/>` })).concat(skin).sort((a, b) => a.z - b.z).concat(soft, needle);
+  const corners = (i, n) => { const y0 = sp13Top(i), y1 = y0 + (n === 'S1' ? 3.4 : 1.6), o = []; [-1.9, 1.9].forEach(x => [y0, y1].forEach(y => [-3.6, -0.8].forEach(z => o.push(scr(P(x, y, z)))))); return o; };
+  const labs = SP13_LV.map((n, i) => { const c = corners(i, n), mx = Math.max(...c.map(q => q[0])), my = c.reduce((a, q) => a + q[1], 0) / c.length; return `<text x="${(mx + 8).toFixed(1)}" y="${(my + 4).toFixed(1)}" class="v13-lab v13-strong">${n}</text>`; }).join('');
+  const rightEdge = Math.max(...SP13_LV.flatMap((n, i) => corners(i, n).map(q => q[0])));
+  const conus = scr(P(0, yConus, 0)), sac = scr(P(0, ySac, 0)), ly = sp13Layer(st.dep);
+  return `<svg class="v13-svg v13-spine" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="v13-sp-t" data-v13drag="1"><title id="v13-sp-t">${esc(T(`กระดูกสันหลังส่วนเอว 3 มิติ หมุน ${Math.round(st.yaw)} องศา: ไขสันหลังสิ้นสุดที่ L1–L2, ถุง dura ถึง S2, เข็มที่ช่อง ${st.lvl}${ly ? ' ปลายเข็มอยู่ใน ' + tx(ly.l) : ''}`, `Lumbar spine in 3D turned ${Math.round(st.yaw)}°: the cord ends at L1–L2, the dural sac at S2, needle at ${st.lvl}${ly ? ', tip in ' + tx(ly.l) : ''}`))}</title>
+    ${items.map(x => x.svg).join('')}
+    <line x1="${crest[0][0].toFixed(1)}" y1="${crest[0][1].toFixed(1)}" x2="${crest[1][0].toFixed(1)}" y2="${crest[1][1].toFixed(1)}" class="v13-crest"/>
+    <circle cx="${hub[0].toFixed(1)}" cy="${hub[1].toFixed(1)}" r="5" class="v13-hub"/>
+    ${labs}
+    <line x1="${conus[0].toFixed(1)}" y1="${conus[1].toFixed(1)}" x2="${(rightEdge + 40).toFixed(1)}" y2="${conus[1].toFixed(1)}" class="v13-lead"/><text x="${(rightEdge + 44).toFixed(1)}" y="${(conus[1] + 4).toFixed(1)}" class="v13-lab v13-strong">${T('ปลายไขสันหลัง (L1–L2)', 'Cord ends (L1–L2)')}</text>
+    <line x1="${sac[0].toFixed(1)}" y1="${sac[1].toFixed(1)}" x2="${(rightEdge + 40).toFixed(1)}" y2="${sac[1].toFixed(1)}" class="v13-lead"/><text x="${(rightEdge + 44).toFixed(1)}" y="${(sac[1] + 4).toFixed(1)}" class="v13-lab">${T('ถุง dura สิ้นสุด (S2)', 'Dural sac ends (S2)')}</text>
+    <text x="${(Math.max(crest[0][0], crest[1][0], rightEdge + 40) + 4).toFixed(1)}" y="${((crest[0][0] > crest[1][0] ? crest[0][1] : crest[1][1]) + 4).toFixed(1)}" class="v13-lab v13-crestl">${T('เส้นยอดกระดูกเชิงกราน', 'Iliac-crest line')}</text>
+  </svg>`;
+}
+function v13Spine(st) {
+  const ly = sp13Layer(st.dep), hi = st.lvl === 'L2-3';
+  return { ctl: `${v13Range('yaw', T('หมุน (องศา) — หรือลากที่ภาพ', 'Turn (degrees) — or drag the picture'), st.yaw, -90, 90, 1, 0)}${v13Range('pitch', T('ก้ม/เงย (องศา)', 'Tilt (degrees)'), st.pitch, -30, 40, 1, 0)}
+      <div class="v13-rg"><span id="v13-lvl-l">${T('ช่องที่แทงเข็ม', 'Interspace')}</span><div class="seg" role="radiogroup" aria-labelledby="v13-lvl-l">${Object.keys(SP13_GAP).map(k => `<button type="button" role="radio" aria-checked="${st.lvl === k}" data-act="v13Lvl" data-k="${k}" class="${st.lvl === k ? 'on' : ''}">${k.replace('-', '–')}</button>`).join('')}</div></div>
+      ${v13Range('dep', T('ความลึกของเข็ม', 'Needle depth'), st.dep, 0, 100, 1, 0)}`,
+    dyn: `<p><button type="button" class="btn sm ghost" data-act="v13Spin" aria-pressed="${!!st.spin}">${ico(st.spin ? 'x' : 'refresh')} ${st.spin ? T('หยุดหมุน', 'Stop turning') : T('หมุนอัตโนมัติ', 'Turn by itself')}</button></p>
+      <ol class="v13-layers" aria-label="${T('ชั้นที่เข็มผ่านในแนวกลาง', 'Layers a midline needle crosses')}">${SP13_LAYERS.map(x => { const z = sp13Tip(st.dep), passed = st.dep > 0 && z < x.z - 1e-9 && ly !== x, on = ly === x;
+        return `<li class="${on ? 'v13-on' : passed ? 'v13-past' : ''}"${on ? ' aria-current="step"' : ''}>${esc(tx(x.l))}</li>`; }).join('')}</ol>
+      ${hi ? `<p class="v13-adv v13-warn small">${T('ช่อง L2–3 อยู่ใกล้ปลายไขสันหลัง: ใน MRI ของ Broadbent 2000 ปลายไขสันหลังอยู่ต่ำกว่า L1 ใน 19% และวิสัญญีแพทย์ระบุช่องที่สูงกว่าที่คิด 1 ช่องใน 51% (ถูกต้องเพียง 29%)', 'L2–3 is close to the end of the cord: on MRI (Broadbent 2000) the cord ended below L1 in 19%, and anesthetists chose a space one level higher than they thought in 51% (correct in only 29%).')}</p>` : `<p class="small muted">${T('การคลำหาระดับมักคลาดเคลื่อน (Broadbent 2000: ถูกต้อง 29%, สูงกว่าที่คิด 1 ช่อง 51%) — ยิ่งเลือกช่องสูง ยิ่งเสี่ยงต่อไขสันหลัง', 'Palpated levels are often wrong (Broadbent 2000: correct in 29%, one space higher than thought in 51%) — the higher the space, the greater the risk to the cord.')}</p>`}
+      <p class="small muted">${T('ภาพจำลองเพื่อการสอน สัดส่วนไม่ใช่ของจริง ไม่แสดงความลึกเป็นเซนติเมตร · เส้นยอดกระดูกเชิงกรานวาดที่ระดับ L4 ตามที่สอนทั่วไป (ไม่ได้มาจากเอกสารอ้างอิงข้างล่าง)', 'A teaching model: proportions are not to scale and no depths in centimeters are given · the iliac-crest line is drawn at L4 as commonly taught (not taken from the sources below).')}</p>`, fig: spineSVG(st), fcls: ' v13-fig3d' };
+}
+ACTS.v13Lvl = b => { v13St().lvl = b.dataset.k; v13Paint(); const x = document.querySelector(`[data-act="v13Lvl"][data-k="${b.dataset.k}"]`); x && x.focus(); };
+ACTS.v13Spin = () => { const st = v13St(); st.spin = !st.spin; v13Paint(); const x = document.querySelector('[data-act="v13Spin"]'); x && x.focus(); };
+
+ 
+function v13Parts(k) { const st = v13St(); return k === 'o2' ? v13O2(st) : k === 'capno' ? v13Capno(st) : k === 'tof' ? v13Tof(st) : v13Spine(st); }
+function v13Body(k) { const p = v13Parts(k); return `<div class="v13-ctl">${p.ctl}<div class="v13-dyn">${p.dyn}</div></div><div class="v13-fig${p.fcls || ''}">${p.fig}</div>`; }
+V.visual = () => {
+  const st = v13St(), k = V13_TAB[st.tab] ? st.tab : 'o2', d = V13_TAB[k];
+  setTimeout(v13Loop, 0);
+  return `${pageHead(T('ภาพและสื่อโต้ตอบ', 'Visual guides'), T('ภาพประกอบการสอนที่ขยับได้ เลื่อนค่าแล้วภาพเปลี่ยนทันที พิมพ์ออกมาเป็นภาพนิ่ง', 'Teaching figures you can move. Change a value and the picture follows; printing gives a still picture.'))}
+  <div class="c12-tabs v13-tabs" role="tablist" aria-label="${T('ภาพและสื่อโต้ตอบ', 'Visual guides')}">${V13_ORDER.map(x => { const c = V13_TAB[x]; return `<button type="button" role="tab" class="c12-tab c12-t-${c.tone}" aria-selected="${x === k}" data-act="v13Tab" data-k="${x}">${ico(c.ic)}<span><b>${esc(tx(c.l))}</b><small>${esc(tx(c.s))}</small></span></button>`; }).join('')}</div>
+  <section class="c12-card v13-card c12-t-${d.tone}" role="tabpanel" aria-label="${esc(tx(d.l))}" data-v13k="${k}" id="v13-card">${v13Body(k)}</section>
+  ${v13Src(k)}
+  <p class="small muted">${T('สื่อการสอน ไม่ใช่คำสั่งการรักษา ตรวจกับแนวทางของหน่วยงานก่อนใช้', 'Teaching material, not an order: check against the unit\'s guidance before use.')}</p>`;
+};
+ACTS.v13Tab = b => { v13St().tab = b.dataset.k; S.keepScroll = true; render(); const t = document.querySelector(`.v13-tabs .c12-tab[data-k="${b.dataset.k}"]`); t && t.focus(); };
+ 
+function v13Paint(sliding) {
+  const card = document.getElementById('v13-card'); if (!card) return;
+  const k = card.dataset.v13k;
+  if (sliding) { const p = v13Parts(k), d = card.querySelector('.v13-dyn'), f = card.querySelector('.v13-fig'); if (d) d.innerHTML = p.dyn; if (f) f.innerHTML = p.fig; }
+  else card.innerHTML = v13Body(k);
+  v13Loop();
+}
+document.addEventListener('input', e => {
+  const el = e.target; if (!el || !el.dataset || !el.dataset.v13 || !el.closest('#v13-card')) return;
+  const st = v13St(), k = el.dataset.v13; st[k] = +el.value; if (k === 'yaw') st.spin = false;
+  const o = document.getElementById(`v13-${k}-o`); if (o) o.textContent = v13r(st[k], k === 'ph' ? 2 : k === 't' ? 1 : 0);
+  v13Paint(true);
+});
+ 
+let v13Drag = null;
+document.addEventListener('pointerdown', e => { const sv = e.target.closest && e.target.closest('[data-v13drag]'); if (!sv) return; const st = v13St(); v13Drag = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; st.spin = false; e.preventDefault(); });
+document.addEventListener('pointermove', e => { if (!v13Drag) return; const st = v13St(); st.yaw = Math.max(-90, Math.min(90, Math.round(v13Drag.yaw + (e.clientX - v13Drag.x) * 0.5))); st.pitch = Math.max(-30, Math.min(40, Math.round(v13Drag.pitch + (e.clientY - v13Drag.y) * 0.3))); v13Repaint3D(); });
+document.addEventListener('pointerup', () => { v13Drag = null; });
+function v13Repaint3D() {
+  const fig = document.querySelector('#v13-card .v13-fig3d'); if (!fig) return; const st = v13St();
+  fig.innerHTML = spineSVG(st);
+  ['yaw', 'pitch'].forEach(k => { const i = document.getElementById('v13-' + k), o = document.getElementById(`v13-${k}-o`); if (i) i.value = st[k]; if (o) o.textContent = st[k]; });
+}
+
+ 
+let v13Raf = 0, v13T0 = 0, v13Last = 0;
+function v13Loop() {
+  if (v13Raf) return;
+  const step = now => {
+    v13Raf = 0;
+    const card = document.getElementById('v13-card'); if (!card) return;
+    const st = v13St(), k = card.dataset.v13k, still = v13Reduced() || document.documentElement.classList.contains('v13-printing');
+    if (k === 'capno') {
+      const rect = document.getElementById('v13-caprect'), cur = document.getElementById('v13-capcur'), g = CAP13_W;
+      if (rect) { if (!st.play || still) { rect.setAttribute('width', g.w); if (cur) cur.style.display = 'none'; }
+        else { if (!v13T0) v13T0 = now; const f = ((now - v13T0) / 1000 / g.sec) % 1, x = g.l + f * (g.w - g.l - g.r); rect.setAttribute('width', x.toFixed(1)); if (cur) { cur.style.display = ''; cur.setAttribute('x1', x.toFixed(1)); cur.setAttribute('x2', x.toFixed(1)); } v13Raf = requestAnimationFrame(step); } }
+    } else if (k === 'spine' && st.spin && !still) {
+      if (now - v13Last > 40) { v13Last = now; st.yaw = st.yaw >= 90 ? -90 : st.yaw + 1; v13Repaint3D(); }
+      v13Raf = requestAnimationFrame(step);
+    }
+  };
+  v13Raf = requestAnimationFrame(step);
+}
+ 
+window.addEventListener('beforeprint', () => { document.documentElement.classList.add('v13-printing'); const r = document.getElementById('v13-caprect'); if (r) r.setAttribute('width', CAP13_W.w); });
+window.addEventListener('afterprint', () => { document.documentElement.classList.remove('v13-printing'); v13Loop(); });
+
+SHARED_VIEWS.push('visual');
+HELP_NAV.splice(HELP_NAV.findIndex(x => x.v === 'changelog'), 0, { v: 'visual', l: L('ภาพและสื่อโต้ตอบ', 'Visual guides'), ic: 'eye' });
+if (typeof PAGE_ICON === 'object') PAGE_ICON.visual = 'eye';
+if (SYSTEMS.edu) SYSTEMS.edu.nav.push({ v: 'visual', l: L('ภาพและสื่อโต้ตอบ', 'Visual guides'), ic: 'eye' });
+const SOURCES_V13 = Object.values(V13_SRC).flat().map(([t, u]) => t + ' ' + u);
+
+const V13_API = { V13_SRC, V13_ORDER, o2Sat, o2SatAt, o2P50, CAP13, CAP13_ORDER, capAt, tofModel, TOF13, SP13_LAYERS, sp13Tip, sp13Layer, spineSVG, v13St, SOURCES_V13 };
+
+ 
  
 const NAV = [
   { v: 'dash', l: L('หน้าหลัก', 'Overview'), ic: 'home' },
@@ -18398,7 +18802,7 @@ window.AnesEMR = { go: go_, state: S,
   v8: { ...V8_HOOKS(), PPIC, PQ_PIC, PQ_OPT_PIC, PQ_OPT_META, PQ_SEC_PIC, DASI_PIC, ppic, ppicBody, pqOptPics, pqStepperHTML, names: () => Object.keys(PPIC) },
    
   v10: Object.assign({}, V10_API, H10_API, CP_API, INFO_API, K10_API, { ABX_DRUGS, ABX_PROC, ABX_SRC, abxDose, abxCheck, abxAllergy, abxRecHTML }),
-  v11: V11_API, v12: V12_API,
+  v11: V11_API, v12: V12_API, v13: V13_API,
   v91: { SYSTEMS, feeWhen, feeIsOt, icdFind, icdSuggest, ICD_SETS, v91GrowthStrip, v9PonvSuggest, WHO_TH, TH_HOLIDAY },
   kb: { LISTS, V9_BLOCK_NAMES: Object.values(V9_BLOCKS).flat(), feeCalc, v9SevOpts, v9GrowthHTML, growthOf, adv9CareKinds, SCHEMA, SCORES, scoreTotal, ASA_RULES, asaFloor, TECH_GROUPS, COMP_GROUPS, PACU_COMP_GROUPS, POSTOP_COMP_GROUPS, INS, DRUGS, DRUG, medAdvice, drugOptgroups, MED_GLYCEMIC_TARGETS,
     PROCS, PROC, guessProc, procOf, RISK_SRC, RISK_NOTE, RISK_L, GRADE_L, ERAS, ERAS_COMMON, PROSPECT, invRequired, DASI_ITEMS, cvRecHTML, ciedRecHTML, invReqHTML, erasHTML, prospectHTML, medSummaryHTML,
