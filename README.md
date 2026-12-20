@@ -135,6 +135,22 @@ Since v12.1 build.py then runs tools/gas_safe.js (uses the vendored tools/acorn.
   ASA PS 2025 tips on the ASA buttons, weight/height prefill in the patient questionnaire (pt12His), short option lists shown as
   buttons (ctl12), 17 more sample cases across places (v12SeedPre, C140–C156). Premium (src/v10.js) now reads every unit from the
   notes, stops in office hours, lists local cases and pays VATS as a package (PREM_PKG). Code.gs only renames the title.
+  v12.2 (fixes from an outside review, no new file): calculator input guards, MELD 3.0, steroid cover by surgery type (Woodcock
+  2020), drug-allergy advice for cefazolin, weight-based gentamicin/vancomycin caps, weekly/monthly drug flags, 19 more drugs,
+  patient-identity row on every printout, vital-sign limits, "Not assessed" scores, QR link parameter c in the Apps Script fallback.
+  Code.gs is the same as v12.1.
+- src/v13crisis.js       v13: ten more crisis cards (high spinal, VAE, bronchospasm, OR fire, delayed emergence, BCIS/OCR, PALS,
+  laryngospasm, maternal arrest with the 4-minute clock, PPH/AFE/MgSO4 toxicity) and the index in three groups (CR_GROUPS, crIdxHTML).
+- src/v13.js              v13: pain/sedation scales (FLACC, Wong-Baker, PAED, RASS, CPOT, BPS) with SCALE_INFO; calculators weight,
+  gastric, burn, lasum; case-type sections (V13_TRIG, V13_SECS); intra-op gas/vent grid, infusions, tourniquet, transfusion log,
+  ISBAR handover (SEC_AIMS13); hard stop on allergy/MH/Brugada drugs (v13HardStop, called from app.js); record lock with addenda
+  (v13Locked, v13SignWrap; tests set window.__TEST_NOLOCK__ unless open({ lock: true })); consent page (consent13); chart
+  completeness bar; home-medicine orders, ICU sheet, FHIR Bundle and CSV export.
+- src/v13ux.js            v13: command palette (Ctrl+K), shortcuts, dark/compact/rail preferences (localStorage anesemr.v13ux),
+  Thai/English keyboard-layout search (kedSwap), focus keeping on re-render, row undo, slim patient bar, URL hash routes, local draft
+  backup (anesemr.v13.draft) with a leave-page warning, midnight date refresh (v13DayTick), form helpers (ROS all normal, copy last
+  vitals, emergency/ASA E prompt, cervical levels). Also in v13: substitute holidays (thSubYear in v91.js), lab validity by surgical
+  risk (INV_VALID tiers in kb-inv.js), tadalafil 48 h. Code.gs is the same as v12.1.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
