@@ -6,7 +6,7 @@
 <title>Anesthesia EMR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F6F6; --surface:#FFFFFF; --ink:#17262B; --ink2:#4E6066; --ink3:#5B6D73;
@@ -15,6 +15,7 @@
   --ok:#21734A; --ok-w:#E3F2E9; --warn:#9A5A00; --warn-w:#FBF0DB; --bad:#B42318; --bad-w:#FCE9E7; --info:#2D5C99; --info-w:#E8EEF8;
   --hr:#B23A48; --bp:#0B4F57;
   --r:8px; --r2:12px;
+  --muted:var(--ink2);
   --f:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
@@ -1366,7 +1367,7 @@ summary.fg-cap{cursor:pointer;list-style:none} summary.fg-cap::-webkit-details-m
 /* ===================== v8: preparation advice sheet (large print, black and white) ===================== */
 .a8-ws{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:1000px){.a8-ws{grid-template-columns:minmax(0,1fr)}}
-.a8-ctl{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;position:sticky;top:12px}
+.a8-ctl{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;position:sticky;top:70px}
 .a8-ctl h2{font-size:16.5px;display:flex;gap:8px;align-items:center;margin:0 0 10px}
 .a8-ctl fieldset{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0 0 12px} .a8-ctl legend{font-weight:600;padding:0 4px}
 .a8-pi{padding:8px 0;border-top:1px solid var(--line2)} .a8-pi:first-of-type{border-top:0} .a8-pi p{margin:4px 0 0 28px} .a8-pi details{margin:2px 0 0 28px}
@@ -1431,7 +1432,6 @@ summary.fg-cap{cursor:pointer;list-style:none} summary.fg-cap::-webkit-details-m
 .sec[data-sec="mon"],.sec[data-sec="vs"]{--sec-c:#047857;--sec-bg:#d1fae5}
 .sec[data-sec="comp"]{--sec-c:#c2410c;--sec-bg:#ffedd5}
 .sec[data-sec="score"],.sec[data-sec="dc"],.sec[data-sec="f"]{--sec-c:#15803d;--sec-bg:#dcfce7}
-.ix-ph .ic{color:#fff}
 .chip.locked{opacity:.55;cursor:not-allowed;border-style:dashed}
 .chip-tag{font-size:11px;margin-left:4px;padding:0 5px;border-radius:6px;border:1px solid currentColor;color:inherit;background:transparent}
 .v9-who{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0 8px}
@@ -1671,8 +1671,8 @@ tr.sel td{background:#eef4ff}
 .c12-chain>div span{font-size:12px;color:var(--ink2)} .c12-chain>div b{font-size:22px;font-variant-numeric:tabular-nums} .c12-chain>div small{font-size:11.5px;color:var(--ink2)} .c12-chain .hl{background:var(--bg);border-color:var(--c)} .c12-chain .hl b{color:var(--c)} .c12-chain>.ic{width:18px;height:18px;color:var(--ink2);flex:none}
 .c12-warn{list-style:none} ul.c12-warn{margin:0;padding:0;display:grid;gap:6px;background:none} ul.c12-warn li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;font-size:13.5px} ul.c12-warn .ic{width:16px;height:16px;color:#b45309;flex:none;margin-top:2px}
 .c12-pump{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:12px;background:#0f172a}
-.c12-syr{position:relative;flex:1;height:26px;border:2px solid #94a3b8;border-radius:5px;overflow:hidden;background:#1e293b} .c12-syr i{position:absolute;left:0;top:0;bottom:0;width:var(--f);background:linear-gradient(90deg,#22d3ee,#0891b2);animation:c12push 6s linear infinite alternate}
-@keyframes c12push{from{width:var(--f)}to{width:calc(var(--f) - 6%)}}
+.c12-syr{position:relative;flex:1;height:26px;border:2px solid #94a3b8;border-radius:5px;overflow:hidden;background:#1e293b} .c12-syr i{position:absolute;left:0;top:0;bottom:0;width:var(--fill);background:linear-gradient(90deg,#22d3ee,#0891b2);animation:c12push 6s linear infinite alternate}
+@keyframes c12push{from{width:var(--fill)}to{width:calc(var(--fill) - 6%)}}
 .c12-lcd{font:700 30px/1 ui-monospace,Menlo,Consolas,monospace;color:#4ade80;text-shadow:0 0 8px rgba(74,222,128,.5);min-width:120px;text-align:right} .c12-lcd small{font-size:12px;margin-left:4px;color:#86efac}
 .c12-421{display:flex;height:54px;border-radius:10px;overflow:hidden;gap:2px} .c12-421 span{display:grid;place-content:center;text-align:center;color:#fff;min-width:0;padding:0 4px;animation:c12in .4s ease both}
 .c12-421 span:nth-child(1){background:#1d4ed8} .c12-421 span:nth-child(2){background:#3b82f6} .c12-421 span:nth-child(3){background:#93c5fd;color:#1e3a8a} .c12-421 b{font-size:17px} .c12-421 small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1697,7 +1697,7 @@ tr.sel td{background:#eef4ff}
 .v12-rk:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
 .v12-pkg{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;margin:0 0 .8rem;border:2px solid #7c3aed;border-radius:10px;background:#f5f3ff}
 .v12-pkg>div{display:flex;flex-direction:column;gap:.15rem}
-.v12-need li .ico,.v12-pkg .ico{flex:none}
+.v12-need li .ic,.v12-pkg .ic{flex:none}
 /* v12 item 20: hover/focus explanation of risk levels */
 .seg button[data-tip],.r12-chip[data-tip]{position:relative}
 .seg button[data-tip]:hover::after,.seg button[data-tip]:focus-visible::after,.r12-chip[data-tip]:hover::after,.r12-chip[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:max-content;max-width:360px;white-space:normal;text-align:left;font-weight:400;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:8px;background:#1f2937;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);pointer-events:none}
@@ -1714,7 +1714,7 @@ tr.sel td{background:#eef4ff}
 @page{size:A4 portrait;margin:14mm 12mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#555}@bottom-left{content:"Anesthesia EMR · mock data";font:9pt sans-serif;color:#555}}
 @media print{
   html:not(.pr-a8):not(.pr-modal) body{font-size:10.5pt;line-height:1.45;background:#fff;color:#000}
-  html:not(.pr-a8):not(.pr-modal) .v12-prhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5pt solid #000;padding-bottom:4px;margin-bottom:8px;font-size:9.5pt}
+  html:not(.pr-a8):not(.pr-modal) .v12-prhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-bottom:1.5pt solid #000;padding-bottom:4px;margin-bottom:8px;font-size:9.5pt}
   .v12-prhead b{font-size:11pt}
   .top,.mockbar,.nav,.nav-foot,.abar,.toc,.steps,.crumbs,.pbanner,#toasts,.skip,.btn,.btnrow,.pick-all,.chipfilter,.hlp,.scale-info,.r12-leg,.pt-say,.v12-prbtn,.phead-r .btn,[data-noprint]{display:none!important}
   .layout,.layout>main,main,#main{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
@@ -1756,6 +1756,11 @@ tr.sel td{background:#eef4ff}
 @media (max-width:1000px){ .v12-prbtn{display:none!important} }
 @media (max-width:1300px){ .v12-prbtn span{display:none} .v12-prbtn{padding-inline:8px} }
 .clog-more>summary{cursor:pointer;color:var(--pri-d,#08535B);font-weight:500;margin:6px 0} .clog-more[open]>summary{margin-bottom:10px}
+/* v12.2: print heading patient-safety line; vital signs outside physiological limits; (scrollbar-gutter left out: it narrowed the top-bar search) */
+.v12-prpt{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:9.5pt;border-top:.5pt solid #000;padding-top:3px}
+.v12-prpt b{font-size:9.5pt} .v12-prpt .pr-al{font-weight:700;border:1pt solid #000;padding:0 4px}
+.in.num:invalid{border-color:var(--bad);background:#fff5f5}
+
 
 </style>
 </head>
@@ -2110,7 +2115,7 @@ function tableHTML(fi, f, rows) {
     if (c.t === 'select') { const os = typeof c.o === 'function' ? c.o(r) : (c.o || []); return `<select class="in" ${a}><option value="">—</option>${os.map(opt).map(o => `<option value="${esc(o.v)}"${o.v === val ? ' selected' : ''}>${esc(o.l)}</option>`).join('')}${val && !os.map(opt).some(o => o.v === val) ? `<option selected value="${esc(val)}">${esc(val)}</option>` : ''}</select>`; }
     if (c.t === 'time') return `<input class="in" type="time" ${a} value="${esc(val)}">`;
     if (c.t === 'date') return `<input class="in" type="date" ${a} value="${esc(val)}">`;
-    if (c.t === 'num') return `<input class="in num" type="number" step="any" inputmode="decimal" ${a} value="${esc(val)}">`;
+    if (c.t === 'num') { const b = c.lim || VS_LIM[c.k]; return `<input class="in num" type="number" step="any" inputmode="decimal" ${a}${b ? ` min="${b[0]}" max="${b[1]}" title="${b[0]}–${b[1]}"` : ''} value="${esc(val)}">`; }
     const hl = c.hl && c.hl(val) ? ' hl' : '';
     return `<input class="in${hl}" ${a} value="${esc(val)}"${c.list ? ` list="dl-${c.list}"` : ''}${c.hl ? ' data-hlcheck' : ''} autocomplete="off">`;
   };
@@ -2120,11 +2125,15 @@ function tableHTML(fi, f, rows) {
     <button type="button" class="btn sm ghost" data-tadd="${f.k}">+ ${tx(f.addL) || T('เพิ่มแถว', 'Add row')}</button>`;
 }
 
+ 
+const VS_LIM = { sbp: [30, 300], dbp: [15, 200], hr: [20, 260], spo2: [40, 100], temp: [30, 43], rr: [0, 80] };
 function scoreTotal(f, v) { return f.items.reduce((s, it) => s + (v && v[it.k] != null ? +v[it.k] : 0), 0); }
 function scoreDone(f, v) { return !!v && f.items.every(it => v[it.k] != null); }
 function scoreHTML(fi, f, v) {
   const tot = scoreTotal(f, v), done = scoreDone(f, v);
-  const ip = f.interp ? f.interp(tot, done, v) : null;
+   
+  const any = f.items.some(it => v[it.k] != null), raw = f.interp ? f.interp(tot, done, v) : null;
+  const ip = !any ? { tone: 'muted', txt: T('ยังไม่ประเมิน', 'Not assessed') } : raw && !done && raw.tone === 'ok' ? { tone: 'muted', txt: `${raw.txt} · ${T('ยังตอบไม่ครบ', 'incomplete')}` } : raw;
   return `<div class="score">${f.items.map(it => `<div class="sc-row"><span class="sc-l">${tx(it.l)}</span><div class="seg sc">${it.o.map(o => `<button type="button" class="${v[it.k] != null && +v[it.k] === o.p ? 'on' : ''}" aria-pressed="${v[it.k] != null && +v[it.k] === o.p}" data-score="${f.k}" data-item="${it.k}" data-p="${o.p}">${esc(tx(o.l))}${f.hidePts ? '' : ` <b>${o.p}</b>`}</button>`).join('')}</div></div>`).join('')}
     <div class="sc-tot"><span>${T('รวม', 'Total')} <b>${tot}</b>${f.max ? ` / ${f.max}` : ''}</span>${ip ? `<span class="pill ${ip.tone || ''}">${ip.txt}</span>` : ''}</div>${typeof sc7FigHTML === 'function' ? sc7FigHTML(f, v, tot, done, ip) : ''}</div>`;
 }
@@ -2295,8 +2304,9 @@ document.addEventListener('input', e => {
   const el = e.target;
   if (el.classList.contains('chipfilter')) {
     const q = el.value.trim().toLowerCase();
-    const box = el.nextElementSibling; box.classList.toggle('flt', !!q);
+    const box = el.parentElement.querySelector('.cgroups, .chips'); if (!box) return; box.classList.toggle('flt', !!q);    
     $$('.chip', box).forEach(c => { const hit = !!q && c.textContent.toLowerCase().includes(q); c.classList.toggle('m', hit); c.hidden = !!q && !c.classList.contains('on') && !hit; });
+    $$('.cgrp', box).forEach(g => { g.hidden = !!q && !$$('.chip', g).some(c => !c.hidden); });
     return;
   }
   const fi = fiOf(el); if (!fi || fi.ro) return;
@@ -2683,7 +2693,8 @@ const R = {
   spaqi: 'SPAQI consensus statements 2021–2022', ukcpa: 'UKCPA Handbook of Perioperative Medicines', nice: 'NICE NG89 (2018, amended 2021)', herb: 'SPAQI 2021 (supplements); Siriraj Pharmacy herb list',
   chest: 'CHEST 2022', asra4: 'ASRA antithrombotic guideline, 4th ed. (2018, PMID 29561531; 5th-ed. value not verified)', canna: 'ASRA Pain Medicine cannabis guideline 2023',
   sisg: 'Siriraj SGLT2 inhibitor guideline (27 Dec 2022)', sirx: 'Siriraj Pharmacy list of drugs to stop before surgery (ed. 19 Oct 2026)', sih: 'Siriraj Pharmacy herb list',
-  local: 'Local practice — no guideline opened'
+  local: 'Local practice — no guideline opened',
+  esaic: 'ESAIC/ESRA joint guideline 2022 (Kietaibl S, et al. Eur J Anaesthesiol 2022;39:100–132), Recommendation 13'
 };
 const MED_SP = part => `${R.spaqi} (${part})`;
 Object.assign(R, {
@@ -2771,7 +2782,7 @@ const MED_N = {
   da: ['ให้ยาได้จนถึงก่อน induction โดยจิบน้ำเล็กน้อย; หลีกเลี่ยง prochlorperazine และ droperidol; หากต้อง NPO นานให้วางแผนให้ยาทางอื่น', 'Give up to induction with a sip of water; avoid prochlorperazine and droperidol; plan another route if NPO is prolonged'],
   mtor: ['ยารบกวนการหายของแผล — วางแผนร่วมกับทีมปลูกถ่ายอวัยวะหรือทีมมะเร็งตั้งแต่เนิ่น ๆ', 'Impairs wound healing — agree a plan with the transplant or oncology team early'],
   jak: ['หยุด 3 วันก่อนผ่าตัด (ผ่าตัดในวันที่ 4)', 'Stop 3 days before surgery (operate on day 4)'],
-  pcsk9: ['ไม่พบแนวทางช่วงผ่าตัดสำหรับยานี้; ฉีดตามกำหนดเดิมทุก 2–4 สัปดาห์', 'No peri-operative guidance found; keep the usual 2–4-weekly schedule'],
+  pcsk9: ['ฉีดต่อตามกำหนดเดิมทุก 2–4 สัปดาห์ ไม่ทราบปฏิกิริยากับยาระงับความรู้สึก (ไม่พบแนวทางช่วงผ่าตัดเฉพาะยานี้)', 'Continue on the usual 2–4-weekly schedule; no known anesthetic interaction (no drug-specific peri-operative guideline found)'],
   tb: ['ทานต่ออย่าให้ขาดยา', 'Continue without gaps'],
   supp14: ['หยุดก่อนผ่าตัด; รายการของศิริราชระบุไม่ตรงกัน (48 ชม. กับ 14 วัน) — ใช้ 14 วันเป็นค่าที่ปลอดภัย', 'Stop before surgery; the Siriraj list is internally inconsistent (48 h vs 14 days) — 14 days is the safe default'],
   suppOk: ['ทานได้จนถึงวันผ่าตัด', 'May be taken up to surgery']
@@ -2827,8 +2838,8 @@ const DRUGS = [
   D('Ezetimibe', 'Lipid-lowering', ['10 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.ukcpa),
   D('Fenofibrate', 'Lipid-lowering', ['145 mg', '160 mg', '200 mg'], 'PO', 'cont', 0, 'ทานต่อ; ตรวจการทำงานของไตและตับหลังผ่าตัด', 'Continue; check renal and liver function after surgery', R.ukcpa),
   D('Gemfibrozil', 'Lipid-lowering', ['300 mg', '600 mg'], 'PO', 'cont', 0, 'ทานต่อ (ใช้หลักเดียวกับยากลุ่ม fibrate)', 'Continue (fibrate class rule)', `${R.ukcpa} (fibrate class rule)`),
-  D('Evolocumab', 'Lipid-lowering', ['140 mg'], 'SC', 'cont', 0, ...MED_N.pcsk9, R.local),
-  D('Alirocumab', 'Lipid-lowering', ['75 mg', '150 mg'], 'SC', 'cont', 0, ...MED_N.pcsk9, R.local),
+  D('Evolocumab', 'Lipid-lowering', ['140 mg'], 'SC', 'cont', 0, ...MED_N.pcsk9, R.local, { per: 'q2w' }),
+  D('Alirocumab', 'Lipid-lowering', ['75 mg', '150 mg'], 'SC', 'cont', 0, ...MED_N.pcsk9, R.local, { per: 'q2w' }),
    
   D('Aspirin', 'Antiplatelet', ['81 mg', '100 mg', '300 mg'], 'PO', 'discuss', 7, 'มี stent: ทานต่อ (COR 1); secondary prevention: ทานต่อหากความเสี่ยงหัวใจ > เลือดออก (2b); primary prevention: หยุด 4–5 วัน (ยกเว้น carotid surgery); closed-space (สมอง ไขสันหลัง ตาส่วนหลัง): หยุด 7 วัน', 'Stent: continue (COR 1); secondary prevention: continue if cardiac > bleeding risk (2b); primary prevention: stop 4–5 days (except carotid surgery); closed-space surgery: stop 7 days', R.aha),
   D('Clopidogrel', 'P2Y12 inhibitor', ['75 mg'], 'PO', 'stop', 5, 'หยุด 5 วันก่อนผ่าตัด (5–7 วันก่อน neuraxial หรือ deep block); ถ้า BMS < 30 วัน หรือ DES < 3 เดือน และเลื่อนผ่าตัดไม่ได้ ให้คง DAPT (COR 1)', 'Stop 5 days before surgery (5–7 days before neuraxial or deep block); keep DAPT if BMS < 30 days or DES < 3 months and surgery cannot wait (COR 1)', `${R.aha}; ${R.chest}; ${R.asra2}`, { re: MED_RE.p2y, alt: MED_ALT.clopi }),
@@ -2846,7 +2857,7 @@ const DRUGS = [
   D('Tinzaparin', 'LMWH', ['10,000 IU/mL'], 'SC', 'stop', 1, ...MED_N.lmwh, R.asra, { sec: true, re: MED_RE.lmwh }),
   D('Bemiparin', 'LMWH', ['3,500–10,000 IU'], 'SC', 'stop', 1, ...MED_N.lmwh, R.asra, { sec: true, re: MED_RE.lmwh }),
   D('Heparin (unfractionated)', 'Heparin', ['5,000 U', 'IV infusion'], 'SC', 'discuss', 0, 'SC 5,000 U วันละ 2–3 ครั้ง: เข็มสุดท้าย 4–6 ชม. ก่อน neuraxial หรือ deep block (12–24 ชม. หากใช้ขนาด SC สูงกว่านี้); IV infusion: หยุด 4–6 ชม. ก่อนทำ และยืนยันว่า aPTT ปกติ', 'SC 5,000 U bid/tid: last dose 4–6 h before neuraxial or deep block (12–24 h after higher SC doses); IV infusion: stop 4–6 h before and confirm a normal aPTT', R.asra, { sec: true, re: MED_RE.ufh }),
-  D('Fondaparinux', 'Fondaparinux (factor Xa inhibitor)', ['2.5 mg/0.5 mL', '7.5 mg'], 'SC', 'discuss', 0, 'ยาออกฤทธิ์นาน — ระยะห่างก่อนผ่าตัดหรือ neuraxial block ยังไม่ได้ตรวจสอบกับแนวทางในการทบทวนครั้งนี้; ตัดสินใจร่วมกับอายุรแพทย์โรคเลือด', 'Long-acting — the interval before surgery or neuraxial block was not verified in this review; decide with hematology', R.asra4, { sec: true, re: MED_RE.fonda }),
+  D('Fondaparinux', 'Fondaparinux (factor Xa inhibitor)', ['2.5 mg/0.5 mL', '7.5 mg'], 'SC', 'discuss', 0, 'ขนาดต่ำ 2.5 mg/วัน: หยุดอย่างน้อย 36 ชม. ก่อน neuraxial block (CrCl < 50: ≥ 72 ชม. หรือลดเป็น 1.5 mg/วัน) และหลีกเลี่ยงการคาสาย; ขนาดสูง (> 2.5 mg/วัน เช่น 7.5 mg): ไม่แนะนำ neuraxial block — ถ้าจำเป็นจริงให้รอประมาณ 4 วันหรือจน anti-Xa ปกติ; ตัดสินใจร่วมกับอายุรแพทย์', 'Low dose 2.5 mg/day: last dose ≥ 36 h before a neuraxial block (CrCl < 50: ≥ 72 h, or reduce to 1.5 mg/day) and avoid indwelling catheters; high dose (> 2.5 mg/day, e.g. 7.5 mg): neuraxial block not recommended — if unavoidable wait about 4 days or until anti-Xa activity is normal; decide with the physician', R.esaic, { sec: true, re: MED_RE.fonda }),
    
   D('Metformin', 'Biguanide', ['500 mg', '850 mg', '1000 mg'], 'PO', 'holdAM', 0, 'งดยาวันผ่าตัด', 'Hold on the day of surgery', `${R.rcat}; ${R.ada}`, { re: MED_RE.metf, alt: MED_ALT.metf }),
   D('Glipizide', 'Sulfonylurea', ['5 mg', '10 mg'], 'PO', 'holdAM', 0, 'งดเช้าวันผ่าตัด (เสี่ยง hypoglycemia)', 'Hold on morning of surgery (hypoglycemia)', R.rcat, { re: MED_RE.su }),
@@ -2866,10 +2877,10 @@ const DRUGS = [
   D('Ertugliflozin', 'SGLT2 inhibitor', ['5 mg', '15 mg'], 'PO', 'stop', 4, ...MED_N.sglt(4), R.aha, MED_X.sglt),
   D('Luseogliflozin', 'SGLT2 inhibitor', ['2.5 mg', '5 mg'], 'PO', 'stop', 3, 'หยุดอย่างน้อย 3 วันก่อนผ่าตัด (ป้องกัน euglycemic ketoacidosis)', 'Stop at least 3 days before surgery (euglycemic ketoacidosis)', `${R.sisg}; ${R.sirx}`, MED_X.sglt),
   D('Liraglutide', 'GLP-1 RA (daily)', ['0.6 mg', '1.2 mg', '1.8 mg', '3 mg'], 'SC', 'cont', 0, ...MED_N.glpD, `${R.si}; ${R.glp}`, MED_X.glpD),
-  D('Semaglutide (weekly injection)', 'GLP-1 RA (weekly)', ['0.25 mg', '0.5 mg', '1 mg', '1.7 mg', '2 mg', '2.4 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, MED_X.glpW),
+  D('Semaglutide (weekly injection)', 'GLP-1 RA (weekly)', ['0.25 mg', '0.5 mg', '1 mg', '1.7 mg', '2 mg', '2.4 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, Object.assign({ per: 'weekly' }, MED_X.glpW)),
   D('Semaglutide (oral)', 'GLP-1 RA (daily)', ['3 mg', '7 mg', '14 mg'], 'PO', 'cont', 0, ...MED_N.glpD, `${R.si}; ${R.glp}`, MED_X.glpD),
-  D('Dulaglutide', 'GLP-1 RA (weekly)', ['0.75 mg', '1.5 mg', '3 mg', '4.5 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, MED_X.glpW),
-  D('Tirzepatide', 'GIP/GLP-1 RA (weekly)', ['2.5 mg', '5 mg', '10 mg', '15 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, MED_X.glpW),
+  D('Dulaglutide', 'GLP-1 RA (weekly)', ['0.75 mg', '1.5 mg', '3 mg', '4.5 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, Object.assign({ per: 'weekly' }, MED_X.glpW)),
+  D('Tirzepatide', 'GIP/GLP-1 RA (weekly)', ['2.5 mg', '5 mg', '10 mg', '15 mg'], 'SC', 'cont', 0, ...MED_N.glpW, `${R.si}; ${R.glp}`, Object.assign({ per: 'weekly' }, MED_X.glpW)),
   D('Insulin glargine', 'Basal insulin', ['units'], 'SC', 'reduce', 0, 'ให้ 75–80% ของขนาดปกติในคืนก่อนผ่าตัด', 'Give 75–80% of usual dose the evening before', R.ada, MED_X.basal),
   D('Insulin detemir', 'Basal insulin', ['units'], 'SC', 'reduce', 0, 'ให้ 75–80% ของขนาดปกติ ในคืนก่อนผ่าตัดหรือเช้าวันผ่าตัด', 'Give 75–80% of the usual dose the evening before or the morning of surgery', `${R.ada}; ${R.spen}`, MED_X.basal),
   D('Insulin degludec', 'Basal insulin', ['units'], 'SC', 'reduce', 0, 'ให้ 75–80% ของขนาดปกติ; ยาออกฤทธิ์ยาวมาก — เฝ้าระวัง hypoglycemia ที่เกิดช้า', 'Give 75–80% of the usual dose; ultra-long action — watch for late hypoglycemia', `${R.ada}; ${R.spen}`, MED_X.basal),
@@ -2959,8 +2970,8 @@ const DRUGS = [
   D('Raloxifene', 'SERM', ['60 mg'], 'PO', 'stop', 7, 'หยุดก่อนผ่าตัดที่ทำให้เคลื่อนไหวได้น้อยลง อย่างน้อย 7 วัน (SPAQI)', 'Stop before surgery that reduces mobility — at least 7 days (SPAQI)', `${R.spen}; ${R.ukcpa}`, { sec: true, re: MED_RE.estro, alt: MED_ALT.ralox }),
   D('Letrozole', 'Aromatase inhibitor', ['2.5 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.spen, MED_SEC),
   D('Anastrozole', 'Aromatase inhibitor', ['1 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.spen, MED_SEC),
-  D('Alendronate', 'Bisphosphonate', ['70 mg'], 'PO', 'holdAM', 0, 'งดในวันผ่าตัด (ต้องดื่มน้ำ 200 mL และนั่งหรือยืนตัวตรง 30 นาทีหลังทานยา); เลื่อนไปทานวันก่อนหรือวันหลังผ่าตัด', 'Omit on the day of surgery (needs 200 mL of water and 30 min upright); take it the day before or after instead', `${R.ukcpa}; ${R.spen}`),
-  D('Denosumab', 'Antiresorptive', ['60 mg'], 'SC', 'cont', 0, 'ใช้ต่อ; ไม่ต้องเลื่อนกำหนดฉีด', 'Continue; no need to move the injection', R.spen, MED_SEC),
+  D('Alendronate', 'Bisphosphonate', ['70 mg'], 'PO', 'holdAM', 0, 'งดในวันผ่าตัด (ต้องดื่มน้ำ 200 mL และนั่งหรือยืนตัวตรง 30 นาทีหลังทานยา); เลื่อนไปทานวันก่อนหรือวันหลังผ่าตัด', 'Omit on the day of surgery (needs 200 mL of water and 30 min upright); take it the day before or after instead', `${R.ukcpa}; ${R.spen}`, { per: 'weekly' }),
+  D('Denosumab', 'Antiresorptive', ['60 mg'], 'SC', 'cont', 0, 'ใช้ต่อ; ไม่ต้องเลื่อนกำหนดฉีด', 'Continue; no need to move the injection', R.spen, Object.assign({ per: 'q6m' }, MED_SEC)),
    
   D('Omeprazole', 'PPI', ['20 mg', '40 mg'], 'PO', 'cont', 0, 'ทานต่อ ให้เช้าวันผ่าตัด', 'Continue; give morning of surgery', R.spgi, MED_SEC),
   D('Pantoprazole', 'PPI', ['40 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.spgi, MED_SEC),
@@ -2974,23 +2985,23 @@ const DRUGS = [
   D('Mirabegron', 'Beta-3 agonist', ['25 mg', '50 mg'], 'PO', 'cont', 0, 'ทานต่อ (อาจลดฤทธิ์แก้ปวดของ tramadol)', 'Continue (may reduce tramadol analgesia)', R.ukcpa),
   D('Solifenacin', 'Antimuscarinic', ['5 mg', '10 mg'], 'PO', 'holdAM', 0, 'งดเช้าวันผ่าตัด (ลด anticholinergic load)', 'Omit on the morning of surgery (anticholinergic load)', R.spen, MED_SEC),
   D('Oxybutynin', 'Antimuscarinic', ['5 mg'], 'PO', 'holdAM', 0, 'งดเช้าวันผ่าตัด (ลด anticholinergic load)', 'Omit on the morning of surgery (anticholinergic load)', R.spen, MED_SEC),
-  D('Sildenafil', 'PDE-5 inhibitor', ['20 mg', '50 mg'], 'PO', 'stop', 1, 'ใช้รักษา ED/BPH: งดวันก่อนผ่าตัดและวันผ่าตัด (≥ 24 ชม.); ใช้รักษา pulmonary hypertension: ทานต่อ (COR 1)', 'Erectile dysfunction/BPH: omit the day before and the day of surgery (≥ 24 h); pulmonary hypertension: continue (COR 1)', `${R.spcv}; ${R.ukcpa}; ${R.aha} (pulmonary hypertension only)`),
-  D('Tadalafil', 'PDE-5 inhibitor', ['5 mg', '20 mg'], 'PO', 'stop', 1, 'ใช้รักษา ED/BPH: หยุดอย่างน้อย 24 ชม. ก่อนผ่าตัด (half-life ยาว — วันก่อนผ่าตัดก็ไม่ควรทาน); ใช้รักษา pulmonary hypertension: ทานต่อ', 'Erectile dysfunction/BPH: stop at least 24 h before (long half-life — not on the day before either); pulmonary hypertension: continue', R.spcv),
+  D('Sildenafil', 'PDE-5 inhibitor', ['20 mg', '50 mg'], 'PO', 'discuss', 1, 'ใช้รักษา ED/BPH: งดวันก่อนผ่าตัดและวันผ่าตัด (≥ 24 ชม.); ใช้รักษา pulmonary hypertension: ทานต่อ (COR 1)', 'Erectile dysfunction/BPH: omit the day before and the day of surgery (≥ 24 h); pulmonary hypertension: continue (COR 1)', `${R.spcv}; ${R.ukcpa}; ${R.aha} (pulmonary hypertension only)`),
+  D('Tadalafil', 'PDE-5 inhibitor', ['5 mg', '20 mg'], 'PO', 'discuss', 1, 'ใช้รักษา ED/BPH: หยุดอย่างน้อย 24 ชม. ก่อนผ่าตัด (half-life ยาว — วันก่อนผ่าตัดก็ไม่ควรทาน); ใช้รักษา pulmonary hypertension: ทานต่อ ห้ามหยุดเอง', 'Erectile dysfunction/BPH: stop at least 24 h before (long half-life — not on the day before either); pulmonary hypertension: continue, never stop on its own', R.spcv),
   D('Phentermine', 'Anti-obesity', ['15 mg', '30 mg'], 'PO', 'stop', 4, 'หยุดอย่างน้อย 4 วันก่อนผ่าตัด (ยากลุ่ม sympathomimetic: ความดันสูง หัวใจเต้นผิดจังหวะ ความดันต่ำที่ไม่ตอบสนองต่อการรักษา)', 'Stop at least 4 days before surgery (sympathomimetic: hypertension, arrhythmia, refractory hypotension)', R.spgi, MED_SEC),
    
-  D('Methotrexate', 'csDMARD', ['2.5 mg'], 'PO', 'cont', 0, 'ทานต่อ (ACR 2022)', 'Continue (ACR 2022)', `${R.acr}; ${R.ukcpa}`),
+  D('Methotrexate', 'csDMARD', ['2.5 mg'], 'PO', 'cont', 0, 'ทานต่อ (ACR 2022)', 'Continue (ACR 2022)', `${R.acr}; ${R.ukcpa}`, { per: 'weekly' }),
   D('Hydroxychloroquine', 'csDMARD', ['200 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.acr, MED_SEC),
   D('Leflunomide', 'csDMARD', ['20 mg'], 'PO', 'cont', 0, 'ทานต่อ; พิจารณาเป็นรายบุคคลหากผ่าตัดเสี่ยงติดเชื้อสูง', 'Continue; individualize for high-infection-risk surgery', `${R.ukcpa}; ${R.acr}`),
   D('Sulfasalazine', 'csDMARD', ['500 mg'], 'PO', 'cont', 0, 'ทานต่อ', 'Continue', R.acr, MED_SEC),
   D('Tofacitinib', 'JAK inhibitor', ['5 mg'], 'PO', 'stop', 3, 'หยุด 3 วันก่อนผ่าตัด (ACR 2022)', 'Stop 3 days before surgery (ACR 2022)', R.acr, MED_X.bio),
   D('Baricitinib', 'JAK inhibitor', ['2 mg', '4 mg'], 'PO', 'stop', 3, ...MED_N.jak, R.acr, MED_X.bio),
   D('Upadacitinib', 'JAK inhibitor', ['15 mg'], 'PO', 'stop', 3, ...MED_N.jak, R.acr, MED_X.bio),
-  D('Adalimumab', 'Biologic', ['40 mg'], 'SC', 'discuss', 0, 'นัดผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดยาเข็มถัดไป (เว้นยา 1 เข็ม)', 'Plan surgery in the week after the next dose would be due (skip one dose)', R.acr, MED_X.bio),
-  D('Etanercept', 'Biologic', ['25 mg', '50 mg'], 'SC', 'discuss', 0, 'เว้นยา 1 เข็ม แล้วผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดเข็มนั้น (สัปดาห์ที่ 2)', 'Skip one dose and operate in the week after it was due (week 2)', R.acr, MED_X.bio),
-  D('Infliximab', 'Biologic', ['IV infusion'], 'IV', 'discuss', 0, 'ผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดให้ยาครั้งถัดไป', 'Operate in the week after the next infusion would be due', R.acr, MED_X.bio),
-  D('Rituximab', 'Biologic', ['IV infusion'], 'IV', 'discuss', 0, 'วางแผนผ่าตัดช่วงท้ายรอบยาร่วมกับอายุรแพทย์โรคข้อ; severe SLE: ให้ยาต่อ', 'Plan surgery at the end of the dosing cycle with rheumatology; severe SLE: continue', R.acr, MED_X.bio),
-  D('Tocilizumab', 'Biologic', ['SC injection', 'IV infusion'], 'SC', 'discuss', 0, 'เว้นยา 1 ครั้ง แล้วผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดยาครั้งนั้น', 'Skip one dose and operate in the week after it was due', R.acr, MED_X.bio),
-  D('Secukinumab', 'Biologic', ['150 mg'], 'SC', 'discuss', 0, 'นัดผ่าตัดให้เว้นยา 1 เข็ม (≥ 29 วันหลังเข็มรายเดือน); หัตถการเล็กความเสี่ยงต่ำใช้ยาต่อได้', 'Schedule surgery so one dose is missed (≥ 29 days after a monthly dose); minor low-risk procedures may continue', `${R.ukcpa}; ${R.acr}`, { re: MED_RE.bio }),
+  D('Adalimumab', 'Biologic', ['40 mg'], 'SC', 'discuss', 0, 'นัดผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดยาเข็มถัดไป (เว้นยา 1 เข็ม)', 'Plan surgery in the week after the next dose would be due (skip one dose)', R.acr, Object.assign({ per: 'q2w' }, MED_X.bio)),
+  D('Etanercept', 'Biologic', ['25 mg', '50 mg'], 'SC', 'discuss', 0, 'เว้นยา 1 เข็ม แล้วผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดเข็มนั้น (สัปดาห์ที่ 2)', 'Skip one dose and operate in the week after it was due (week 2)', R.acr, Object.assign({ per: 'weekly' }, MED_X.bio)),
+  D('Infliximab', 'Biologic', ['IV infusion'], 'IV', 'discuss', 0, 'ผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดให้ยาครั้งถัดไป', 'Operate in the week after the next infusion would be due', R.acr, Object.assign({ per: 'cycle' }, MED_X.bio)),
+  D('Rituximab', 'Biologic', ['IV infusion'], 'IV', 'discuss', 0, 'วางแผนผ่าตัดช่วงท้ายรอบยาร่วมกับอายุรแพทย์โรคข้อ; severe SLE: ให้ยาต่อ', 'Plan surgery at the end of the dosing cycle with rheumatology; severe SLE: continue', R.acr, Object.assign({ per: 'cycle' }, MED_X.bio)),
+  D('Tocilizumab', 'Biologic', ['SC injection', 'IV infusion'], 'SC', 'discuss', 0, 'เว้นยา 1 ครั้ง แล้วผ่าตัดในสัปดาห์ถัดจากวันครบกำหนดยาครั้งนั้น', 'Skip one dose and operate in the week after it was due', R.acr, Object.assign({ per: 'cycle' }, MED_X.bio)),
+  D('Secukinumab', 'Biologic', ['150 mg'], 'SC', 'discuss', 0, 'นัดผ่าตัดให้เว้นยา 1 เข็ม (≥ 29 วันหลังเข็มรายเดือน); หัตถการเล็กความเสี่ยงต่ำใช้ยาต่อได้', 'Schedule surgery so one dose is missed (≥ 29 days after a monthly dose); minor low-risk procedures may continue', `${R.ukcpa}; ${R.acr}`, Object.assign({ per: 'monthly' }, { re: MED_RE.bio })),
   D('Tacrolimus', 'Calcineurin inhibitor', ['0.5 mg', '1 mg'], 'PO', 'cont', 0, 'Transplant หรือ severe SLE: ทานต่อ (ตรวจระดับยา tacrolimus); SLE ที่ไม่มีอวัยวะสำคัญผิดปกติรุนแรง ก่อนผ่าตัดเปลี่ยนข้อ: งด 1 สัปดาห์', 'Transplant or severe SLE: continue (check tacrolimus level); SLE without severe organ disease before arthroplasty: withhold 1 week', R.tx, MED_SEC),
   D('Cyclosporine', 'Calcineurin inhibitor', ['25 mg', '100 mg'], 'PO', 'cont', 0, 'Transplant หรือ severe SLE: ทานต่อและตรวจระดับยา; SLE ที่ไม่รุนแรง ก่อนผ่าตัดเปลี่ยนข้อ: งด 1 สัปดาห์', 'Transplant or severe SLE: continue and check the level; non-severe SLE before arthroplasty: withhold 1 week', R.tx, MED_SEC),
   D('Mycophenolate mofetil', 'Antimetabolite', ['250 mg', '500 mg'], 'PO', 'cont', 0, 'Transplant หรือ severe SLE: ทานต่อ; SLE ที่ไม่มีอวัยวะสำคัญผิดปกติรุนแรง ก่อนผ่าตัดเปลี่ยนข้อ: งด 1 สัปดาห์', 'Transplant or severe SLE: continue; SLE without severe organ disease before arthroplasty: withhold 1 week', R.tx, MED_SEC),
@@ -3035,7 +3046,27 @@ const DRUGS = [
   D('Dong quai (ตังกุย)', 'Herbal', ['capsule'], 'PO', 'stop', 14, 'หยุด 2 สัปดาห์ (เลือดออก)', 'Stop 2 weeks (bleeding)', R.sih),
   D("St John's wort", 'Herbal', ['capsule'], 'PO', 'stop', 14, 'หยุด 2 สัปดาห์ (enzyme induction; serotonin syndrome)', 'Stop 2 weeks (enzyme induction; serotonin syndrome)', `${R.spsup}; ${R.sppain}`, MED_SEC),
   D('Kratom', 'Herbal', [], 'PO', 'stop', 14, 'หยุดก่อนผ่าตัด (รายการของฝ่ายเภสัชกรรมศิริราช อ้างอิง SPAQI); ออกฤทธิ์คล้าย opioid — ซักประวัติการใช้เป็นประจำทุกวัน', 'Stop before surgery (Siriraj Pharmacy list, citing SPAQI); opioid-like — ask about daily use', R.herb),
-  D('Cannabis / CBD', 'Cannabinoid', [], '', 'discuss', 0, 'ซักประวัติการใช้ทุกราย; ห้ามสูบกัญชาในวันผ่าตัด — หากสูบภายใน 2 ชม. ให้เลื่อนผ่าตัด elective; ASRA ไม่มีข้อสรุปเรื่องการลดขนาดก่อนผ่าตัด และการหยุดทันทีอาจเกิด withdrawal; คาดว่าปวดหลังผ่าตัดมากขึ้น', 'Ask every patient; no smoked cannabis on the day — postpone elective surgery if within 2 h of smoking; ASRA takes no position on tapering and abrupt stopping can cause withdrawal; expect more post-operative pain', `${R.canna}; ${R.sppain}; ${R.sih}`)
+  D('Cannabis / CBD', 'Cannabinoid', [], '', 'discuss', 0, 'ซักประวัติการใช้ทุกราย; ห้ามสูบกัญชาในวันผ่าตัด — หากสูบภายใน 2 ชม. ให้เลื่อนผ่าตัด elective; ASRA ไม่มีข้อสรุปเรื่องการลดขนาดก่อนผ่าตัด และการหยุดทันทีอาจเกิด withdrawal; คาดว่าปวดหลังผ่าตัดมากขึ้น', 'Ask every patient; no smoked cannabis on the day — postpone elective surgery if within 2 h of smoking; ASRA takes no position on tapering and abrupt stopping can cause withdrawal; expect more post-operative pain', `${R.canna}; ${R.sppain}; ${R.sih}`),
+   
+  D('Manidipine', 'CCB', ['10 mg', '20 mg'], 'PO', 'cont', 0, 'CCB ทานต่อถึงเช้าวันผ่าตัด', 'Continue CCB through the morning of surgery', R.rcat),
+  D('Lercanidipine', 'CCB', ['10 mg', '20 mg'], 'PO', 'cont', 0, 'CCB ทานต่อถึงเช้าวันผ่าตัด', 'Continue CCB through the morning of surgery', R.rcat),
+  D('Felodipine', 'CCB', ['5 mg', '10 mg'], 'PO', 'cont', 0, 'CCB ทานต่อถึงเช้าวันผ่าตัด', 'Continue CCB through the morning of surgery', R.rcat),
+  D('Methyldopa', 'Alpha-2 agonist', ['250 mg'], 'PO', 'cont', 0, 'ทานต่อถึงเช้าวันผ่าตัด ห้ามหยุดกะทันหัน (rebound hypertension)', 'Continue through the morning of surgery; do not stop suddenly (rebound hypertension)', R.spcv),
+  D('Labetalol', 'Beta-blocker', ['100 mg', '200 mg'], 'PO', 'cont', 0, 'ห้ามหยุด beta-blocker (COR 1)', 'Continue beta-blocker (COR 1)', R.bb),
+  D('Indapamide', 'Diuretic', ['1.5 mg SR', '2.5 mg'], 'PO', 'holdAM', 0, 'งดเช้าวันผ่าตัด (RCAT 2021); ตรวจ Na และ K', 'Hold on the morning of surgery (RCAT 2021); check Na and K', R.rcat, { re: MED_RE.diur }),
+  D('Etoricoxib', 'COX-2 inhibitor', ['60 mg', '90 mg', '120 mg'], 'PO', 'cont', 0, 'ทานต่อ (ไม่มีผลต่อเกล็ดเลือด); ระวังใน CKD โรคหัวใจ และความดันสูงที่คุมไม่ได้', 'Continue (no platelet effect); caution in CKD, heart disease and uncontrolled hypertension', R.sppain),
+  D('Diclofenac', 'NSAID', ['25 mg', '50 mg', '75 mg SR'], 'PO', 'discuss', 1, 'ผ่าตัดเสี่ยงเลือดออกต่ำ: ทานต่อได้; เสี่ยงเลือดออกสูงหรือมี CKD: หยุด 1 วันก่อนผ่าตัด', 'Low bleeding risk: continue; high bleeding risk or CKD: stop 1 day before surgery', R.sppain),
+  D('Meloxicam', 'NSAID', ['7.5 mg', '15 mg'], 'PO', 'discuss', 4, 'ผ่าตัดเสี่ยงเลือดออกต่ำ: ทานต่อได้; เสี่ยงเลือดออกสูงหรือมี CKD: หยุด 4 วันก่อนผ่าตัด (half-life ~20 ชม.)', 'Low bleeding risk: continue; high bleeding risk or CKD: stop 4 days before surgery (half-life ~20 h)', R.sppain),
+  D('Mefenamic acid', 'NSAID', ['250 mg', '500 mg'], 'PO', 'discuss', 1, 'ผ่าตัดเสี่ยงเลือดออกต่ำ: ทานต่อได้; เสี่ยงเลือดออกสูงหรือมี CKD: หยุด 1 วันก่อนผ่าตัด', 'Low bleeding risk: continue; high bleeding risk or CKD: stop 1 day before surgery', R.sppain),
+  D('Propylthiouracil (PTU)', 'Antithyroid', ['50 mg'], 'PO', 'cont', 0, 'ห้ามหยุด ทานต่อถึงเช้าวันผ่าตัด (ป้องกัน thyroid storm)', 'Do not stop; continue through the morning of surgery (prevents thyroid storm)', R.spen),
+  D('Carbimazole', 'Antithyroid', ['5 mg'], 'PO', 'cont', 0, 'ห้ามหยุด ทานต่อถึงเช้าวันผ่าตัด (ป้องกัน thyroid storm)', 'Do not stop; continue through the morning of surgery (prevents thyroid storm)', R.spen),
+  D('Esomeprazole', 'PPI', ['20 mg', '40 mg'], 'PO', 'cont', 0, 'ทานต่อ ให้เช้าวันผ่าตัด', 'Continue; give morning of surgery', R.spgi),
+  D('Domperidone', 'Prokinetic', ['10 mg'], 'PO', 'cont', 0, 'ทานต่อได้; ระวัง QTc ยาวขึ้นเมื่อให้ร่วมกับ ondansetron หรือ droperidol', 'May continue; watch additive QTc prolongation with ondansetron or droperidol', R.spgi),
+  D('Metoclopramide', 'Prokinetic', ['10 mg'], 'PO', 'cont', 0, 'ทานต่อได้ (หลีกเลี่ยงในโรคพาร์กินสัน)', 'May continue (avoid in Parkinson disease)', R.spgi),
+  D('Febuxostat', 'Antigout', ['40 mg', '80 mg'], 'PO', 'cont', 0, 'ทานต่อ (ป้องกัน gout กำเริบหลังผ่าตัด)', 'Continue (prevents a post-operative gout flare)', R.sprh),
+  D('Tranexamic acid', 'Antifibrinolytic', ['250 mg', '500 mg'], 'PO', 'discuss', 0, 'ปรึกษาแพทย์เจ้าของไข้/ศัลยแพทย์ (ชั่งความเสี่ยงลิ่มเลือดกับเลือดออก)', 'Discuss with the surgical or medical team (balance thrombosis against bleeding)', R.local),
+  D('Silodosin', 'Alpha-1 blocker', ['4 mg', '8 mg'], 'PO', 'cont', 0, 'ทานต่อ แจ้งจักษุแพทย์ (floppy iris ในผ่าตัดต้อกระจก)', 'Continue; inform ophthalmologist (floppy iris in cataract surgery)', R.spen),
+  D('Alfuzosin', 'Alpha-1 blocker', ['10 mg'], 'PO', 'cont', 0, 'ทานต่อ แจ้งจักษุแพทย์ (floppy iris ในผ่าตัดต้อกระจก)', 'Continue; inform ophthalmologist (floppy iris in cataract surgery)', R.spen)
 ];
 const DRUG = Object.fromEntries(DRUGS.map(d => [d.g, d]));
 const DRUG_CLASSES = [...new Set(DRUGS.map(d => d.c))];
@@ -3044,7 +3075,7 @@ const DRUG_CLASSES = [...new Set(DRUGS.map(d => d.c))];
 const DRUG_AREAS = [
   { k: 'bp', l: L('หัวใจและหลอดเลือด: ความดันโลหิต / หัวใจล้มเหลว', 'Cardiovascular: blood pressure & heart failure'), c: ['CCB', 'Beta-blocker', 'ACE inhibitor', 'ARB', 'ARNI', 'Diuretic', 'MRA', 'Vasodilator', 'Alpha-blocker', 'Alpha-2 agonist'] },
   { k: 'cv', l: L('หัวใจและหลอดเลือด: เจ็บหน้าอก / จังหวะหัวใจ / ไขมัน', 'Cardiovascular: angina, rhythm & lipids'), c: ['Nitrate', 'Antianginal', 'Other CV', 'Antiarrhythmic', 'Statin', 'Lipid-lowering'] },
-  { k: 'at', l: L('ยาต้านเกล็ดเลือดและยาต้านการแข็งตัวของเลือด', 'Antiplatelets & anticoagulants'), c: ['Antiplatelet', 'P2Y12 inhibitor', 'Vitamin K antagonist', 'DOAC (Xa inhibitor)', 'DOAC (thrombin inhibitor)', 'LMWH', 'Heparin', 'Fondaparinux (factor Xa inhibitor)'] },
+  { k: 'at', l: L('ยาต้านเกล็ดเลือดและยาต้านการแข็งตัวของเลือด', 'Antiplatelets & anticoagulants'), c: ['Antiplatelet', 'Antifibrinolytic', 'P2Y12 inhibitor', 'Vitamin K antagonist', 'DOAC (Xa inhibitor)', 'DOAC (thrombin inhibitor)', 'LMWH', 'Heparin', 'Fondaparinux (factor Xa inhibitor)'] },
   { k: 'dm', l: L('เบาหวานและควบคุมน้ำหนัก (ไม่รวม insulin)', 'Diabetes & weight management (non-insulin)'), c: ['Biguanide', 'Sulfonylurea', 'Thiazolidinedione', 'DPP-4 inhibitor', 'Alpha-glucosidase inhibitor', 'Meglitinide', 'SGLT2 inhibitor', 'GLP-1 RA (daily)', 'GLP-1 RA (weekly)', 'GIP/GLP-1 RA (weekly)', 'Anti-obesity'] },
   { k: 'ins', l: L('Insulin', 'Insulin'), c: ['Basal insulin', 'Intermediate insulin', 'Premixed insulin', 'Rapid-acting insulin', 'Short-acting insulin', 'Insulin pump', 'Basal insulin + GLP-1 RA'] },
   { k: 'neuro', l: L('ระบบประสาท', 'Neurology'), c: ['Antiepileptic', 'Antiparkinson', 'Cholinesterase inhibitor', 'MAO inhibitor', 'NMDA antagonist', 'Muscle relaxant', 'Triptan'] },
@@ -3052,7 +3083,7 @@ const DRUG_AREAS = [
   { k: 'pain', l: L('ยาแก้ปวดและ opioid', 'Pain & opioids'), c: ['Analgesic', 'NSAID', 'COX-2 inhibitor', 'Gabapentinoid', 'Opioid', 'Partial opioid agonist', 'Opioid antagonist'] },
   { k: 'resp', l: L('ระบบหายใจและภูมิแพ้', 'Respiratory & allergy'), c: ['SABA', 'ICS/LABA', 'LAMA', 'Leukotriene antagonist', 'Methylxanthine', 'Antihistamine'] },
   { k: 'endo', l: L('ไทรอยด์ สเตียรอยด์ ฮอร์โมน และกระดูก', 'Thyroid, steroids, hormones & bone'), c: ['Thyroid', 'Antithyroid', 'Glucocorticoid', 'Estrogen', 'Progestogen', 'SERM', 'Aromatase inhibitor', 'Bisphosphonate', 'Antiresorptive'] },
-  { k: 'gi', l: L('ทางเดินอาหาร ไต และทางเดินปัสสาวะ', 'GI, kidney & urology'), c: ['PPI', 'H2 blocker', 'Laxative', 'Phosphate binder', 'Alpha-1 blocker', '5-alpha-reductase inhibitor', 'Beta-3 agonist', 'Antimuscarinic', 'PDE-5 inhibitor'] },
+  { k: 'gi', l: L('ทางเดินอาหาร ไต และทางเดินปัสสาวะ', 'GI, kidney & urology'), c: ['PPI', 'H2 blocker', 'Prokinetic', 'Laxative', 'Phosphate binder', 'Alpha-1 blocker', '5-alpha-reductase inhibitor', 'Beta-3 agonist', 'Antimuscarinic', 'PDE-5 inhibitor'] },
   { k: 'imm', l: L('โรคข้อ ภูมิคุ้มกัน และปลูกถ่ายอวัยวะ', 'Rheumatology, immunology & transplant'), c: ['csDMARD', 'JAK inhibitor', 'Biologic', 'Calcineurin inhibitor', 'Antimetabolite', 'mTOR inhibitor', 'Antigout'] },
   { k: 'inf', l: L('HIV และวัณโรค', 'HIV & tuberculosis'), c: ['Antiretroviral', 'Antituberculous'] },
   { k: 'sup', l: L('วิตามิน แร่ธาตุ และผลิตภัณฑ์เสริมอาหาร', 'Vitamins, minerals & supplements'), c: ['Vitamin', 'Iron', 'Electrolyte', 'Supplement'] },
@@ -3080,7 +3111,7 @@ function medAdvice(row, ctx) {
     else if (stent) note = T('มี coronary stent: ทานต่อ (COR 1)', 'Coronary stent: continue (COR 1)');
   }
   const ins = row.ins || d.ins;
-  const tone = ins === 'cont' ? 'ok' : ['stop', 'hold24'].includes(ins) ? 'bad' : 'warn';
+  const tone = ins === 'cont' ? (/GLP-1/i.test(d.c || '') ? 'warn' : 'ok') : ['stop', 'hold24'].includes(ins) ? 'bad' : 'warn';    
   const differs = row.ins && row.ins !== d.ins && !(d.g === 'Aspirin');
   const line = (cls, th, en, o) => o ? `<span class="${cls}"><b>${T(th, en)}:</b> ${esc(tx(o))}</span>` : '';
   return `<span class="advice ${tone}"><b>${tx(INS[d.ins])}:</b> ${esc(note)}${differs ? `<br><span class="bad-t">${T(`คำสั่งที่เลือก (${tx(INS[row.ins])}) ต่างจากคำแนะนำ — ระบุเหตุผลในบันทึก`, `Chosen instruction (${tx(INS[row.ins])}) differs from the recommendation — document the reason`)}</span>` : ''}</span>`
@@ -3144,8 +3175,8 @@ const P = (k, th, en, kw, o) => ({ k, l: L(th, en), kw, ...o });
 const PROCS = [
   P('openChole', 'ผ่าตัดถุงน้ำดีแบบเปิด', 'Open cholecystectomy', /^(?!.*(possibl|\bmay\b|\bif\b|\?|±|\+\x2F-|standby|whipple|pancreat(ic)?oduoden|hepatectomy|liver resection|gastrectomy|colectomy|esophagectomy)).*(\bopen\b.*cholecystectomy|cholecystectomy.*\bopen\b|laparotomy.*cholecystectomy|cholecystectomy.*laparotomy)/i, { risk: 'int', grade: 'int', site: 'upperAbd' }),
   P('lapChole', 'ผ่าตัดถุงน้ำดีผ่านกล้อง', 'Laparoscopic cholecystectomy', /^(?!.*(whipple|pancreat(ic)?oduoden|hepatectomy|liver resection|gastrectomy|colectomy|esophagectomy)).*((laparoscop|robot|\blap\b\.?).*chole(cyst|\b)|cholecystectomy)/i, { risk: 'int', grade: 'int', prospect: 'lapChole', site: 'upperAbd' }),
-  P('lapColorectal', 'ผ่าตัดลำไส้ใหญ่/ทวารหนักผ่านกล้อง', 'Laparoscopic colorectal resection', /(laparoscop|robot|\blap\b\.?).*(colect|anterior resection|abdominoperineal|sigmoid)/i, { risk: 'int', grade: 'major', eras: 'colorectal', prospect: 'lapColorectal', bleed: 1, site: 'abd' }),
-  P('openColorectal', 'ผ่าตัดลำไส้ใหญ่แบบเปิด', 'Open colorectal resection', /(colect|hemicolect|anterior resection|abdominoperineal)/i, { risk: 'int', grade: 'major', eras: 'colorectal', prospect: 'openColorectal', bleed: 1, site: 'abd' }),
+  P('lapColorectal', 'ผ่าตัดลำไส้ใหญ่/ทวารหนักผ่านกล้อง', 'Laparoscopic colorectal resection', /(laparoscop|robot|\blap\b\.?).*(colect|anterior resection|abdominoperineal|sigmoid)|(colect|anterior resection|abdominoperineal|sigmoid).*(laparoscop|robot|\blap\b)/i, { risk: 'int', grade: 'major', eras: 'colorectal', prospect: 'lapColorectal', bleed: 1, site: 'abd' }),
+  P('openColorectal', 'ผ่าตัดลำไส้ใหญ่แบบเปิด', 'Open colorectal resection', /^(?!.*(laparoscop|robot|\blap\b)).*(colect|hemicolect|anterior resection|abdominoperineal)/i, { risk: 'int', grade: 'major', eras: 'colorectal', prospect: 'openColorectal', bleed: 1, site: 'abd' }),
   P('appendicectomy', 'ผ่าตัดไส้ติ่ง', 'Appendicectomy (appendectomy)', /^(?!.*(hysterectomy|\btah|staging|debulking)).*append(ic)?ectomy/i, { risk: 'int', grade: 'int', prospect: 'appendicectomy', site: 'lowerAbd' }),
   P('emergLap', 'ผ่าตัดเปิดช่องท้องฉุกเฉิน (ไม่ใช่การบาดเจ็บ)', 'Emergency laparotomy (non-trauma)', /^(?!.*(elective|staging|debulking|hysterectomy|\btah|\btrauma|gunshot|\bstab)).*(explor|emergency).*laparotomy|perforat(ed|ion).*(ulcer|bowel|viscus|gastric|stomach|duoden|colon|divertic|intestin|sigmoid|ileum|ileal|jejun|peritonitis)|(ulcer|bowel|viscus|gastric|stomach|duoden|colon|divertic|intestin|sigmoid|ileum|ileal|jejun|peritonitis).*perforat(ed|ion)|graham|bowel obstruction/i, { risk: 'high', grade: 'major', eras: 'emergLap', bleed: 1, site: 'abd' }),
   P('traumaLap', 'ผ่าตัดเปิดช่องท้องจากการบาดเจ็บ', 'Trauma laparotomy', /(\btrauma|gunshot|\bstab(bing|bed)?\b).*laparotomy|laparotomy.*(\btrauma|gunshot|\bstab(bing|bed)?\b)|damage control/i, { pre: 1, risk: 'high', grade: 'major', eras: 'trauma', bleed: 1, site: 'abd' }),
@@ -3166,7 +3197,7 @@ const PROCS = [
   P('breast', 'ผ่าตัดมะเร็งเต้านม (mastectomy / เลาะต่อมน้ำเหลืองรักแร้)', 'Major oncological breast surgery (mastectomy / axillary dissection)', /mastectomy|axillary (lymph node )?dissection|^(?!.*(lumpectomy|wide (local )?excision|quadrantectomy|segmentectomy)).*breast cancer/i, { risk: 'low', grade: 'int', prospect: 'breast', site: 'chest' }),
   P('breastConserving', 'ผ่าตัดสงวนเต้า (lumpectomy / wide local excision)', 'Breast-conserving surgery (lumpectomy / wide local excision)', /lumpectomy|quadrantectomy|breast[- ]conserving|wide (local )?excision.*breast|breast.*(wide (local )?excision|segmentectomy)|segmentectomy.*breast/i, { risk: 'low', grade: 'int', site: 'chest' }),
   P('breastMinor', 'ผ่าตัดก้อนเต้านม (ไม่ใช่มะเร็ง)', 'Breast lump excision', /breast (mass|lump)|fibroadenoma/i, { risk: 'low', grade: 'minor', site: 'chest' }),
-  P('tka', 'ผ่าตัดเปลี่ยนข้อเข่า', 'Total knee arthroplasty', /knee arthroplasty|\btka\b|total knee/i, { risk: 'int', grade: 'major', eras: 'hipKnee', prospect: 'tka', site: 'lowerLimb' }),
+  P('tka', 'ผ่าตัดเปลี่ยนข้อเข่า', 'Total knee arthroplasty', /knee arthroplasty|\btka\b|\btkr\b|\bukr\b|unicompartmental knee|total knee/i, { risk: 'int', grade: 'major', eras: 'hipKnee', prospect: 'tka', site: 'lowerLimb' }),
   P('tha', 'ผ่าตัดเปลี่ยนข้อสะโพก', 'Total hip arthroplasty', /hip arthroplasty|\btha\b|total hip/i, { risk: 'int', grade: 'major', eras: 'hipKnee', prospect: 'tha', bleed: 1, site: 'lowerLimb' }),
   P('hipFracture', 'ผ่าตัดกระดูกสะโพกหัก', 'Hip fracture surgery', /hip fracture|intertrochanteric|femoral neck|hemiarthroplasty|\bpfn|\bdhs\b/i, { risk: 'int', grade: 'major', prospect: 'hipFracture', bleed: 1, site: 'lowerLimb' }),
   P('cervicalSpine', 'ผ่าตัดกระดูกสันหลังส่วนคอ', 'Cervical spine surgery', /\bacdf\b|cervical.*(discectomy|\bfusion|laminectomy|laminoplasty)|(discectomy|\bfusion|laminectomy|laminoplasty).*cervical/i, { risk: 'int', grade: 'major', closed: 1, site: 'neck' }),
@@ -3181,7 +3212,7 @@ const PROCS = [
   P('vulvarVaginal', 'ผ่าตัดปากช่องคลอด/ช่องคลอด', 'Vulvar / vaginal surgery', /vulvectomy|vulva|vaginal hysterectomy|colporrhaphy|colpocleisis|sacrospinous|vaginectomy/i, { risk: 'int', grade: 'int', eras: 'vulvar', site: 'perineum' }),
   P('hystOpen', 'ผ่าตัดมดลูกแบบเปิด', 'Abdominal hysterectomy / gynae-oncology', /tah|hysterectomy|^(?!.*(cranio|craniectomy|brain)).*debulking|staging.*ovar/i, { risk: 'int', grade: 'major', eras: 'gyn', bleed: 1, site: 'lowerAbd' }),
   P('prostatectomyOpen', 'ผ่าตัดต่อมลูกหมากแบบถอนราก (แบบเปิด)', 'Open radical prostatectomy', /(\bopen\b|retropubic).*radical prostatectomy|radical prostatectomy.*(\bopen\b|retropubic)|radical retropubic prostatectomy/i, { risk: 'int', grade: 'major', prospect: 'radProstateOpen', bleed: 1, site: 'lowerAbd' }),
-  P('prostatectomy', 'ผ่าตัดต่อมลูกหมากแบบถอนราก (ผ่านกล้อง/robot)', 'Radical prostatectomy (laparoscopic / robotic)', /radical prostatectomy/i, { risk: 'int', grade: 'major', prospect: 'radProstate', bleed: 1, site: 'lowerAbd' }),
+  P('prostatectomy', 'ผ่าตัดต่อมลูกหมากแบบถอนราก (ผ่านกล้อง/robot)', 'Radical prostatectomy (laparoscopic / robotic)', /radical prostatectomy|\bralp\b|\brarp\b/i, { risk: 'int', grade: 'major', prospect: 'radProstate', bleed: 1, site: 'lowerAbd' }),
   P('cystectomy', 'ผ่าตัดกระเพาะปัสสาวะออกทั้งหมด (radical cystectomy)', 'Radical cystectomy', /(radical|total)\s+cystectomy|cystoprostatectomy|cystectomy.*(conduit|neobladder|diversion)/i, { risk: 'high', grade: 'major', eras: 'cystectomy', bleed: 1, site: 'lowerAbd' }),
   P('nephrectomy', 'ผ่าตัดไต', 'Nephrectomy', /nephrectomy/i, { risk: 'int', grade: 'major', bleed: 1, site: 'abd' }),
   P('turp', 'TURP / ส่องกล้องทางเดินปัสสาวะ', 'TURP / endourology', /turp|turbt|ureteroscopy|cystoscopy|\bpcnl/i, { risk: 'low', grade: 'int', site: 'lowerAbd' }),
@@ -3194,15 +3225,15 @@ const PROCS = [
   P('headNeck', 'ผ่าตัดมะเร็งศีรษะและคอ + free flap', 'Head & neck cancer with free flap', /glossectomy|maxillectomy|mandibulectomy|laryngectomy|pharyngectomy|(\bhead\b|\bneck\b|\boral\b|tongue|mandib|maxill).*free flap|free flap.*(\bhead\b|\bneck\b|\boral\b|tongue|mandib|maxill)|neck dissection/i, { risk: 'int', grade: 'major', eras: 'headNeck', bleed: 1, site: 'head' }),
   P('cataract', 'ผ่าตัดต้อกระจก', 'Cataract surgery', /cataract|phaco/i, { risk: 'low', grade: 'minor', site: 'head' }),
   P('vitreoretinal', 'ผ่าตัดจอประสาทตา', 'Vitreoretinal surgery', /vitrectomy|retinal|scleral buckle/i, { risk: 'low', grade: 'int', closed: 1, site: 'head' }),
-  P('endoscopy', 'ส่องกล้องทางเดินอาหาร (ERCP/EUS)', 'GI endoscopy (ERCP/EUS)', /ercp|\beus\b|endoscop|colonoscop|\begd\b/i, { risk: 'low', grade: 'minor', site: 'upperAbd' }),
+  P('endoscopy', 'ส่องกล้องทางเดินอาหาร (ERCP/EUS)', 'GI endoscopy (ERCP/EUS)', /ercp|\beus\b|colonoscop|\begd\b|gastroscop|esophagogastro|sigmoidoscop|^(?!.*(ventricul|sinus|\bfess\b|nasal|crani|brain|spin|pituit|transsphen|laryn|bronch|thoracos|arthro|hystero|cysto|uret|nephro)).*endoscop/i, { risk: 'low', grade: 'minor', site: 'upperAbd' }),
   P('carotid', 'ผ่าตัดหลอดเลือดแดงคาโรติด', 'Carotid endarterectomy', /carotid/i, { risk: 'int', grade: 'major', site: 'neck' }),
   P('openAortic', 'ผ่าตัดหลอดเลือดแดงใหญ่แบบเปิด', 'Open aortic surgery', /open aortic|^(?!.*endovascular).*aaa repair|aorto-?(bi)?(femoral|iliac)/i, { risk: 'high', grade: 'major', eras: 'vascular', bleed: 1, site: 'abd' }),
   P('evar', 'EVAR / TEVAR', 'Endovascular aortic repair', /evar|tevar|endovascular (aortic|aneurysm|aaa)/i, { risk: 'int', grade: 'major', site: 'abd' }),
   P('leBypass', 'ผ่าตัด bypass หลอดเลือดขา', 'Lower-extremity (infrainguinal) bypass', /^(?!.*(coronary|\bcabg\b|cardiopulmonary)).*((\bfem|\bpop|\btib|infrainguinal).*bypass|bypass.*(\bfem|\bpop|\btib))/i, { risk: 'high', grade: 'major', eras: 'leBypass', site: 'lowerLimb' }),
   P('amputation', 'ตัดขา / ผ่าตัดเปิดหลอดเลือดขา (ไม่ใช่ bypass)', 'Lower-limb amputation / other open limb revascularization', /amputation/i, { risk: 'high', grade: 'major', site: 'lowerLimb' }),
   P('avf', 'ผ่าตัดทำเส้นฟอกเลือด', 'AV fistula / vascular access', /av fistula|arteriovenous fistula|avf|av graft/i, { risk: 'low', grade: 'minor', site: 'upperLimb' }),
-  P('cardiac', 'ผ่าตัดหัวใจผ่านกระดูกหน้าอก', 'Cardiac surgery (sternotomy)', /cabg|coronary artery bypass|valve replacement|sternotomy|mvr|avr/i, { risk: 'high', grade: 'major', eras: 'cardiac', prospect: 'sternotomy', cardiac: 1, bleed: 1, site: 'chest' }),
-  P('superficial', 'ผ่าตัดเล็ก/ผิวหนัง', 'Minor superficial surgery', /excision|biopsy|incision and drainage|debridement/i, { risk: 'low', grade: 'minor', site: 'other' }),
+  P('cardiac', 'ผ่าตัดหัวใจผ่านกระดูกหน้าอก', 'Cardiac surgery (sternotomy)', /^(?!.*(tavi|tavr|transcatheter|percutaneous)).*(cabg|coronary artery bypass|valve replacement|sternotomy|\bmvr\b|\bavr\b)/i, { risk: 'high', grade: 'major', eras: 'cardiac', prospect: 'sternotomy', cardiac: 1, bleed: 1, site: 'chest' }),
+  P('superficial', 'ผ่าตัดเล็ก/ผิวหนัง', 'Minor superficial surgery', /^(?!.*(lung|liver|hepat|kidney|renal|brain|stereotac|bone marrow|pleura|mediastin|prostat|transbronch|pancrea)).*(excision|biopsy|incision and drainage|debridement)/i, { risk: 'low', grade: 'minor', site: 'other' }),
   P('other', 'อื่น ๆ', 'Other / not listed', /$^/, { risk: 'int', grade: 'int', site: 'other' })
 ];
 const PROC = Object.fromEntries(PROCS.map(p => [p.k, p]));
@@ -3651,7 +3682,7 @@ function invRequired(r, ctx) {
   const kinds = meds.map(m => ({ m, k: INV_anticoag(m) })).filter(x => x.k), kind = k => kinds.filter(x => x.k === k).map(x => x.m.g);
   const acChip = has(/On anticoagulants|on anticoagulation/) && !kinds.some(x => x.k !== 'other');
   add('coag', 'Coagulogram (PT/INR, aPTT)', [
-    ...w((r.invBleed || []).some(x => x !== 'None') || has(INV_BLEED), 'ประวัติเลือดออกผิดปกติ หรือโรคเลือดออกง่ายที่ทราบอยู่แล้ว', 'history of abnormal bleeding or a known bleeding disorder', SR.rcat),
+    ...w((r.invBleed || []).some(x => x !== 'None') || (r.bleedHx || []).some(x => x !== 'None') || has(INV_BLEED), 'ประวัติเลือดออกผิดปกติ หรือโรคเลือดออกง่ายที่ทราบอยู่แล้ว', 'history of abnormal bleeding or a known bleeding disorder', SR.rcat),
     ...w(nice && liver && asa >= 3 && grade !== 'minor', 'โรคตับเรื้อรัง + ASA ≥ 3 + ผ่าตัดขนาดกลาง/ใหญ่', 'chronic liver disease, ASA ≥ 3, intermediate or major surgery', SR.nice, { opt: 1 }),
     ...w(has(/Sepsis|Septic/), 'Sepsis', 'sepsis', SR.local),
     ...w(acChip || kind('other').length, 'ได้รับยาต้านการแข็งตัวของเลือดที่ยังไม่ระบุชนิดในรายการยา — warfarin: INR; unfractionated heparin: aPTT; DOAC / LMWH: ไม่ต้องตรวจ PT/aPTT', 'on an anticoagulant not identified in the medication list — warfarin: INR; unfractionated heparin: aPTT; DOAC / LMWH: no PT/aPTT', SR.local, { opt: 1 })
@@ -4884,6 +4915,7 @@ const SC_nmShow = (r, c) => SC_nmGiven(r, c) || !!(r.nmMonitor || r.reversal || 
 const SC_revOf = (r, c) => { const is = d => d && drugClass(d.drug) === 'reversal', hit = [...SC_logOf(c)].reverse().find(is) || [...((r && r.agents) || [])].reverse().find(is); return hit ? { drug: /^sugam/i.test(hit.drug) ? 'Sugammadex' : /^neost/i.test(hit.drug) ? 'Neostigmine' : '', dose: hit.amt || `${hit.dose || ''} ${hit.unit || ''}`.trim() } : null; };
 function SC_nmChk(r) {
   const v = num(r.tofrExt), ratio = v == null ? null : v > 1.5 ? v / 100 : v;
+  if (ratio != null && (ratio < 0 || ratio > 1.5)) return SC_adv('warn', T(`TOF ratio ${v} อยู่นอกช่วงที่เป็นไปได้ (0–1.5 หรือ 0–150%) — ตรวจตัวเลขอีกครั้ง`, `TOF ratio ${v} is outside the possible range (0–1.5 or 0–150%) — check the number`));    
   const ref = SC_ref(T('ASA 2023 (บทคัดย่อและบทสรุปของ APSF): TOF ratio ≥ 0.9; ESAIC 2023 (บทคัดย่อ) และ Association of Anaesthetists 2021: > 0.9', 'ASA 2023 (abstract and APSF summaries): TOF ratio ≥ 0.9; ESAIC 2023 (abstract) and Association of Anaesthetists 2021: > 0.9'));
   if (ratio == null) return SC_adv('warn', T('ยังไม่ได้บันทึก TOF ratio ก่อนถอดท่อ — ยืนยัน TOF ratio ≥ 0.9 ด้วยเครื่องวัดเชิงปริมาณที่ adductor pollicis ก่อนถอดท่อ การทดสอบทางคลินิกตรวจไม่พบ residual block', 'TOF ratio before extubation not recorded — confirm a TOF ratio ≥ 0.9 with a quantitative monitor at the adductor pollicis before extubation; clinical tests miss residual block.')) + ref;
   if (ratio < 0.9) return SC_adv('bad', T(`TOF ratio ${ratio.toFixed(2)} < 0.9 — ยังมี residual neuromuscular blockade ยังไม่ถึงเกณฑ์ถอดท่อ`, `TOF ratio ${ratio.toFixed(2)} < 0.9 — residual neuromuscular blockade; the extubation threshold is not met`)) + ref;
@@ -4962,7 +4994,7 @@ function SC_crisisLAST(w) {
 }
 function SC_crisisMH(w) {
   return SC_box('bad', T('Suspected malignant hyperthermia', 'Suspected malignant hyperthermia'), SC_ul([
-    T(`Dantrolene 2–3 mg/kg${w ? ` = ${Math.round(2 * w)}–${Math.round(3 * w)} mg` : ''} แล้วให้ซ้ำ 1 mg/kg${w ? ` (${Math.round(w)} mg)` : ''} ทุก 5 นาที จน EtCO₂ < 6 kPa (45 mmHg) และอุณหภูมิ < 38.5 °C`, `Dantrolene 2–3 mg/kg${w ? ` = ${Math.round(2 * w)}–${Math.round(3 * w)} mg` : ''}, then 1 mg/kg${w ? ` (${Math.round(w)} mg)` : ''} every 5 min until EtCO₂ < 6 kPa (45 mmHg) and temperature < 38.5 °C`),
+    T(`Dantrolene 2–3 mg/kg${w ? ` = ${Math.round(2 * w)}–${Math.round(3 * w)} mg${3 * w > 300 ? ' (ไม่เกิน 300 mg ต่อครั้ง)' : ''}` : ''} แล้วให้ซ้ำ 1 mg/kg${w ? ` (${Math.round(w)} mg)` : ''} ทุก 5 นาที จน EtCO₂ < 6 kPa (45 mmHg) และอุณหภูมิ < 38.5 °C`, `Dantrolene 2–3 mg/kg${w ? ` = ${Math.round(2 * w)}–${Math.round(3 * w)} mg${3 * w > 300 ? ' (no more than 300 mg per dose)' : ''}` : ''}, then 1 mg/kg${w ? ` (${Math.round(w)} mg)` : ''} every 5 min until EtCO₂ < 6 kPa (45 mmHg) and temperature < 38.5 °C`),
     T('บันทึก EtCO₂ และอุณหภูมิสูงสุด, ABG, K⁺, CK (สูงสุดที่ 12–24 ชม.) และ myoglobinuria', 'Record peak EtCO₂ and temperature, ABG, K⁺, CK (peaks at 12–24 h) and myoglobinuria'),
     T('หลังเหตุการณ์: ให้คำปรึกษาผู้ป่วยและครอบครัว ส่งต่อเพื่อตรวจ MH และติดธงใน HIS', 'Afterwards: counsel the patient and family, refer for MH testing and flag the HIS')])
     + SC_ref(T('ประเทศไทย: แนวปฏิบัติภาควิชาวิสัญญีวิทยา ศิริราช AS-00-4-022-03 (2568) ให้ขนาด dantrolene เดียวกัน (ไม่เกิน 300 mg ต่อครั้ง); แนวทาง MH ของราชวิทยาลัยวิสัญญีแพทย์ฯ พ.ศ. 2569 ยังไม่ได้เปิดฉบับเต็ม (อ่านจากบททบทวนในวิสัญญีสาร 2569;52(5):357–363); Association of Anaesthetists QRH 3-8 v2 (2021)', 'Thailand: the Siriraj practice guideline AS-00-4-022-03 (2025) gives the same dantrolene doses (at most 300 mg per dose); the RCAT MH Guidelines 2026 were not opened in full (read through the review in Thai J Anesthesiol 2026;52(5):357–363); Association of Anaesthetists QRH 3-8 v2 (2021)')));
@@ -4992,7 +5024,9 @@ const SC_blockT = (r, c) => r.blockTime || SC_blockAuto(c);
 function SC_blockReg(r, c) {
   const t = SC_blockT(r, c), ref = SC_ref(T('Association of Anaesthetists/OAA 2020 (บทคัดย่อ); เกณฑ์ 4 ชม. จาก SALG patient safety update 2025', 'Association of Anaesthetists/OAA 2020 (abstract); the 4-hour threshold is from the SALG patient safety update 2025'));
   if (!/^\d\d:\d\d$/.test(t || '')) return SC_muted(T('ใส่เวลาให้ยาชาทาง neuraxial ครั้งสุดท้าย เพื่อคำนวณเวลาที่ควรยกขาเหยียดตรงได้', 'Enter the time of the last neuraxial dose to compute when straight-leg raise is expected')) + ref;
-  const due = SC_addHM(t, 240), late = c.c.date === TODAY && r.bromage !== '0' && !r.dcTime && toMin(nowHM()) > toMin(t) + 240;
+   
+  const days = Math.round((new Date(TODAY) - new Date(c.c.date)) / 864e5), nowM = toMin(nowHM()), el = SC_minsFrom(t, nowHM());
+  const due = SC_addHM(t, 240), late = (days === 0 ? nowM >= toMin(t) : days === 1) && el != null && el > 240 && r.bromage !== '0' && !r.dcTime;
   return `${T(`ยกขาเหยียดตรงได้ภายใน <b>${due}</b> (4 ชม. หลัง ${t}) — ถ้าไม่ได้ แจ้งวิสัญญีแพทย์`, `Straight-leg raise expected by <b>${due}</b> (4 h after ${t}) — if not, call the anesthesiologist`)} ${SC_sec()}`
     + (late ? SC_gap + SC_adv('bad', T('เลย 4 ชม. แล้ว — ตรวจกำลังขา ถ้ายังยกขาเหยียดตรงไม่ได้ให้แจ้งวิสัญญีแพทย์', 'More than 4 h have passed — test leg strength; if straight-leg raise is still not possible, call the anesthesiologist')) : '')
     + (r.bromage === '3' ? SC_gap + SC_adv('warn', T('Bromage 3: ต้องให้วิสัญญีแพทย์ประเมินก่อนจำหน่าย', 'Bromage 3: anesthesiologist review is required before discharge')) : '') + ref;
@@ -5208,7 +5242,8 @@ const SEC_CV = { id: 'cv', reactive: true, title: L(`ประเมินระ
           return t > 34 ? { txt: T(`DASI ${d} (> 34) — functional capacity เพียงพอ (${est})`, `DASI ${d} (> 34) — adequate functional capacity (${est})`), tone: 'ok' }
             : done ? { txt: T(`DASI ${d} (≤ 34) — functional capacity ต่ำ (${est})`, `DASI ${d} (≤ 34) — poor functional capacity (${est})`), tone: 'warn' }
             : { txt: T(`DASI ${d} — ยังตอบไม่ครบ`, `DASI ${d} so far — incomplete`), tone: '' }; },
-        onSet: (v, fi) => { const t = scoreTotal(SCORES_DASI, v); if (Object.keys(v || {}).length >= 6) fi.rec.mets = t > 34 ? 'ge4' : 'lt4'; } },
+         
+        onSet: (v, fi) => { const t = scoreTotal(SCORES_DASI, v), rest = DASI_ITEMS.reduce((a, [w], i) => a + ((v || {})['d' + i] == null ? w : 0), 0); if (t > 34) fi.rec.mets = 'ge4'; else if (t + rest <= 34) fi.rec.mets = 'lt4'; } },
       { t: 'sub', l: L('6. Biomarker', '6. Biomarkers'),
         h: L(`BNP/NT-proBNP ก่อน elevated-risk surgery (2a) ในผู้ที่มี CVD อยู่เดิม อายุ ≥ 65 ปี หรืออายุ ≥ 45 ปีที่มีอาการ — ค่าผิดปกติคือ BNP > 92 ng/L หรือ NT-proBNP ≥ 300 ng/L (ng/L เท่ากับ pg/mL; หมายเหตุใต้ Figure 1 ของ AHA/ACC — ค่าตัดมาจาก CCS 2017 และ guideline ระบุว่ายังไม่มีค่าที่เหมาะสมที่สุด)`,
           `BNP/NT-proBNP before elevated-risk surgery (2a) with known CVD, age ≥ 65, or age ≥ 45 with symptoms. Abnormal = BNP > 92 ng/L or NT-proBNP ≥ 300 ng/L (ng/L equals pg/mL; AHA/ACC Figure 1 footnote — the cut-offs originate from CCS 2017 and the guideline says optimal thresholds are not established).`) },
@@ -7125,6 +7160,34 @@ function resSeed(db) {
 
 
 const CHANGELOG = [
+  {
+    v: 'v12.2', date: '2026-12-20', model: 'Claude Opus', ver: '5.5', modelId: 'claude-opus-5-5', gas: 18,
+    req: L('"ฉันเอาข้อมูล web app ไปถามเพื่อน ... วิเคราะห์โดยละเอียดว่ามีส่วนใดควรปรับปรุงตามความเห็นหรือไม่ ถ้าเห็นด้วยทำได้เลย"', '"I asked a friend to review the web app ... analyze in detail what should be improved; if you agree, go ahead"'),
+    sum: L('แก้ข้อบกพร่องที่ตรวจยืนยันแล้วจากความเห็นของเพื่อน: เครื่องคำนวณ ยา ยาปฏิชีวนะ การจัดกลุ่มผ่าตัด หัวกระดาษพิมพ์ และลิงก์ QR ปวดเรื้อรัง', 'Fixes the issues from a friend\'s review that were confirmed in the code: calculators, drugs, antibiotics, procedure matching, the print heading and the chronic pain QR link'),
+    groups: [
+      { t: L('ความปลอดภัยของผู้ป่วย', 'Patient safety'), items: [
+        L('ลิงก์ QR แบบสอบถามปวดเรื้อรังบน Apps Script เปิดแบบสอบถามที่ถูกชุดแล้ว (เดิมเปิดแบบสอบถามก่อนผ่าตัดแทน)', 'The chronic pain QR link on Apps Script now opens the chronic pain questionnaire (it opened the pre-op one)'),
+        L('หัวกระดาษที่พิมพ์มีบรรทัดผู้ป่วย: เพศ/อายุ AN น้ำหนัก/BMI ASA การแพ้ยา (ตีกรอบ) และธงเตือน; หัวกระดาษไม่หายระหว่างดูตัวอย่างก่อนพิมพ์', 'The printed heading has a patient line: sex/age, AN, weight/BMI, ASA, allergies (boxed) and alert flags; it no longer disappears while the print preview is open'),
+        L('ยาที่ไม่ได้ใช้ทุกวัน 14 ตัว (methotrexate รายสัปดาห์, alendronate, denosumab, PCSK9, GLP-1 รายสัปดาห์, biologics) ไม่ขึ้นเครื่องหมายทานทุกวันในปฏิทินยา 7 วัน', '14 non-daily drugs (weekly methotrexate, alendronate, denosumab, PCSK9, weekly GLP-1, biologics) no longer show daily ticks in the 7-day medicine calendar'),
+        L('คะแนนที่ยังไม่ได้ตอบแสดง "ยังไม่ประเมิน" และคะแนนที่ตอบไม่ครบไม่แสดงสีเขียว "เสี่ยงต่ำ"; DASI ตั้ง < 4 METs เมื่อข้อที่เหลือไม่สามารถทำให้เกิน 34 ได้แล้วเท่านั้น', 'Unanswered scores show "Not assessed" and partly answered ones never show a green "low risk"; DASI sets < 4 METs only once the remaining items can no longer lift it above 34')] },
+      { t: L('เครื่องคำนวณ', 'Calculators'), items: [
+        L('ช่องว่างไม่นับเป็น 0 อีก (iron, Child-Pugh, MELD, opioid) และค่าติดลบไม่ให้อัตราติดลบ (infusion); เพิ่มหน่วย mcg/kg/h, mg/kg/min, units/min', 'A blank field no longer counts as 0 (iron, Child-Pugh, MELD, opioid) and negative numbers no longer give a negative rate (infusion); adds mcg/kg/h, mg/kg/min and units/min'),
+        L('ตับ: MELD-Na → MELD 3.0 (Kim 2021, OPTN ใช้ตั้งแต่ ก.ค. 2566) เพิ่มช่องเพศ', 'Liver: MELD-Na → MELD 3.0 (Kim 2021, used by OPTN since July 2023), with a sex field'),
+        L('ไต: อายุ 18–120 ปี CrCl ไม่ติดลบ ใช้ AdjBW ในคนอ้วนเมื่อใส่ส่วนสูง แยก G3a/G3b', 'Kidney: age 18–120, CrCl never negative, AdjBW in obesity when the height is entered, G3a and G3b shown apart'),
+        L('Steroid cover แยกตามชนิดหัตถการ (ผ่าตัดใหญ่ ผิวกาย/ขนาดกลาง เตรียมลำไส้ คลอด) ตาม Woodcock 2020', 'Steroid cover by type of procedure (major, body surface/intermediate, bowel preparation, labour) per Woodcock 2020'),
+        L('Opioid: เตือนเมื่อแผ่น fentanyl ที่คำนวณได้เกิน 100 mcg/h; Iron: บอกเมื่อ Hb ถึงเป้าหมายแล้ว; Fluids: ตรวจช่วง Hct', 'Opioid: warns when the fentanyl patch works out above 100 mcg/h; Iron: says when Hb is already at target; Fluids: checks the Hct range')] },
+      { t: L('ยาและยาปฏิชีวนะ', 'Drugs and antibiotics'), items: [
+        L('Fondaparinux ใช้ระยะหยุดยาตาม ESAIC/ESRA 2022; sildenafil/tadalafil เป็น "ปรึกษา" (ใน pulmonary hypertension ห้ามหยุด) tadalafil 48 ชม.; GLP-1 RA เป็นสีเหลือง', 'Fondaparinux intervals from ESAIC/ESRA 2022; sildenafil/tadalafil are "discuss" (never stopped in pulmonary hypertension), tadalafil 48 h; GLP-1 RA shown amber'),
+        L('เพิ่มยา 19 ตัวที่ใช้บ่อยในไทย (เช่น manidipine, methyldopa, PTU, carbimazole, etoricoxib, diclofenac, domperidone, silodosin)', 'Adds 19 drugs common in Thailand (e.g. manidipine, methyldopa, PTU, carbimazole, etoricoxib, diclofenac, domperidone, silodosin)'),
+        L('แพ้ penicillin แม้รุนแรงใช้ cefazolin ได้ (AAAAI/ACAAI 2022) ยกเว้นแพ้ cefazolin เองหรือผื่นรุนแรงชนิดล่าช้า; จับชื่อยากลุ่ม beta-lactam ได้มากขึ้น (Augmentin, cloxacillin, Tazocin, meropenem, ภาษาไทย)', 'A penicillin allergy, even severe, does not exclude cefazolin (AAAAI/ACAAI 2022) unless the reaction was to cefazolin or a severe delayed skin reaction; more beta-lactam names recognized (Augmentin, cloxacillin, Tazocin, meropenem, Thai names)'),
+        L('Gentamicin ในคนอ้วนใช้ AdjBW; vancomycin ไม่เกิน 3 g และบอกเวลาหยด', 'Gentamicin uses AdjBW in obesity; vancomycin is capped at 3 g with its infusion time')] },
+      { t: L('อื่น ๆ', 'Other'), items: [
+        L('จัดกลุ่มผ่าตัดอัตโนมัติถูกขึ้น: hemicolectomy (laparoscopic), TAVR/TAVI, endoscopic third ventriculostomy, CT-guided lung biopsy, RALP/RARP, UKR', 'Automatic procedure matching fixed for hemicolectomy (laparoscopic), TAVR/TAVI, endoscopic third ventriculostomy, CT-guided lung biopsy, RALP/RARP and UKR'),
+        L('Coagulogram ถูกแนะนำเมื่อมีประวัติเลือดออกในช่องใดช่องหนึ่ง; TOF ratio นอกช่วงเตือน; dantrolene แสดงเพดาน 300 mg; การเตือนยกขาหลัง neuraxial ทำงานข้ามเที่ยงคืน; ค่าสัญญาณชีพนอกช่วงสรีรวิทยามีกรอบแดง', 'Coagulation tests are suggested from either bleeding-history field; an impossible TOF ratio is flagged; dantrolene shows the 300 mg cap; the straight-leg-raise check works past midnight; vital signs outside physiological limits get a red box'),
+        L('ช่องค้นหาในรายการตัวเลือกทำงานหลังกด "แสดงทั้งหมด"; ไอคอนหัวหน้าไม่เป็นสีขาวบนพื้นฟ้าอ่อน; แผงควบคุมใบคำแนะนำไม่ถูกแถบบนบัง; โหลดฟอนต์ Thai Looped ของใบคำแนะนำ; ชื่อแท็บบอกหน้าที่เปิด', 'The list filter works after "Show all"; page-head icons are no longer white on light blue; the advice-sheet controls no longer slide under the top bar; the advice sheet\'s Thai Looped font is loaded; the tab title names the page')] }
+    ],
+    limits: [L('เนื้อหาทางคลินิกที่เพิ่มใหม่ (ยา 19 ตัว ยาปฏิชีวนะ steroid cover) ต้องให้วิสัญญีแพทย์ตรวจทานก่อนใช้จริง', 'The new clinical content (19 drugs, antibiotics, steroid cover) needs an anesthesiologist\'s review before real use')]
+  },
   {
     v: 'v12.1', date: '2026-12-15', model: 'Claude Opus', ver: '5.5', modelId: 'claude-opus-5-5', gas: 17,
     req: L('"ฉันเปิด url เดิมแล้วกลับเป็นหน้าว่างเปล่า จงแก้ไข"', '"I opened the same URL and the page is blank. Fix it."'),
@@ -11995,7 +12058,7 @@ function fast7StaffHTML(r, c) {
  
 
 
-const med7Per = m => { const d = m.name ? DRUG[m.name] : (m.i != null ? DRUGS[m.i] : null); return !!d && /weekly|monthly|every \d/i.test(`${d.g} ${d.c}`); };
+const med7Per = m => { const d = m.name ? DRUG[m.name] : (m.i != null ? DRUGS[m.i] : null); return !!d && (!!d.per || /weekly|monthly|every \d/i.test(`${d.g} ${d.c}`)); };    
 function med7Model(meds, date) {
   const need = m => m.a === 'stop' ? Math.max(1, m.d || 1) : m.a === 'hold24' ? 1 : 0, MAXN = 8;
   const n = Math.max(1, Math.min(MAXN, Math.max(0, ...meds.map(need)) + 1)), d0 = new Date(date + 'T12:00:00');
@@ -15941,7 +16004,7 @@ const ABX_DRUGS = {
   'Clindamycin': { adultMg: 600, adultTo: 900, ped: 10, redo: 6, win: 60 },
   'Gentamicin': { adultMgKg: 5, ped: 5, redo: null, win: 60 },
   'Metronidazole': { adultMg: 500, ped: 15, pedNote: L('ทารกแรกเกิดน้ำหนัก < 1,200 g ใช้ 7.5 mg/kg', 'neonates under 1,200 g: 7.5 mg/kg'), redo: 12, win: 60 },
-  'Vancomycin': { adultMgKg: 15, ped: 15, redo: 12, win: 120 },
+  'Vancomycin': { adultMgKg: 15, ped: 15, redo: 12, win: 120, maxMg: 3000 },
   'Ciprofloxacin': { adultMg: 400, ped: 10, redo: 12, win: 120 },
   'Levofloxacin': { adultMg: 750, ped: 10, redo: null, win: 120 },
   'Fluconazole': { adultMg: 400, ped: 6, redo: null, win: 60 }
@@ -15981,10 +16044,12 @@ const ABX_NOTES = [
   L('เวลาให้ยา: ให้ก่อนผ่าตัดภายใน 60 นาที และให้ยาหมดก่อนลงมีด; vancomycin และ fluoroquinolone เริ่มให้ก่อนผ่าตัด 1–2 ชั่วโมง (ภายใน 120 นาที)', 'Timing: within 60 minutes before incision, with the infusion finished before incision; vancomycin and fluoroquinolones start 1–2 hours before (within 120 minutes)'),
   L('ให้ยาซ้ำระหว่างผ่าตัดเมื่อผ่าตัดนานเกินช่วงเวลาให้ซ้ำของยา (นับจากเวลาเริ่มให้ยาก่อนลงมีด) หรือเสียเลือดมากกว่า 1,500 mL; ขนาดยาที่ให้ซ้ำเท่ากับที่ให้ก่อนลงมีด', 'Redose during surgery when the operation outlasts the drug\'s redosing interval (counted from the start of the pre-incision dose) or blood loss exceeds 1,500 mL; the redose equals the pre-incision dose'),
   L('หลังผ่าตัดโดยทั่วไปไม่จำเป็นต้องให้ต่อ ถ้าให้ต่อไม่ควรเกิน 24 ชั่วโมง', 'After surgery continuation is generally unnecessary; if continued, not beyond 24 hours'),
-  L('แพ้ penicillin/amoxicillin แบบไม่รุนแรงหรือไม่ใช่ anaphylaxis ใช้ cefazolin ได้', 'A non-severe, non-anaphylactic penicillin or amoxicillin allergy does not exclude cefazolin'),
+  L('แพ้ penicillin/amoxicillin ใช้ cefazolin ได้ แม้เคยเป็น anaphylaxis (ไม่มี R1 side chain ร่วม; AAAAI/ACAAI 2022) ยกเว้นแพ้ cefazolin เอง หรือเคยมีผื่นแพ้รุนแรงชนิดล่าช้า (SJS/TEN/DRESS/AGEP)', 'A penicillin or amoxicillin allergy, even anaphylaxis, does not exclude cefazolin (no shared R1 side chain; AAAAI/ACAAI 2022) — unless the patient reacted to cefazolin itself or had a severe delayed skin reaction (SJS/TEN/DRESS/AGEP)'),
   L('ผู้ป่วยที่ได้ยาปฏิชีวนะรักษาการติดเชื้ออยู่: ถ้ายาไม่ครอบคลุมเชื้อของหัตถการ ให้ยาป้องกันเพิ่ม ถ้าครอบคลุมแล้วให้ยานั้นซ้ำก่อนผ่าตัดในขนาดเต็ม', 'A patient already on treatment antibiotics: add prophylaxis if the treatment does not cover the procedure\'s organisms; if it does, redose that drug at full dose before surgery'),
   L('ข้อแตกต่างระหว่างเอกสาร: SIST 2020 ให้ clindamycin 900 mg และ amoxicillin-clavulanic acid ในเด็ก 25 mg/kg ส่วนตารางขนาดยาที่ใช้ในระบบนี้ให้ 600–900 mg และ 50 mg/kg; SIST 2020 ไม่แนะนำ ceftriaxone เพื่อการป้องกัน', 'Where the documents differ: SIST 2020 gives clindamycin 900 mg and pediatric amoxicillin-clavulanic acid 25 mg/kg, while the dose table used here gives 600–900 mg and 50 mg/kg; SIST 2020 does not recommend ceftriaxone for prophylaxis')
 ];
+ 
+const abxIbw = c => { const h = num(c && c.c && c.c.preop && c.c.preop.ht) || num(c && c.p && (c.p.vitals || {}).ht), sx = c && c.p && c.p.sex; return h > 120 && /^[MF]$/.test(sx || '') ? (sx === 'F' ? 45.5 : 50) + 0.91 * (h - 152.4) : null; };
 const abxKg = c => num(c && c.c && c.c.preop && c.c.preop.bw) || num(c && c.p && c.p.bw) || null;
 const abxG = mg => (mg >= 1000 ? `${+(mg / 1000).toFixed(2)} g` : `${Math.round(mg)} mg`);
  
@@ -15997,17 +16062,31 @@ function abxDose(name, c) {
     let mg = d.ped * kg; const cap = adultMax || (d.adultMgKg ? d.adultMgKg * kg : null); if (cap && mg > cap) mg = cap;
     return { mg, txt: `${d.ped}${d.pedTo ? '–' + d.pedTo : ''} mg/kg × ${kg} kg = ${abxG(mg)}${cap && d.ped * kg > cap ? T(' (ไม่เกินขนาดผู้ใหญ่)', ' (capped at the adult dose)') : ''}` };
   }
-  if (d.adultMgKg) return kg ? { mg: d.adultMgKg * kg, txt: `${d.adultMgKg} mg/kg × ${kg} kg = ${abxG(d.adultMgKg * kg)}` } : { txt: `${d.adultMgKg} mg/kg` };
+  if (d.adultMgKg) {
+    if (!kg) return { txt: `${d.adultMgKg} mg/kg` };
+     
+    const ibw = name === 'Gentamicin' ? abxIbw(c) : null, adj = ibw && kg > 1.2 * ibw ? Math.round(ibw + 0.4 * (kg - ibw)) : null, w = adj || kg;
+    let mg = d.adultMgKg * w; const cap = d.maxMg && mg > d.maxMg; if (cap) mg = d.maxMg;
+    return { mg, txt: `${d.adultMgKg} mg/kg × ${w} kg${adj ? ' (AdjBW)' : ''} = ${abxG(mg)}${cap ? T(` (ไม่เกิน ${abxG(d.maxMg)})`, ` (capped at ${abxG(d.maxMg)})`) : ''}${name === 'Vancomycin' && mg > 1000 ? T(` · หยดนาน ≥ ${Math.ceil(mg / 1000)} ชม.`, ` · infuse over ≥ ${Math.ceil(mg / 1000)} h`) : ''}` };
+  }
   if (d.heavy && kg && kg >= d.heavy[0]) return { mg: d.heavy[1], txt: `${abxG(d.heavy[1])} (${T('น้ำหนัก', 'weight')} ≥ ${d.heavy[0]} kg)` };
   return { mg: d.adultMg, txt: d.adultTo ? `${d.adultMg}–${d.adultTo} mg` : abxG(d.adultMg) + (d.adultNote ? ` (${d.adultNote})` : '') };
 }
 const abxRedoTxt = name => { const d = ABX_DRUGS[name]; return !d ? '' : d.redo ? T(`ให้ซ้ำทุก ${d.redo} ชม.`, `redose every ${d.redo} h`) : T('ไม่ต้องให้ซ้ำ', 'no redosing'); };
  
-const ABX_BL_RE = /penicillin|amoxi|ampicillin|cef|cephalo|beta-?lactam|เพนนิซิลลิน/i, ABX_SEVERE_RE = /anaphyl|angioedema|SJS|Stevens|TEN\b|DRESS|bronchospasm|shock|แพ้รุนแรง/i;
+const ABX_BL_RE = /penicillin|amoxi|ampicillin|augmentin|co-?amoxiclav|cloxa|piperacillin|tazocin|unasyn|sulperazon|cef|cephalo|meropenem|imipenem|ertapenem|carbapenem|beta-?lactam|เพนนิซิลลิน|อะม็อกซี|แอมพิซิลลิน|เซฟ/i,
+  ABX_SEVERE_RE = /anaphyl|angioedema|SJS|Stevens|TEN\b|DRESS|AGEP|bronchospasm|shock|แพ้รุนแรง|หอบ|หายใจไม่ออก|หน้าบวม|ปากบวม|ตาบวม|ความดันตก|ผื่นลอก/i,
+  ABX_SCAR_RE = /SJS|Stevens|TEN\b|DRESS|AGEP|ผื่นลอก/i, ABX_CEFAZ_RE = /cefazolin|เซฟาโซลิน/i;
+ 
 function abxAllergy(c) {
   const a = ((c && c.p && c.p.allergies) || []).filter(x => ABX_BL_RE.test(x.agent || ''));
-  return { any: a.length > 0, severe: a.some(x => ABX_SEVERE_RE.test(x.reaction || '')), list: a };
+  return { any: a.length > 0, severe: a.some(x => ABX_SEVERE_RE.test(x.reaction || '')), list: a,
+    cefaz: a.some(x => ABX_CEFAZ_RE.test(x.agent || '')), scar: a.some(x => ABX_SCAR_RE.test(x.reaction || '')) };
 }
+const abxAllergyAdvice = al => al.cefaz || al.scar
+  ? { tone: 'bad', th: al.cefaz ? 'แพ้ cefazolin โดยตรง: ใช้ยาในแถวแพ้ beta-lactam' : 'ผื่นแพ้รุนแรงชนิดล่าช้า (SJS/TEN/DRESS/AGEP): หลีกเลี่ยง beta-lactam ทุกตัว ใช้ยาในแถวแพ้ beta-lactam', en: al.cefaz ? 'cefazolin allergy itself: use the beta-lactam-allergy row' : 'a severe delayed skin reaction (SJS/TEN/DRESS/AGEP): avoid all beta-lactams; use the beta-lactam-allergy row' }
+  : al.severe ? { tone: 'warn', th: 'แพ้ penicillin แบบรุนแรง/anaphylaxis: ใช้ cefazolin ได้ (ไม่มี R1 side chain ร่วม) แต่หลีกเลี่ยง ampicillin, amoxicillin-clavulanic acid และ cephalosporin ที่ side chain เหมือน penicillin; ยืนยันกับผู้ป่วย', en: 'severe or anaphylactic penicillin allergy: cefazolin can be used (no shared R1 side chain), but avoid ampicillin, amoxicillin-clavulanic acid and cephalosporins with a penicillin-like side chain; confirm with the patient' }
+  : { tone: 'warn', th: 'ถ้าไม่รุนแรงและไม่ใช่ anaphylaxis ใช้ cefazolin ได้ ให้ยืนยันกับผู้ป่วยก่อน', en: 'if it was not severe and not anaphylaxis cefazolin can be used; confirm with the patient first' };
 const abxCombo = (combo, c) => combo.map(n => `<b>${esc(n)}</b> ${esc(abxDose(n, c).txt)} <span class="muted small">(${abxRedoTxt(n)})</span>`).join(' + ');
 function abxRecHTML(r, c) {
   const p = ABX_PROC.find(x => x.id === r.abxProc);
@@ -16017,10 +16096,10 @@ function abxRecHTML(r, c) {
   else {
     out.push(`<div class="abx-line"><span class="pill ok">${T('ยาที่แนะนำ', 'Recommended')}</span> ${p.r.map(x => abxCombo(x, c)).join(` <i class="abx-or">${T('หรือ', 'or')}</i> `)}</div>`);
     out.push(`<div class="abx-line"><span class="pill warn">${T('แพ้ beta-lactam อย่างรุนแรง', 'Severe beta-lactam allergy')}</span> ${p.a.map(x => abxCombo(x, c)).join(` <i class="abx-or">${T('หรือ', 'or')}</i> `)}</div>`);
-    if (al.any) out.push(SC_adv(al.severe ? 'bad' : 'warn', esc(T(`ประวัติแพ้ยาในเวชระเบียน: ${al.list.map(x => `${x.agent} (${x.reaction || 'ไม่ระบุอาการ'})`).join(', ')} — ${al.severe ? 'เป็นการแพ้รุนแรง ใช้ยาในแถวแพ้ beta-lactam' : 'ถ้าไม่รุนแรงและไม่ใช่ anaphylaxis ใช้ cefazolin ได้ ให้ยืนยันกับผู้ป่วยก่อน'}`, `Allergy on record: ${al.list.map(x => `${x.agent} (${x.reaction || 'reaction not stated'})`).join(', ')} — ${al.severe ? 'a severe reaction: use the beta-lactam-allergy row' : 'if it was not severe and not anaphylaxis cefazolin can be used; confirm with the patient first'}`))));
+    if (al.any) { const ad = abxAllergyAdvice(al); out.push(SC_adv(ad.tone, esc(T(`ประวัติแพ้ยาในเวชระเบียน: ${al.list.map(x => `${x.agent} (${x.reaction || 'ไม่ระบุอาการ'})`).join(', ')} — ${ad.th}`, `Allergy on record: ${al.list.map(x => `${x.agent} (${x.reaction || 'reaction not stated'})`).join(', ')} — ${ad.en}`)) + SC_ref('AAAAI/ACAAI drug allergy practice parameter 2022 (Khan DA, et al. J Allergy Clin Immunol 2022;150:1333–1393)'))); }
   }
   if (p.note) out.push(`<p class="small">${esc(tx(p.note))}</p>`);
-  out.push(`<p class="ref">${T('อ้างอิง', 'Ref')}: ${esc(tx(src.s))}${p.src === 'inst' ? ' · ' + esc(tx(ABX_SRC.dose.s)) : ' · ' + esc(tx(ABX_SRC.dose.s))}</p>`);
+  out.push(`<p class="ref">${T('อ้างอิง', 'Ref')}: ${esc(tx(src.s))}${' · ' + esc(tx(ABX_SRC.dose.s))}</p>`);
   return out.join('');
 }
  
@@ -17566,7 +17645,7 @@ Object.assign(ICON, {
 const C12_SRC = {
   ariscat: 'Canet J, et al. Prediction of postoperative pulmonary complications in a population-based surgical cohort (ARISCAT). Anesthesiology 2010;113:1338–50. doi:10.1097/ALN.0b013e3181fc6e0a',
   egfr: 'Inker LA, et al. New creatinine- and cystatin C-based equations to estimate GFR without race (CKD-EPI 2021). N Engl J Med 2021;385:1737–49. doi:10.1056/NEJMoa2102953 · Cockcroft DW, Gault MH. Nephron 1976;16:31–41 · KDIGO CKD stages',
-  liver: 'Pugh RNH, et al. Br J Surg 1973;60:646–9 (Child-Pugh) · MELD-Na: OPTN policy 2016 (Kim WR, et al. N Engl J Med 2008;359:1018–26)',
+  liver: 'Pugh RNH, et al. Br J Surg 1973;60:646–9 (Child-Pugh) · MELD 3.0: Kim WR, et al. Gastroenterology 2021;161:1887–95 (OPTN allocation since July 2023)',
   steroid: 'Woodcock T, et al. Guidelines for the management of glucocorticoids during the peri-operative period for patients with adrenal insufficiency (Association of Anaesthetists, RCP, Society for Endocrinology UK). Anaesthesia 2020;75:654–63',
   iron: 'Ganzoni AM. Schweiz Med Wochenschr 1970;100:301–3 · International consensus on peri-operative anaemia and iron deficiency (Muñoz M, et al. Anaesthesia 2017;72:233–47)',
   opioid: 'Dowell D, et al. CDC Clinical Practice Guideline for Prescribing Opioids for Pain — United States, 2022. MMWR Recomm Rep 2022;71(RR-3):1–95 (oral MME factors); oral:parenteral morphine 3:1',
@@ -17602,8 +17681,16 @@ const OPIOIDS12 = [
 ].map(([id, f, unit, th, en, drug]) => ({ id, f, unit, l: L(th, en), drug }));
 const OP12 = id => OPIOIDS12.find(o => o.id === id);
 const C12_BV = [['95', L('ทารกคลอดก่อนกำหนด (90–100)', 'Preterm neonate (90–100)')], ['85', L('ทารกแรกเกิดครบกำหนด (80–90)', 'Term neonate (80–90)')], ['75', L('ทารก (70–80)', 'Infant (70–80)')], ['72', L('เด็ก (70–75)', 'Child (70–75)')], ['70', L('ผู้ใหญ่ชาย (70)', 'Adult man (70)')], ['65', L('ผู้ใหญ่หญิง (65)', 'Adult woman (65)')]];
-const C12_INF_UNITS = [['mcgkgmin', 'mcg/kg/min'], ['mcgmin', 'mcg/min'], ['mgh', 'mg/h'], ['mgkgh', 'mg/kg/h'], ['ukgh', 'units/kg/h'], ['uh', 'units/h']];
+const C12_INF_UNITS = [['mcgkgmin', 'mcg/kg/min'], ['mcgkgh', 'mcg/kg/h'], ['mcgmin', 'mcg/min'], ['mgkgmin', 'mg/kg/min'], ['mgh', 'mg/h'], ['mgkgh', 'mg/kg/h'], ['ukgh', 'units/kg/h'], ['uh', 'units/h'], ['umin', 'units/min']];
 
+ 
+const C12_STEROID = k => {
+  const ind = [T('นำสลบ', 'Induction'), 'Hydrocortisone 100 mg IV'], am = [T('เช้าวันผ่าตัด', 'Morning of surgery'), T('ให้ยาเดิมตามปกติ', 'Usual dose')];
+  if (k === 'mid') return [am, ind, [T('หลังผ่าตัด', 'After surgery'), T('ยากินขนาด 2 เท่า นาน 48 ชม. แล้วกลับขนาดเดิม', 'Double the usual oral dose for 48 h, then the usual dose')]];
+  if (k === 'bowel') return [[T('ทั้งช่วงเตรียมลำไส้และวันทำ', 'Bowel preparation and procedure day'), T('ให้ยาเดิมขนาดปกติต่อ (ถ้างดน้ำงดอาหารนานให้ขนาดเทียบเท่าทาง IV)', 'Continue the usual dose (an equivalent IV dose if nil by mouth for long)')]];
+  if (k === 'labour') return [[T('เริ่มเจ็บครรภ์คลอด', 'Onset of labour'), 'Hydrocortisone 100 mg IV'], [T('ระหว่างคลอด', 'During labour'), T('Hydrocortisone 200 มก./24 ชม. (หรือ 50 มก. IM ทุก 6 ชม.)', 'Hydrocortisone 200 mg/24 h (or 50 mg IM every 6 h)')]];
+  return [am, ind, [T('ระหว่างงดอาหาร', 'While nil by mouth'), T('Hydrocortisone 200 มก./24 ชม.', 'Hydrocortisone 200 mg/24 h')], [T('เมื่อกินได้', 'When eating'), T('ฟื้นตัวดี: กลับยาเดิม · มีภาวะแทรกซ้อน: ยากินขนาด 2 เท่า นาน 48 ชม.', 'Uncomplicated recovery: usual dose · otherwise double the oral dose for 48 h')]];
+};
 const CALC12 = {
   ariscat: { ic: 'lungs', tone: 'sky', l: 'ARISCAT', s: L('ภาวะแทรกซ้อนทางปอด', 'Lung complications'),
     f: [{ id: 'age', t: 'sel', l: L('อายุ', 'Age'), o: [['0', L('≤ 50 ปี', '≤ 50 years')], ['3', L('51–80 ปี', '51–80 years')], ['16', L('> 80 ปี', '> 80 years')]] },
@@ -17622,49 +17709,55 @@ const CALC12 = {
     } },
   egfr: { ic: 'kidney', tone: 'teal', l: 'eGFR · CrCl', s: L('การทำงานของไต', 'Kidneys'),
     f: [{ id: 'scr', t: 'num', l: 'Creatinine', u: 'mg/dL', v: '1.0', step: '0.01' }, { id: 'age', t: 'num', l: L('อายุ', 'Age'), u: L('ปี', 'years'), v: '60' },
-      { id: 'sex', t: 'sel', l: L('เพศ', 'Sex'), o: [['m', L('ชาย', 'Male')], ['f', L('หญิง', 'Female')]] }, { id: 'wt', t: 'num', l: L('น้ำหนัก (สำหรับ CrCl)', 'Weight (for CrCl)'), u: L('กก.', 'kg'), v: '60' }],
+      { id: 'sex', t: 'sel', l: L('เพศ', 'Sex'), o: [['m', L('ชาย', 'Male')], ['f', L('หญิง', 'Female')]] }, { id: 'wt', t: 'num', l: L('น้ำหนัก (สำหรับ CrCl)', 'Weight (for CrCl)'), u: L('กก.', 'kg'), v: '60' },
+      { id: 'ht', t: 'num', l: L('ส่วนสูง (ถ้ามี: ใช้ IBW ในคนอ้วน)', 'Height, if known (IBW in obesity)'), u: L('ซม.', 'cm'), v: '' }],
     run: v => {
       const scr = c12n(v.scr), age = c12n(v.age), f = v.sex === 'f', wt = c12n(v.wt);
-      if (!(scr > 0) || !(age >= 18)) return { r: { big: '—', lvl: 'ok', label: T('ใส่ creatinine และอายุ 18 ปีขึ้นไป', 'Enter creatinine and an age of 18 or over') } };
+      if (!(scr > 0) || !(age >= 18 && age <= 120)) return { r: { big: '—', lvl: 'ok', label: T('ใส่ creatinine และอายุ 18–120 ปี', 'Enter creatinine and an age of 18–120') } };
+      const ht = c12n(v.ht), bmi = wt > 0 && ht > 120 ? wt / Math.pow(ht / 100, 2) : NaN, ibw = ht > 120 ? (f ? 45.5 : 50) + 0.91 * (ht - 152.4) : NaN, obese = bmi >= 30 && ibw > 0 && wt > ibw;
+      const cg = w => Math.max(0, (140 - age) * w * (f ? 0.85 : 1) / (72 * scr)), adj = obese ? ibw + 0.4 * (wt - ibw) : NaN;
       const k = f ? 0.7 : 0.9, a = f ? -0.241 : -0.302;
       const e = 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(0.9938, age) * (f ? 1.012 : 1);
       const g = e >= 90 ? 'G1' : e >= 60 ? 'G2' : e >= 45 ? 'G3a' : e >= 30 ? 'G3b' : e >= 15 ? 'G4' : 'G5';
-      const cc = wt > 0 ? (140 - age) * wt * (f ? 0.85 : 1) / (72 * scr) : NaN, lvl = e < 30 ? 'bad' : e < 60 ? 'warn' : 'ok';
-      return { r: { big: Math.round(e), unit: 'mL/min/1.73 m²', lvl, label: `KDIGO ${g}${isFinite(cc) ? ` · CrCl ${Math.round(cc)} mL/min (Cockcroft–Gault)` : ''}`,
+      const cc = wt > 0 ? cg(obese ? adj : wt) : NaN, lvl = e < 30 ? 'bad' : e < 60 ? 'warn' : 'ok';
+      return { r: { big: Math.round(e), unit: 'mL/min/1.73 m²', lvl, label: `KDIGO ${g}${isFinite(cc) ? ` · CrCl ${Math.round(cc)} mL/min (Cockcroft–Gault${obese ? ', AdjBW' : ''})` : ''}`,
           action: lvl === 'bad' ? T('ปรับหรือเลี่ยงยาที่ขับทางไต ขนาด DOAC ใช้ CrCl', 'Adjust or avoid renally cleared drugs; DOAC doses use CrCl') : lvl === 'warn' ? T('ตรวจขนาดยาที่ขับทางไต เลี่ยงยาที่เป็นพิษต่อไต', 'Check renally cleared doses; avoid nephrotoxins') : T('ไม่ต้องปรับยาตามไต', 'No renal dose change'),
-          more: T('CKD-EPI 2021 ไม่ใช้เชื้อชาติ', 'Race-free CKD-EPI 2021') },
-        g: { min: 0, max: 120, val: Math.min(e, 120), label: String(Math.round(e)), maxL: '120+', ticks: [15, 30, 60, 90], bands: [[0, 15, 'bad', 'G5'], [15, 30, 'bad', 'G4'], [30, 60, 'warn', 'G3'], [60, 90, 'ok', 'G2'], [90, 120, 'ok', 'G1']], aria: `eGFR ${Math.round(e)}` } };
+          more: T('CKD-EPI 2021 ไม่ใช้เชื้อชาติ', 'Race-free CKD-EPI 2021') + (obese ? T(` · BMI ${bmi.toFixed(1)}: CrCl ใช้ AdjBW ${Math.round(adj)} กก. (ใช้น้ำหนักจริง = ${Math.round(cg(wt))}, IBW = ${Math.round(cg(ibw))} mL/min)`, ` · BMI ${bmi.toFixed(1)}: CrCl uses AdjBW ${Math.round(adj)} kg (actual weight ${Math.round(cg(wt))}, IBW ${Math.round(cg(ibw))} mL/min)`) : wt > 0 && !(ht > 120) ? T(' · ถ้าอ้วน (BMI ≥ 30) ใส่ส่วนสูงเพื่อไม่ให้ CrCl สูงเกินจริง', ' · If obese (BMI ≥ 30) enter the height so CrCl is not overestimated') : '') },
+        g: { min: 0, max: 120, val: Math.min(e, 120), label: String(Math.round(e)), maxL: '120+', ticks: [15, 30, 45, 60, 90], bands: [[0, 15, 'bad', 'G5'], [15, 30, 'bad', 'G4'], [30, 45, 'warn', 'G3b'], [45, 60, 'warn', 'G3a'], [60, 90, 'ok', 'G2'], [90, 120, 'ok', 'G1']], aria: `eGFR ${Math.round(e)}` } };
     } },
-  liver: { ic: 'liver', tone: 'amber', l: 'Child-Pugh · MELD-Na', s: L('ตับแข็ง', 'Cirrhosis'),
+  liver: { ic: 'liver', tone: 'amber', l: 'Child-Pugh · MELD 3.0', s: L('ตับแข็ง', 'Cirrhosis'),
     f: [{ id: 'bili', t: 'num', l: 'Bilirubin', u: 'mg/dL', v: '1.0', step: '0.1' }, { id: 'alb', t: 'num', l: 'Albumin', u: 'g/dL', v: '3.5', step: '0.1' }, { id: 'inr', t: 'num', l: 'INR', v: '1.1', step: '0.1' },
       { id: 'cr', t: 'num', l: 'Creatinine', u: 'mg/dL', v: '1.0', step: '0.1' }, { id: 'na', t: 'num', l: 'Sodium', u: 'mmol/L', v: '137' },
+      { id: 'sex', t: 'sel', l: L('เพศ', 'Sex'), o: [['m', L('ชาย', 'Male')], ['f', L('หญิง', 'Female')]] },
       { id: 'asc', t: 'sel', l: L('ท้องมาน', 'Ascites'), o: [['1', L('ไม่มี', 'None')], ['2', L('เล็กน้อย', 'Mild')], ['3', L('ปานกลางถึงมาก', 'Moderate to severe')]] },
       { id: 'enc', t: 'sel', l: L('ภาวะสมองจากตับ', 'Encephalopathy'), o: [['1', L('ไม่มี', 'None')], ['2', L('ระดับ 1–2', 'Grade 1–2')], ['3', L('ระดับ 3–4', 'Grade 3–4')]] },
       { id: 'dial', t: 'ck', l: L('ฟอกไต ≥ 2 ครั้งในสัปดาห์ที่ผ่านมา', 'Dialysis twice or more in the past week') }],
     run: v => {
-      const bili = c12n(v.bili) || 0, alb = c12n(v.alb) || 0, inr = c12n(v.inr) || 0, lo = x => Math.max(x, 1);
+      const bili = c12n(v.bili), alb = c12n(v.alb), inr = c12n(v.inr), crIn = c12n(v.cr), naIn = c12n(v.na), lo = x => Math.max(x, 1), cl = (x, a, b) => Math.min(Math.max(x, a), b);
+       
+      if (!(bili > 0 && alb > 0 && inr > 0 && (crIn > 0 || v.dial) && naIn > 0)) return { r: { big: '—', lvl: 'ok', label: T('ใส่ bilirubin, albumin, INR, creatinine และ sodium ให้ครบ', 'Enter bilirubin, albumin, INR, creatinine and sodium') } };
       const cp = (bili < 2 ? 1 : bili <= 3 ? 2 : 3) + (alb > 3.5 ? 1 : alb >= 2.8 ? 2 : 3) + (inr < 1.7 ? 1 : inr <= 2.3 ? 2 : 3) + (+v.asc || 1) + (+v.enc || 1), cls = cp <= 6 ? 'A' : cp <= 9 ? 'B' : 'C';
-      const cr = v.dial ? 4 : Math.min(lo(c12n(v.cr) || 1), 4);
-      let m = Math.round(10 * (0.957 * Math.log(cr) + 0.378 * Math.log(lo(bili)) + 1.12 * Math.log(lo(inr)) + 0.643));
-      if (m > 11) { const na = Math.min(Math.max(c12n(v.na) || 137, 125), 137); m = Math.round(m + 1.32 * (137 - na) - 0.033 * m * (137 - na)); }
+      const b = lo(bili), i = lo(inr), cr = v.dial ? 3 : cl(crIn, 1, 3), na = cl(naIn, 125, 137), al = cl(alb, 1.5, 3.5);
+      let m = Math.round(1.33 * (v.sex === 'f' ? 1 : 0) + 4.56 * Math.log(b) + 0.82 * (137 - na) - 0.24 * (137 - na) * Math.log(b) + 9.09 * Math.log(i) + 11.14 * Math.log(cr) + 1.85 * (3.5 - al) - 1.83 * (3.5 - al) * Math.log(cr) + 6);
       m = Math.min(Math.max(m, 6), 40);
       const lvl = cls === 'C' || m > 20 ? 'bad' : cls === 'B' || m >= 15 ? 'warn' : 'ok';
-      return { r: { big: cls, unit: `${cp} ${T('คะแนน', 'pts')} · MELD-Na ${m}`, lvl, label: `Child-Pugh ${cls} · MELD-Na ${m}`,
+      return { r: { big: cls, unit: `${cp} ${T('คะแนน', 'pts')} · MELD 3.0 ${m}`, lvl, label: `Child-Pugh ${cls} · MELD 3.0 ${m}`,
           action: lvl === 'bad' ? T('เสี่ยงสูงมาก: พิจารณาทางเลือกอื่นแทนการผ่าตัด และปรึกษาศูนย์ปลูกถ่ายตับ', 'Very high risk: consider alternatives to surgery; involve a transplant center') : lvl === 'warn' ? T('เสี่ยงสูงขึ้น: MELD ≥ 15 ปรึกษาศูนย์ปลูกถ่ายตับก่อนผ่าตัดนัด', 'Raised risk: with MELD ≥ 15 involve a transplant center before elective surgery') : T('เสี่ยงต่ำ ผ่าตัดนัดได้ถ้าจำเป็น', 'Lower risk; elective surgery is reasonable if needed') },
         g2: [{ min: 5, max: 15, val: cp, label: cls + ' ' + cp, ticks: [7, 10], bands: [[5, 7, 'ok', 'A'], [7, 10, 'warn', 'B'], [10, 15, 'bad', 'C']], aria: `Child-Pugh ${cls}` },
-          { min: 6, max: 40, val: m, label: 'MELD ' + m, ticks: [15, 20], bands: [[6, 15, 'ok', '< 15'], [15, 20, 'warn', '15–20'], [20, 40, 'bad', '> 20']], aria: `MELD-Na ${m}` }] };
+          { min: 6, max: 40, val: m, label: 'MELD ' + m, ticks: [15, 20], bands: [[6, 15, 'ok', '< 15'], [15, 20, 'warn', '15–20'], [20, 40, 'bad', '> 20']], aria: `MELD 3.0 ${m}` }] };
     } },
   steroid: { ic: 'pill', tone: 'violet', l: 'Steroid cover', s: L('ต่อมหมวกไต', 'Adrenal'),
     f: [{ id: 'drug', t: 'sel', l: L('สเตียรอยด์ที่ใช้อยู่', 'Usual glucocorticoid'), o: [['5', 'Prednisolone'], ['4', 'Methylprednisolone'], ['20', 'Hydrocortisone'], ['0.75', 'Dexamethasone']] },
       { id: 'dose', t: 'num', l: L('ขนาดต่อวัน', 'Daily dose'), u: L('มก./วัน', 'mg/day'), v: '10', step: '0.5' },
-      { id: 'long', t: 'ck', l: L('ใช้นาน ≥ 4 สัปดาห์ (ทุกช่องทาง)', 'Taken for ≥ 4 weeks (any route)') }, { id: 'ai', t: 'ck', l: L('มีภาวะต่อมหมวกไตบกพร่องและได้ยาทดแทน', 'Adrenal insufficiency on replacement') }],
+      { id: 'long', t: 'ck', l: L('ใช้นาน ≥ 4 สัปดาห์ (ทุกช่องทาง)', 'Taken for ≥ 4 weeks (any route)') }, { id: 'ai', t: 'ck', l: L('มีภาวะต่อมหมวกไตบกพร่องและได้ยาทดแทน', 'Adrenal insufficiency on replacement') },
+      { id: 'surg', t: 'sel', l: L('ชนิดหัตถการ', 'Type of procedure'), o: [['major', L('ผ่าตัดใหญ่ (รวมผ่าคลอด)', 'Major surgery (incl. cesarean)')], ['mid', L('ผ่าตัดผิวกาย/ขนาดกลาง', 'Body surface or intermediate surgery')], ['bowel', L('ส่องกล้อง/เตรียมลำไส้ด้วยยาระบาย', 'Bowel procedure needing laxatives or enema')], ['labour', L('คลอดทางช่องคลอด', 'Labour and vaginal delivery')]] }],
     run: v => {
       const pred = (c12n(v.dose) || 0) * 5 / (+v.drug || 5), risk = !!v.ai || (pred >= 5 && !!v.long);
       return { r: { big: c12r(pred), unit: T('มก. prednisolone/วัน', 'mg prednisolone/day'), lvl: risk ? 'warn' : 'ok',
           label: risk ? T('เสี่ยงต่อมหมวกไตถูกกด: ให้ steroid cover', 'At risk of adrenal suppression: give steroid cover') : T('ต่ำกว่าเกณฑ์: ให้ยาขนาดเดิมต่อ', 'Below the threshold: continue the usual dose'),
           more: T(`เทียบเท่า hydrocortisone ${Math.round(pred * 4)} มก./วัน (prednisolone 5 ≈ hydrocortisone 20 ≈ methylprednisolone 4 ≈ dexamethasone 0.75)`, `Hydrocortisone equivalent ${Math.round(pred * 4)} mg/day (prednisolone 5 ≈ hydrocortisone 20 ≈ methylprednisolone 4 ≈ dexamethasone 0.75)`) },
         g: { min: 0, max: 40, val: Math.min(pred, 40), label: c12r(pred), maxL: '40+', ticks: [5, 20], bands: [[0, 5, 'ok', L('< 5', '< 5')], [5, 40, 'warn', L('≥ 5 มก. นาน ≥ 4 สัปดาห์: เสี่ยง', '≥ 5 mg for ≥ 4 weeks: at risk')]], aria: `prednisolone ${c12r(pred)} mg` },
-        extra: risk ? `<ol class="c12-steps">${[[T('เช้าวันผ่าตัด', 'Morning of surgery'), T('ให้ยาเดิมตามปกติ', 'Usual dose')], [T('นำสลบ', 'Induction'), 'Hydrocortisone 100 mg IV'], [T('ระหว่างงดอาหาร', 'While nil by mouth'), T('Hydrocortisone 200 มก./24 ชม.', 'Hydrocortisone 200 mg/24 h')], [T('เมื่อกินได้', 'When eating'), T('ยากินขนาด 2 เท่า นาน 48 ชม.', 'Double the oral dose for 48 h')]].map(([a, b], i) => `<li style="--i:${i}"><b>${a}</b><span>${b}</span></li>`).join('')}</ol>` : '' };
+        extra: risk ? `<ol class="c12-steps">${C12_STEROID(v.surg).map(([a, b], i) => `<li style="--i:${i}"><b>${a}</b><span>${b}</span></li>`).join('')}</ol>` : '' };
     } },
   iron: { ic: 'drop', tone: 'rose', l: L('ธาตุเหล็กที่ขาด', 'Iron deficit'), s: 'Ganzoni',
     f: [{ id: 'hb', t: 'num', l: 'Hb', u: 'g/dL', v: '10', step: '0.1' }, { id: 'wt', t: 'num', l: L('น้ำหนัก', 'Weight'), u: L('กก.', 'kg'), v: '60' },
@@ -17672,12 +17765,15 @@ const CALC12 = {
       { id: 'fer', t: 'num', l: L('Ferritin (ถ้ามี)', 'Ferritin, if known'), u: 'µg/L', v: '' }, { id: 'tsat', t: 'num', l: L('TSAT (ถ้ามี)', 'TSAT, if known'), u: '%', v: '' },
       { id: 'crp', t: 'ck', l: L('CRP > 5 mg/L (มีการอักเสบ)', 'CRP > 5 mg/L (inflammation)') }],
     run: v => {
-      const hb = c12n(v.hb) || 0, wt = c12n(v.wt) || 0, tg = +v.target || 15, fer = c12n(v.fer), ts = c12n(v.tsat);
+      const hb = c12n(v.hb), wt = c12n(v.wt), tg = +v.target || 15, fer = c12n(v.fer), ts = c12n(v.tsat);
+       
+      if (!(hb > 0 && wt > 0)) return { r: { big: '—', lvl: 'ok', label: T('ใส่ Hb และน้ำหนัก', 'Enter Hb and weight') } };
       const tid = Math.max(0, wt * (tg - hb) * 2.4) + (wt >= 35 ? 500 : 15 * wt), lvl = hb > 0 && hb < 10 ? 'bad' : hb > 0 && hb < 13 ? 'warn' : 'ok';
       const def = isFinite(fer) ? fer < 30 || (fer < 100 && ((isFinite(ts) && ts < 20) || !!v.crp)) : null;
       return { r: { big: String(Math.round(tid / 50) * 50), unit: T('มก. ธาตุเหล็ก', 'mg iron'), lvl, label: hb > 0 && hb < 13 ? T('ซีด (Hb < 13) · ธาตุเหล็กที่ขาดทั้งหมด', 'Anemia (Hb < 13) · total iron deficit') : T('ธาตุเหล็กที่ขาดทั้งหมด', 'Total iron deficit'),
           action: def == null ? T('ใส่ ferritin เพื่อดูว่าขาดธาตุเหล็กหรือไม่', 'Enter ferritin to classify iron status') : def ? T('น่าจะขาดธาตุเหล็ก: ให้ธาตุเหล็ก (ทางหลอดเลือดดำถ้าผ่าตัดภายในประมาณ 6 สัปดาห์)', 'Iron deficiency likely: give iron (IV if surgery is within about 6 weeks)') : T('ไม่เข้าเกณฑ์ขาดธาตุเหล็ก: หาสาเหตุอื่น', 'Not iron deficient by these criteria: look for other causes'),
-          more: T('น้ำหนัก × (Hb เป้าหมาย − Hb) × 2.4 + ธาตุเหล็กสะสม 500 มก. ตรวจขนาดสูงสุดต่อครั้งจากฉลากยา', 'Weight × (target − Hb) × 2.4 + 500 mg stores. Check the label for the maximum single dose') },
+          more: (hb >= tg ? T('Hb ถึงเป้าหมายแล้ว: ตัวเลขนี้คือธาตุเหล็กสะสมเท่านั้น ให้เฉพาะเมื่อ ferritin บอกว่าขาดธาตุเหล็ก · ', 'Hb is at or above the target: this figure is iron stores only; give it only if ferritin shows iron deficiency · ') : '')
+            + T('น้ำหนัก × (Hb เป้าหมาย − Hb) × 2.4 + ธาตุเหล็กสะสม 500 มก. ตรวจขนาดสูงสุดต่อครั้งจากฉลากยา', 'Weight × (target − Hb) × 2.4 + 500 mg stores. Check the label for the maximum single dose') },
         g: { min: 6, max: 16, val: Math.max(6, Math.min(hb, 16)), label: 'Hb ' + c12r(hb), ticks: [10, 13], bands: [[6, 10, 'bad', L('< 10', '< 10')], [10, 13, 'warn', L('10–13 ซีด', '10–13 anemia')], [13, 16, 'ok', L('≥ 13', '≥ 13')]], aria: `Hb ${hb}` } };
     } },
   opioid: { ic: 'syringe', tone: 'indigo', l: L('แปลงยาโอปิออยด์', 'Opioid conversion'), s: 'MME',
@@ -17688,6 +17784,7 @@ const CALC12 = {
       { id: 'renal', t: 'ck', l: 'eGFR < 30' }, { id: 'old', t: 'ck', l: L('อายุ ≥ 70 ปี หรือเปราะบาง', 'Age ≥ 70 or frail') }, { id: 'sed', t: 'ck', l: L('ใช้ benzodiazepine หรือมี OSA', 'Benzodiazepines or OSA') }],
     run: v => {
       const rows = [[v.d1, v.q1], [v.d2, v.q2]].map(([d, q]) => ({ o: OP12(d), q: c12n(q) })).filter(x => x.o && x.q > 0), warn = [];
+      if (!rows.length) return { r: { big: '—', lvl: 'ok', label: T('ใส่ขนาดยาโอปิออยด์ที่ใช้อยู่ต่อวัน', 'Enter the current daily opioid dose') } };    
       const ome = rows.reduce((a, x) => a + x.q * x.o.f, 0), tg = OP12(v.to) || OPIOIDS12[3], red = +v.red || 0, reduced = ome * (1 - red / 100), daily = reduced / tg.f;
       if (rows.some(x => x.o.drug === 'methadone')) warn.push(T('Methadone: ค่า 4.7 ใช้นับ MME เท่านั้น การเริ่ม หยุด หรือแปลง methadone ต้องให้ผู้เชี่ยวชาญวางแผน', 'Methadone: 4.7 is for counting only; starting, stopping or converting needs a specialist'));
       if (v.renal) warn.push(['morphine', 'codeine', 'tramadol'].includes(tg.drug) ? T('eGFR < 30: เลี่ยง morphine codeine tramadol เลือก fentanyl หรือยาอื่นขนาดลดลง', 'eGFR < 30: avoid morphine, codeine and tramadol; prefer fentanyl or another drug at a reduced dose') : T('eGFR < 30: ลดขนาด ยืดระยะห่าง เฝ้าระวังง่วงซึม', 'eGFR < 30: lower dose, longer interval, watch sedation'));
@@ -17697,7 +17794,9 @@ const CALC12 = {
       if (rows.length === 1 && rows[0].o.drug === tg.drug && red > 0) warn.push(T('ยาเดิมเปลี่ยนแค่วิธีให้ ไม่ต้องลดขนาดเพราะ cross-tolerance', 'Same drug, new route: no cross-tolerance reduction is usually needed'));
       const lvl = ome >= 90 ? 'bad' : ome >= 50 ? 'warn' : 'ok', unitD = tg.unit + (tg.id === 'fentanyl-td' ? '' : T('/วัน', '/day'));
       const patch = tg.id === 'fentanyl-td' ? [12, 25, 37, 50, 62, 75, 87, 100].filter(x => x <= daily).pop() : null;
-      const out = tg.id === 'fentanyl-td' ? (patch ? patch + ' mcg/h' : T('ต่ำกว่าแผ่นเล็กสุด', 'Below the smallest patch')) : c12dose(daily) + ' ' + unitD;
+      if (tg.id === 'fentanyl-td' && daily > 100) warn.push(T(`คำนวณได้ ${c12dose(daily)} mcg/h เกินแผ่นใหญ่สุด 100 mcg/h: ต้องใช้หลายแผ่น ให้ผู้เชี่ยวชาญด้านปวดวางแผน`, `Calculated ${c12dose(daily)} mcg/h, above the largest 100 mcg/h patch: needs several patches; have a pain specialist plan it`));
+      if (v.renal && ['oxycodone', 'hydromorphone'].includes(tg.drug)) warn.push(T('ไตเสื่อม: metabolite ของ oxycodone/hydromorphone สะสมได้ เริ่มขนาดต่ำ', 'Renal impairment: oxycodone/hydromorphone metabolites can accumulate; start low'));
+      const out = tg.id === 'fentanyl-td' ? (patch ? patch + ' mcg/h' + (daily > 100 ? ' +' : '') : T('ต่ำกว่าแผ่นเล็กสุด', 'Below the smallest patch')) : c12dose(daily) + ' ' + unitD;
       return { r: { big: c12dose(ome), unit: T('MME/วัน', 'MME/day'), lvl, label: lvl === 'bad' ? T('≥ 90 MME/วัน: เสี่ยงสูง ปรึกษาทีมระงับปวด', '≥ 90 MME/day: high risk; involve the pain team') : lvl === 'warn' ? T('≥ 50 MME/วัน: เตรียม naloxone และเฝ้าระวังใกล้ชิด', '≥ 50 MME/day: have naloxone ready and monitor closely') : T('< 50 MME/วัน', '< 50 MME/day'),
           action: tg.id === 'fentanyl-td' ? '' : T(`ขนาดแก้ปวดทะลุ ≈ ${c12dose(daily / 6)} ${tg.unit} ทุก 1–2 ชม. ตามต้องการ (1/6 ของขนาดต่อวัน)`, `Breakthrough ≈ ${c12dose(daily / 6)} ${tg.unit} every 1–2 h as needed (1/6 of the daily dose)`) },
         g: { min: 0, max: 200, val: Math.min(ome, 200), label: c12dose(ome), maxL: '200+', ticks: [50, 90], bands: [[0, 50, 'ok', '< 50'], [50, 90, 'warn', '50–89'], [90, 200, 'bad', '≥ 90']], aria: `${c12dose(ome)} MME` },
@@ -17713,10 +17812,12 @@ const CALC12 = {
       const perKg = /kg/.test(unit), mcg = /^mcg/.test(unit), units = /^u/.test(unit), perMin = /min$/.test(unit);
       const conc = amt / vol, cd = mcg ? conc * 1000 : conc, ul = (C12_INF_UNITS.find(u => u[0] === unit) || [])[1];
       const toRate = d => d * (perKg ? wt : 1) * (perMin ? 60 : 1) / cd, toDose = r => r * cd / (perKg ? wt : 1) / (perMin ? 60 : 1);
-      const rr = toRate(dose), back = rate > 0 ? toDose(rate) : NaN, concL = units ? c12r(conc, 3) + ' units/mL' : mcg ? c12r(cd, 2) + ' mcg/mL' : c12r(conc, 3) + ' mg/mL';
-      return { r: { big: isFinite(rr) ? c12r(rr, 2) : '—', unit: 'mL/h', lvl: 'ok', label: T(`ความเข้มข้น ${concL} · ขนาด ${c12r(dose, 3)} ${ul}`, `Concentration ${concL} · dose ${c12r(dose, 3)} ${ul}`),
-          action: isFinite(back) ? T(`ที่ ${c12r(rate, 2)} mL/h = ${c12r(back, 3)} ${ul}`, `At ${c12r(rate, 2)} mL/h = ${c12r(back, 3)} ${ul}`) : '', more: T('ใช้ความเข้มข้นมาตรฐานของหน่วยงาน และให้อีกคนตรวจซ้ำก่อนตั้งเครื่อง', 'Use the unit\'s standard concentration and have a second person check before setting the pump') },
-        extra: `<div class="c12-pump" aria-hidden="true"><span class="c12-syr"><i style="--f:${isFinite(rr) && vol > 0 ? Math.max(8, Math.min(100, 100 - rr / vol * 100)) : 60}%"></i></span><span class="c12-lcd">${isFinite(rr) ? c12r(rr, 1) : '--.-'}<small>mL/h</small></span></div>` };
+       
+      if (!(amt > 0 && vol > 0 && (!perKg || wt > 0) && (dose > 0 || rate > 0))) return { r: { big: '—', unit: 'mL/h', lvl: 'ok', label: T('ใส่ปริมาณยา ปริมาตร น้ำหนัก และขนาดยา (มากกว่า 0)', 'Enter drug amount, volume, weight and dose (all above 0)') } };
+      const rr = dose > 0 ? toRate(dose) : NaN, back = rate > 0 ? toDose(rate) : NaN, concL = units ? c12r(conc, 3) + ' units/mL' : mcg ? c12r(cd, 2) + ' mcg/mL' : c12r(conc, 3) + ' mg/mL';
+      return { r: { big: isFinite(rr) ? c12r(rr, 2) : '—', unit: 'mL/h', lvl: isFinite(rr) && (rr > 200 || rr < 0.1) ? 'warn' : 'ok', label: T(`ความเข้มข้น ${concL} · ขนาด ${c12r(dose, 3)} ${ul}`, `Concentration ${concL} · dose ${c12r(dose, 3)} ${ul}`),
+          action: (isFinite(rr) && (rr > 200 || rr < 0.1) ? T('อัตรานี้ผิดปกติสำหรับ syringe pump: ตรวจหน่วยและความเข้มข้นอีกครั้ง · ', 'Unusual rate for a syringe pump: check the unit and concentration · ') : '') + (isFinite(back) ? T(`ที่ ${c12r(rate, 2)} mL/h = ${c12r(back, 3)} ${ul}`, `At ${c12r(rate, 2)} mL/h = ${c12r(back, 3)} ${ul}`) : ''), more: T('ใช้ความเข้มข้นมาตรฐานของหน่วยงาน และให้อีกคนตรวจซ้ำก่อนตั้งเครื่อง', 'Use the unit\'s standard concentration and have a second person check before setting the pump') },
+        extra: `<div class="c12-pump" aria-hidden="true"><span class="c12-syr"><i style="--fill:${isFinite(rr) && vol > 0 ? Math.max(8, Math.min(100, 100 - rr / vol * 100)) : 60}%"></i></span><span class="c12-lcd">${isFinite(rr) ? c12r(rr, 1) : '--.-'}<small>mL/h</small></span></div>` };
     } },
   fluids: { ic: 'drop', tone: 'blue', l: L('สารน้ำและเลือดที่เสียได้', 'Fluids and blood loss'), s: '4-2-1 · MABL',
     f: [{ id: 'wt', t: 'num', l: L('น้ำหนัก', 'Weight'), u: L('กก.', 'kg'), v: '20' }, { id: 'bv', t: 'sel', l: L('ปริมาตรเลือด (มล./กก.)', 'Blood volume (mL/kg)'), o: C12_BV, v: '72' },
@@ -17725,9 +17826,11 @@ const CALC12 = {
       const wt = c12n(v.wt), hi = c12n(v.hi), hf = c12n(v.hf);
       if (!(wt > 0)) return { r: { big: '—', lvl: 'ok', label: T('ใส่น้ำหนัก', 'Enter the weight') } };
       const a = Math.min(wt, 10) * 4, b = Math.max(0, Math.min(wt, 20) - 10) * 2, c = Math.max(0, wt - 20), maint = a + b + c, ebv = (+v.bv || 70) * wt;
-      const mabl = hi > hf ? ebv * (hi - hf) / ((hi + hf) / 2) : NaN;
+      const hctOk = hi > 0 && hi <= 75 && hf >= 10 && hf < hi, mabl = hctOk ? ebv * (hi - hf) / ((hi + hf) / 2) : NaN;    
       return { r: { big: Math.round(maint), unit: T('มล./ชม.', 'mL/h'), lvl: 'ok', label: T(`สารน้ำบำรุงรักษา (4-2-1) = ${Math.round(maint * 24)} มล./วัน`, `Maintenance (4-2-1) = ${Math.round(maint * 24)} mL/day`),
-          action: T(`ปริมาตรเลือด ${Math.round(ebv)} มล. · เสียได้สูงสุด ${isFinite(mabl) ? Math.round(mabl) + ' มล.' : '—'}`, `Blood volume ${Math.round(ebv)} mL · allowable loss ${isFinite(mabl) ? Math.round(mabl) + ' mL' : '—'}`) },
+          action: T(`ปริมาตรเลือด ${Math.round(ebv)} มล. · เสียได้สูงสุด ${isFinite(mabl) ? Math.round(mabl) + ' มล.' : '—'}`, `Blood volume ${Math.round(ebv)} mL · allowable loss ${isFinite(mabl) ? Math.round(mabl) + ' mL' : '—'}`)
+            + (!hctOk && (hi || hf) ? T(' · ตรวจ Hct: เริ่มต้น ≤ 75% และต่ำสุดที่ยอมรับ 10% ขึ้นไปและน้อยกว่าค่าเริ่มต้น', ' · Check Hct: start ≤ 75%, lowest acceptable ≥ 10% and below the start') : ''),
+          more: wt > 80 ? T('ผู้ใหญ่: 4-2-1 เป็นเพียงค่าประมาณ ระหว่างผ่าตัดให้สารน้ำตามเป้าหมายแบบจำกัด (ERAS) ไม่จำเป็นต้องเพิ่มตามน้ำหนักที่เกิน', 'Adults: 4-2-1 is only an estimate; in theatre give goal-directed, restrictive fluid (ERAS) rather than scaling with excess weight') : '' },
         extra: `<div class="c12-421" role="img" aria-label="4-2-1"><span style="flex:${a || 0.001}"><b>${Math.round(a)}</b><small>${T('4 มล./กก. 10 กก.แรก', '4 mL/kg, first 10 kg')}</small></span>${b ? `<span style="flex:${b}"><b>${Math.round(b)}</b><small>${T('2 มล./กก. 10 กก.ถัดไป', '2 mL/kg, next 10 kg')}</small></span>` : ''}${c ? `<span style="flex:${c}"><b>${Math.round(c)}</b><small>${T('1 มล./กก. ส่วนที่เหลือ', '1 mL/kg, the rest')}</small></span>` : ''}</div>`
           + (isFinite(mabl) ? `<div class="c12-bv" role="img" aria-label="MABL"><span style="--m:${Math.max(2, Math.min(100, mabl / ebv * 100))}%"></span><p>${T(`เลือดที่เสียได้ ${Math.round(mabl / ebv * 100)}% ของปริมาตรเลือด`, `Allowable loss ${Math.round(mabl / ebv * 100)}% of blood volume`)}</p></div>` : '') };
     } }
@@ -17744,7 +17847,7 @@ function c12FromPatient(pid) {
   const p = pt(pid); if (!p) return;
   const lab = p.labs || {}, w = num((p.vitals || {}).bw), age = ageYMD(p.dob).y, set = (k, id, x) => { if (x != null && x !== '' && isFinite(x)) c12Vals(k)[id] = String(x); };
   ['egfr', 'iron', 'infusion', 'fluids'].forEach(k => set(k, 'wt', w));
-  set('egfr', 'age', age); c12Vals('egfr').sex = p.sex === 'F' ? 'f' : 'm'; set('egfr', 'scr', lab.Cr);
+  set('egfr', 'age', age); c12Vals('egfr').sex = c12Vals('liver').sex = p.sex === 'F' ? 'f' : 'm'; set('egfr', 'scr', lab.Cr); set('egfr', 'ht', num((p.vitals || {}).ht));
   set('iron', 'hb', lab.Hb); set('fluids', 'hi', lab.Hct);
   set('liver', 'bili', lab.TB); set('liver', 'alb', lab.Alb); set('liver', 'inr', lab.INR); set('liver', 'cr', lab.Cr); set('liver', 'na', lab.Na);
   const a = c12Vals('ariscat'); a.age = age > 80 ? '16' : age > 50 ? '3' : '0'; a.hb = lab.Hb != null && lab.Hb <= 10;
@@ -18032,15 +18135,28 @@ function v12PrintPrep() {
   const opened = [...main.querySelectorAll('details:not([open])')].filter(d => !d.matches('.hlp,.scale-info'));
   opened.forEach(d => { d.open = true; });
   const h1 = main.querySelector('h1'), sys = S.sys && SYSTEMS[S.sys] ? tx(SYSTEMS[S.sys].l || SYSTEMS[S.sys].short || '') : '';
-  const rid = S.route && S.route.p && S.route.p.id, c = rid ? caseById(rid) : null, p = c ? pt(c.pid) : null;
+  const rp = (S.route && S.route.p) || {}, rid = rp.id, c = rid ? caseById(rid) : null, p = c ? pt(c.pid) : rp.pid ? pt(rp.pid) : null;
   const now = new Date(), hh = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   const head = document.createElement('div'); head.className = 'v12-prhead';
   head.innerHTML = `<span><b>Anesthesia EMR</b>${sys ? ' · ' + esc(sys) : ''}${h1 ? ' · ' + esc(h1.textContent.trim()) : ''}${p ? ` · ${h1 && h1.textContent.includes(ptName(p)) ? '' : esc(ptName(p)) + ' '}HN ${esc(p.hn)}` : ''}</span><span>${T('พิมพ์', 'Printed')} ${fmtDate(ymd(now))} ${hh} · ${esc(me())} · ${T('ข้อมูลสมมติ', 'mock data')}</span>`;
+  if (p) { const row = document.createElement('div'); row.className = 'v12-prpt'; row.innerHTML = pr12PtRow(p, c); head.appendChild(row); }
   main.prepend(head);
   pr12Undo = () => { head.remove(); opened.forEach(d => { d.open = false; }); pr12Undo = null; };
   return pr12Undo;
 }
-ACTS.v12Print = () => { v12PrintPrep(); window.print(); setTimeout(() => { if (pr12Undo) pr12Undo(); }, 1200); };
+ 
+function pr12PtRow(p, c) {
+  const pre = (c && c.preop) || {}, al = (p.allergies || []).concat(pre.allergyAdd === 'yes' ? (pre.allergies || []).filter(a => a && a.agent) : []);
+  const w = pre.bw || (p.vitals || {}).bw, h = pre.ht || (p.vitals || {}).ht, bmi = w && h ? (num(w) / Math.pow(num(h) / 100, 2)) : null;
+  const flags = [p.flags && p.flags.da ? T('ใส่ท่อยาก (DA)', 'Difficult airway') : '', ...(typeof alertsOf === 'function' ? alertsOf(p.id).filter(a => a.type !== 'da').map(a => tx(AL_TYPES[a.type].short)) : [])].filter(Boolean);
+  const it = (k, v, cls) => `<span${cls ? ` class="${cls}"` : ''}><b>${k}</b> ${v}</span>`;
+  return [it(T('เพศ/อายุ', 'Sex/age'), esc(`${sexL(p.sex)} ${ageText(p.dob)}`)), c ? it('AN', esc(c.an || '—')) : '',
+    it(T('น้ำหนัก', 'BW'), w ? esc(`${w} kg${bmi && isFinite(bmi) ? ` · BMI ${bmi.toFixed(1)}` : ''}`) : '—'), pre.asa ? it('ASA', esc(pre.asa + ((pre.asaE || []).includes('E') ? 'E' : ''))) : '',
+    it(T('แพ้', 'Allergy'), al.length ? al.map(a => esc(a.agent + (a.reaction ? ` (${a.reaction})` : ''))).join(', ') : T('ไม่มีประวัติแพ้', 'No known allergy'), al.length ? 'pr-al' : ''),
+    flags.length ? it(T('เตือน', 'Alert'), flags.map(esc).join(', '), 'pr-al') : ''].filter(Boolean).join('');
+}
+ 
+ACTS.v12Print = () => { v12PrintPrep(); window.print(); };
 window.addEventListener('beforeprint', () => { v12PrintPrep(); });
 window.addEventListener('afterprint', () => { if (pr12Undo) pr12Undo(); });
 
@@ -18205,10 +18321,12 @@ function render() {
   const cw = $('#chartwrap'); if (cw) cw.scrollLeft = cw.scrollWidth;
   if (typeof or7After === 'function') or7After();
   if (typeof v12After === 'function') v12After();
+  { const h = document.querySelector('#main h1, main h1'), t = h ? h.textContent.trim().replace(/\s+/g, ' ').slice(0, 80) : ''; document.title = t && t !== 'Anesthesia EMR' ? `${t} · Anesthesia EMR` : 'Anesthesia EMR'; }    
   document.querySelectorAll('[data-scroll-end]').forEach(el => { el.scrollLeft = el.scrollWidth; });    
 }
 function go_(v, p = {}) {
   if (!S.user) { render(); return; }
+  if (typeof pr12Undo !== 'undefined' && pr12Undo) pr12Undo();    
   const sys = sysOfRoute(v, p);
   if (sys && sys !== S.sys) {
     if (!sysFor(S.role).includes(sys)) { toast(T('บัญชีนี้ไม่มีสิทธิ์เข้าระบบดังกล่าว', 'This account cannot open that system'), 'warn'); return; }
@@ -18380,7 +18498,7 @@ if (MODE === 'patient') ptEnter({ pid: BOOT.p, code: BOOT.q, ods: !!BOOT.o, lang
 else {
   render(); if (S.user) pqSync();
    
-  if (GAS && !window.__BOOT__ && GAS.url && GAS.url.getLocation) { try { GAS.url.getLocation(loc => { const b = cleanBoot((loc && loc.parameter) || {}); if (b.q || b.i || b.app === 'patient') { BOOT = b; ptEnter({ pid: b.p, code: b.q, ods: !!b.o, lang: b.l, ins: b.i, fu: b.f }); } }); } catch (e) {} }
+  if (GAS && !window.__BOOT__ && GAS.url && GAS.url.getLocation) { try { GAS.url.getLocation(loc => { const b = cleanBoot((loc && loc.parameter) || {}); if (b.q || b.i || b.f || b.c || b.app === 'patient') { BOOT = b; ptEnter({ pid: b.p, code: b.q, ods: !!b.o, lang: b.l, ins: b.i, fu: b.f, cp: b.c }); } }); } catch (e) {} }
 }
 window.AnesEMR = { go: go_, state: S,
    
@@ -18398,7 +18516,7 @@ window.AnesEMR = { go: go_, state: S,
   v8: { ...V8_HOOKS(), PPIC, PQ_PIC, PQ_OPT_PIC, PQ_OPT_META, PQ_SEC_PIC, DASI_PIC, ppic, ppicBody, pqOptPics, pqStepperHTML, names: () => Object.keys(PPIC) },
    
   v10: Object.assign({}, V10_API, H10_API, CP_API, INFO_API, K10_API, { ABX_DRUGS, ABX_PROC, ABX_SRC, abxDose, abxCheck, abxAllergy, abxRecHTML }),
-  v11: V11_API, v12: V12_API,
+  v11: V11_API, v12: V12_API, v122: { med7Per, pr12PtRow, SC_nmChk, SC_crisisMH, SC_blockReg, VS_LIM, C12_STEROID, scoreHTML },
   v91: { SYSTEMS, feeWhen, feeIsOt, icdFind, icdSuggest, ICD_SETS, v91GrowthStrip, v9PonvSuggest, WHO_TH, TH_HOLIDAY },
   kb: { LISTS, V9_BLOCK_NAMES: Object.values(V9_BLOCKS).flat(), feeCalc, v9SevOpts, v9GrowthHTML, growthOf, adv9CareKinds, SCHEMA, SCORES, scoreTotal, ASA_RULES, asaFloor, TECH_GROUPS, COMP_GROUPS, PACU_COMP_GROUPS, POSTOP_COMP_GROUPS, INS, DRUGS, DRUG, medAdvice, drugOptgroups, MED_GLYCEMIC_TARGETS,
     PROCS, PROC, guessProc, procOf, RISK_SRC, RISK_NOTE, RISK_L, GRADE_L, ERAS, ERAS_COMMON, PROSPECT, invRequired, DASI_ITEMS, cvRecHTML, ciedRecHTML, invReqHTML, erasHTML, prospectHTML, medSummaryHTML,

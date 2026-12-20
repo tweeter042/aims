@@ -135,6 +135,10 @@ Since v12.1 build.py then runs tools/gas_safe.js (uses the vendored tools/acorn.
   ASA PS 2025 tips on the ASA buttons, weight/height prefill in the patient questionnaire (pt12His), short option lists shown as
   buttons (ctl12), 17 more sample cases across places (v12SeedPre, C140–C156). Premium (src/v10.js) now reads every unit from the
   notes, stops in office hours, lists local cases and pays VATS as a package (PREM_PKG). Code.gs only renames the title.
+  v12.2 (fixes from an outside review, no new file): calculator input guards, MELD 3.0, steroid cover by surgery type (Woodcock
+  2020), drug-allergy advice for cefazolin, weight-based gentamicin/vancomycin caps, weekly/monthly drug flags, 19 more drugs,
+  patient-identity row on every printout, vital-sign limits, "Not assessed" scores, QR link parameter c in the Apps Script fallback.
+  Code.gs is the same as v12.1.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
