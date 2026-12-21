@@ -7486,6 +7486,7 @@ const CHANGELOG = [
       L('ราคาที่ติดป้าย "ประมาณการ" ไม่มีใน ว177 (ห้องพักฟื้น เวชภัณฑ์หมวด 5 sensor อุปกรณ์บางรายการ และราคาเอกชนทุกรายการ); ราคา ว177 เป็นปี 2549 รพ.อาจใช้ราคาที่ปรับแล้ว; รายการนอกสิทธิเป็นตัวอย่าง ต้องยืนยันกับงานสิทธิ', 'Prices marked "estimate" are not in ว177 (recovery room, category 5 supplies, sensors, some equipment, and every private price); the ว177 prices date from 2006 and a hospital may use updated ones; out-of-coverage items are examples to confirm with the rights office'),
       L('เกณฑ์ autologous donation มาจาก Canadian Blood Services (2021) และเอกสารคลังเลือดในสหรัฐฯ ต้องปรับตามคลังเลือดของโรงพยาบาลและให้เจ้าของตรวจ', 'Autologous-donation criteria come from Canadian Blood Services (2021) and a US blood-supplier sheet; adjust to the hospital blood bank and review'),
       L('เนื้อหาข้อ 36 (แนวทาง 25 เรื่อง การ์ด AFE และ ICP เครื่องคำนวณ CPP และโซเดียม) คัดลอกจาก Anesthesia Hub ให้ตรงกัน ยังไม่ได้ตรวจซ้ำกับต้นฉบับในระบบนี้ ต้องตรวจก่อนใช้จริง', 'Item 36 content (25 topics, the AFE and ICP cards, the CPP and sodium calculators) is copied from Anesthesia Hub so the two agree; not re-checked against the originals here; review before real use'),
+      L('แก้ตามผลตรวจโค้ดของ PR 9: Sedation/MAC ระดับ moderate หรือ deep คิดเป็น IVA 70120 รายชั่วโมง ระดับ minimal คิดเป็น LA with MAC 70140; ท่าจาก pre-op หลายท่าแยกเป็นท่าที่ 1–3 ในตารางท่าตามเวลา; เติมข้อมูลห้องพักฟื้น (SBAR ทางเดินหายใจ อุณหภูมิ) หลังกดยืนยันย้าย', 'Fixes from the code review on PR 9: Sedation / MAC at moderate or deep level bills as IVA 70120 by the hour, minimal as LA with MAC 70140; several pre-op positions become Position 1–3 of the position timeline; the recovery record is prefilled (SBAR, airway, temperature) after the transfer is confirmed'),
       L('ชื่อภายในของโค้ด (ช่องสำหรับเทสต์ และคีย์ที่เก็บค่าในเบราว์เซอร์) ยังใช้ชื่อเดิม เพื่อไม่ให้ค่าที่ผู้ใช้ตั้งไว้หาย ผู้ใช้มองไม่เห็น', 'Internal code names (the test hook and the browser-storage keys) keep the old name so saved settings are not lost; users never see them'),
       L('painDETECT และ ODI เก็บเฉพาะคะแนนรวม (แบบสอบถามมีลิขสิทธิ์)', 'painDETECT and ODI store the total score only (the questionnaires are licensed)'),
       L('การดึง lab จาก HIS เป็นการจำลอง', 'The HIS lab pull is simulated'),
@@ -20817,20 +20818,21 @@ function v14fPrefillIntra(c) {
   if (/GA|MAC/.test(r.plan || '')) base.push('EtCO₂'); if (/Arterial line/.test(t)) base.push('Arterial line'); if (/Central line/.test(t)) base.push('CVP');
   if (/Processed EEG/.test(t)) base.push('Processed EEG (BIS)'); if (/Near-infrared/.test(t)) base.push('NIRS'); if (/Cardiac output/.test(t)) base.push('Cardiac output');
   put('monitors', base);
-  if (!(i.posLog || []).length && (r.pos || c.pos)) { i.posLog = [{ t0: nowHM(), t1: '', p1: r.pos || c.pos }]; done.push('posLog'); }
+  const pl = [].concat(r.pos || c.pos || []).filter(Boolean).slice(0, 3);    
+  if (!(i.posLog || []).length && pl.length) { const row = { t0: nowHM(), t1: '' }; pl.forEach((x, j) => { row['p' + (j + 1)] = x; }); i.posLog = [row]; if (typeof v14PosSync === 'function') v14PosSync(i); done.push('posLog'); }
   return done;
+}
+ 
+function v14fPacuFill(c) {
+  if (!c || c.status !== 'pacu') return; const a = c.pacu, r = c.preop || {}, lv = (c.intra.vitals || []).filter(v => v.temp).slice(-1)[0];
+  if (!a.sbar && typeof v14Sbar === 'function') a.sbar = v14Sbar(c);
+  if (!a.dest && r.icu === 'yes') a.dest = 'icu';
+  if (!a.awArr) a.awArr = /ETT|tube/i.test(c.intra.awDevice || '') && !(c.intra.events || []).some(e => e.c === 'extubation') ? 'ett' : 'none';
+  if (a.obs && a.obs[0] && !a.obs[0].temp && lv) a.obs[0].temp = lv.temp;
 }
 function v14fWrap() {
   const st0 = ACTS.startAnes;
   ACTS.startAnes = b => { const c = caseById(b.dataset.id); const d = c ? v14fPrefillIntra(c) : []; st0(b); if (d.length) toast(T(`เติมจาก pre-op ให้แล้ว ${d.length} ช่อง (ตรวจและแก้ได้)`, `Filled ${d.length} field(s) from the pre-op (check and edit)`), 'ok'); };
-  const tp0 = ACTS.toPacu;
-  ACTS.toPacu = b => { tp0(b); const c = caseById(b.dataset.id); if (!c) return;
-    const fill = () => { if (c.status !== 'pacu') return; const a = c.pacu, r = c.preop || {}, lv = (c.intra.vitals || []).filter(v => v.temp).slice(-1)[0];
-      if (!a.sbar && typeof v14Sbar === 'function') a.sbar = v14Sbar(c);
-      if (!a.dest && r.icu === 'yes') a.dest = 'icu';
-      if (!a.awArr) a.awArr = /ETT|tube/i.test(c.intra.awDevice || '') && !(c.intra.events || []).some(e => e.c === 'extubation') ? 'ett' : 'none';
-      if (a.obs && a.obs[0] && !a.obs[0].temp && lv) a.obs[0].temp = lv.temp; };
-    setTimeout(fill, 0); };
   ACTS.v14ScoreSnap = b => { const k = S.db.chronic.find(x => x.id === b.dataset.id); if (!k) return; const a = k.assess || {};
     (k.scoreLog = k.scoreLog || []).push({ d: TODAY, bpi: v14fSc('bpi', a.bpi), dn4: v14fSc('dn4', a.dn4), phq9: v14fSc('phq9', a.phq9), gad7: v14fSc('gad7', a.gad7), pdq: num(a.pdq), odi: num(a.odi) }); markDirty(); toast(T('บันทึกคะแนนแล้ว', 'Scores saved'), 'ok'); S.keepScroll = true; render(); };
 }
@@ -21362,7 +21364,7 @@ function v14hAuto(c, basis) {
   const sp = /spinal/i.test(tech) && !/combined spinal|CSE/i.test(tech), cse = /combined spinal|CSE/i.test(tech), ep = /epidural/i.test(tech) && !cse, blocks = (tech.match(/block/gi) || []).length, ra = sp || ep || cse || blocks > 0;
   const mon = [...(i.monitors || []), i.coMon || ''].join(' | ');
   const nA = lines.filter(l => l.dev === 'aline').length || (/Arterial line|A-line/i.test(tech + mon) ? 1 : 0), nC = lines.filter(l => l.dev === 'cvc').length || (/Central line|CVC/i.test(tech) ? 1 : 0), nP = lines.filter(l => l.dev === 'pac').length || (/PAC|Pulmonary artery catheter/i.test(tech + mon) ? 1 : 0);
-  const complex = ga && (nA + nC + nP) > 0, sed = !ga && !ra && /sedation/i.test(tech + (i.sedLevel || '') + main), mac = !ga && !ra && !sed && /MAC/.test(main);
+  const complex = ga && (nA + nC + nP) > 0, sed = !ga && !ra && (/sedation/i.test(tech + main) || (/MAC/.test(main) && /^(moderate|deep)$/.test(i.sedLevel || ''))),     mac = !ga && !ra && !sed && /MAC/.test(main);
   if (mins != null) {
     if (ga && tiva) { add('iva1', 1, F.rec); add('iva15', v14hBlocks(mins), F.t); }
     else if (ga) { add(complex ? 'gac1' : 'ga1', 1, complex ? T('มี invasive monitoring', 'Invasive monitoring') : F.rec); add(complex ? 'gac15' : 'ga15', v14hBlocks(mins), F.t); }
@@ -21769,6 +21771,7 @@ Object.assign(ACTS, {
         c.status = 'pacu'; c.pacu.arrive = c.pacu.arrive || t; c.pacu.handFrom = c.pacu.handFrom || me();
         c.pacu.obs = c.pacu.obs || []; const lv = (c.intra.vitals || []).slice(-1)[0] || {};
         c.pacu.obs.push({ t, sbp: lv.sbp, dbp: lv.dbp, hr: lv.hr, spo2: lv.spo2, temp: '', rr: '' });
+        if (typeof v14fPacuFill === 'function') v14fPacuFill(c);
         toast(T('ย้ายไปห้องพักฟื้นแล้ว', 'Transferred to recovery'), 'ok'); go_('case', { id: c.id, tab: 'pacu' });
       } }] });
   },
