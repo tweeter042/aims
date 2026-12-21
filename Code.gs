@@ -1,5 +1,5 @@
 /**
- * Anesthesia EMR — anesthesia record prototype (Thai / English).
+ * AIMS (Anesthesia Information Management System) — anesthesia record prototype (Thai / English).
  * All patient data is fictitious. Records live only in the viewer's browser, with ONE exception added in v4:
  * answers to the patient questionnaire (and, since v6, the patient's follow-up after surgery) are kept here for a short time
  * so that a phone can send them to a staff screen on another device. That store is small and self-cleaning: at most 60 answers, each at most 6 KB, deleted after 24 hours.
@@ -32,7 +32,7 @@ function doGet(e) {
   var html = HtmlService.createHtmlOutputFromFile('Index').getContent()
     .replace('/*__BOOT__*/', 'window.__BOOT__=' + JSON.stringify(boot) + ';');
   return HtmlService.createHtmlOutput(html)
-    .setTitle('Anesthesia EMR')
+    .setTitle('AIMS · Anesthesia Information Management System')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
