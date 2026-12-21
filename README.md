@@ -1,4 +1,7 @@
-# Anesthesia EMR — anesthesia record prototype (Thai / English)
+# AIMS — Anesthesia Information Management System, anesthesia record prototype (Thai / English)
+
+Renamed from "Anesthesia EMR" in v14 (21 Dec 2026). The word EMR no longer appears anywhere a user sees (tests/aims.test.js).
+Internal names stay: the test API window.AnesEMR and the anesemr.* browser-storage keys.
 
 Mock-data web app for Google Apps Script. All patients are fictitious; edits live only in the browser and reset on reload.
 One exception since v4: answers to the patient questionnaire pass through a small temporary store on the Apps Script side, so that a phone can
@@ -151,6 +154,31 @@ Since v12.1 build.py then runs tools/gas_safe.js (uses the vendored tools/acorn.
   backup (anesemr.v13.draft) with a leave-page warning, midnight date refresh (v13DayTick), form helpers (ROS all normal, copy last
   vitals, emergency/ASA E prompt, cervical levels). Also in v13: substitute holidays (thSubYear in v91.js), lab validity by surgical
   risk (INV_VALID tiers in kb-inv.js), tadalafil 48 h. Code.gs is the same as v12.1.
+- src/hub14.js            v14: Anesthesia Hub data (HUB14: 176 guideline topics, Thai and English; HUB14_CR: 15 sign-based crisis cards).
+- src/v14a.js             v14 forms: positions over time (posLog), 18 substance types (V14_SUBST, substDetail), score pop-up
+  (scoreHTML override; tests can set window.__TEST_INLINE_SCORE__), calculator buttons, inpatient consult section (SEC_IPD14),
+  structured RA (raDetail), Sedation / MAC with level (sedLevel), block level on a body figure (blk, blkLog), blood preparation
+  from the MSBOS (bloodPlan), drugs and blood given before the OR (preGiven) and blood bag codes.
+- src/v14b.js             v14 shell: one language button (langBtn), unique person avatars (v14Av), Print of this page's summary (#pr14).
+- src/v14c.js             v14 content: hub crisis cards in CR_DEF, RCAT CPG register (RCAT14, all 27), the manual as a topic menu
+  with high-yield boxes and figures, the hub guideline library.
+- src/v14d.js             v14: 11 more users (interventional cardiology, pulmonology, radiology, GI and others), NORA request
+  page (noraReq), patient database (ptdb), 24 sample patients P201–P224 (v14Seed, v14SeedLate), post-op visit system (pov).
+  Code.gs is the same as v12.1. Input review: docs/v14-input-review.md. Content schedule: docs/content-updates.md.
+- src/v14e.js             v14 anesthesia record (item 28): one timeline (tl14), one-tap event buttons that fill time fields, fluid
+  balance and ABL (io), dose caps and antibiotic redose (dose14), SBAR handover (sbar14, PACU sbar), complication links to crisis and
+  incident (ae14), completeness check before signing (chk14; tests set window.__TEST_NOCHECK__ unless open({ check: true })).
+  Complex sample cases C225–C228 (v14SeedComplex in v14d.js).
+- src/v14f.js             v14 clinics and systems (items 29–31): pre-op risk card, readiness, prehab (sum14), pre-op alerts in the
+  record (pre14), PHQ-9/GAD-7, painDETECT/ODI totals, pain procedure table (proc14), score log, OR status board with turnover and
+  emergency queue (orBoard), cesarean category and DDI, prefill on start of anesthesia and on transfer to PACU (v14fWrap).
+- src/v14g.js             v14 item 32, every subspecialty and situation: twelve case-type intra-op sections (V14G_TRIG, V14G_SECS:
+- src/v14h.js             v14 items 33–35: autologous donation criteria + required transfusion-medicine consult (V14H_ABD_SEC, v14hAbdCheck), structured treatment rights p.rt and out-of-coverage advice at the pre-op clinic (V14H_RT_SEC, government prices), anesthesia charges per case built from the record (v14hAuto, v14hBill; pages bill14 and price14; db.price14, c.bill14)
+- src/hub14b.js           v14 item 36: 25 newer Anesthesia Hub guideline topics (HUB14.push) and two crisis cards' data (HUB14B_CR: afe, icp), generated from anesthesiahub main 9bd97df
+- src/v14i.js             v14 item 36: AFE (obstetric group) and raised-ICP (specific conditions) crisis cards hafe/hicp, hub TURP/tamponade mapped to existing cards, CPP and sodium (Adrogué–Madias) calculators
+  icu14 with SOFA, ent14, eye14, neo14, preg14, bari14, ect14, mri14, cath14, endo14, turp14, flap14), special situations in the
+  pre-op (sit14: code status, blood refusal, latex, MH, isolation, mass casualty) carried into pre14 and sit14i, 17 more crisis
+  cards in CR_DEF (group 'spec' added), and four ready sample cases C229–C232 (v14gSeed, called from v14Seed).
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
@@ -227,6 +255,7 @@ The app has a Change log page (Help → Change log; also the version tag in the 
 
 | Version | Date of change | AI model | AI version | Model ID | Apps Script version |
 |---|---|---|---|---|---|
+| v14 | 21 Dec 2026 | Claude Opus | 5.5 | claude-opus-5-5 | 19 (when published) |
 | v8.1 | 6 Dec 2026 | Claude Fable | 5.2 | claude-fable-5-2 | 11 |
 | v8 | 6 Dec 2026 | Claude Opus | 5.5 | claude-opus-5-5 | 10 |
 | v7 | 29 Nov 2026 | Claude Fable | 5.2 | claude-fable-5-2 | 9 |
@@ -374,7 +403,7 @@ with nohup and read the output file.
 - No claim of WCAG conformance. Checked: axe-core (A, AA, AAA, best practice) and the project's own tests, in headless Chromium.
   Not checked: real screen readers (NVDA, VoiceOver, TalkBack), screen magnifiers, a Windows high-contrast theme on a real machine,
   browsers on real phones. Some AAA criteria were not assessed (e.g. 3.1.5 reading level).
-- Page title (WCAG 2.4.2): always "Anesthesia EMR", whatever the patient's language or step. Set in
+- Page title (WCAG 2.4.2): always "AIMS · Anesthesia Information Management System" (Code.gs), whatever the patient's language or step. Set in
   src/index.template.html and Code.gs (setTitle); inside the Apps Script frame only Code.gs can change what the tab shows. Not done.
 - On a 320 px screen (and in English at 360 px) the listen button stands under the question, not beside it. The three answers about
   the treatment of diabetes stand one per line on a tablet. The two drawings of the mouth / neck question keep the staff form's style.

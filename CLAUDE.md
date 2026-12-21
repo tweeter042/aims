@@ -4,7 +4,7 @@
 ## Session Learnings (auto-updated by handoff)
 
 ### Implicit Rules
-- Project folder: /Users/tweeter042/Library/CloudStorage/GoogleDrive-tweeter042@gmail.com/My Drive/Web App/Anesthesia EMR (old ~/Downloads/AnesEMR retired)
+- Project folder: /Users/tweeter042/Library/CloudStorage/GoogleDrive-tweeter042@gmail.com/My Drive/Web App/AIMS (old ~/Downloads/AnesEMR retired)
 - Repo tweeter042/anesemr = source of truth; Drive mirrors it; no auto push/sync, only when user asks
 - Stack: vanilla JS, build.py concatenates src/*.js in fixed order into dist/Index.html, node --check on bundle, copies gas/Code.gs and appsscript.json
 - Tests: Node + Playwright, tests/run-all.sh, run big suites in foreground groups
